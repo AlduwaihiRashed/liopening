@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Opening practice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Rubik;src:url(rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+#warn{margin:0;padding:12px max(16px,calc(50vw - 540px));background:#b3202c;color:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17121f);--ink:light-dark(#21182f,#f1ecf8);--soft:light-dark(#645a75,#b3a8c4);--line:light-dark(#d9d0e6,#41364f);--top:#46307a;--act:light-dark(#46307a,#c9b6f5);--on:light-dark(#fff,#21182f);--good:light-dark(#13713c,#6fdc9b);--bad:light-dark(#b3202c,#ff8f92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+header{background:var(--top);color:#fff;padding:14px max(16px,calc(50vw - 540px))}
+h1{font-size:24px;line-height:1.1;margin:0 0 10px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+#sets,#modes{display:flex;flex-wrap:wrap;gap:8px}
+#sets button{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid #a693d6;background:none}
+#sets button[aria-pressed=true]{background:#fff;color:#2c1c54;border-color:#fff;font-weight:500}
+main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;grid-template:"say" "board" "side"/minmax(0,1fr)}
+#say{grid-area:say;min-height:62px}#say h2{font-size:26px;margin:0}#say p{margin:2px 0 0;color:var(--soft)}
+#say.good h2{color:var(--good)}#say.bad h2{color:var(--bad)}
+#boardbox{grid-area:board;width:100%;max-width:min(560px,66vh);justify-self:center}
+#side{grid-area:side}
+@media(min-width:820px){main{grid-template:"board say" auto "board side" 1fr/minmax(0,560px) minmax(0,1fr)}#say{padding-top:4px}#boardbox{justify-self:start;max-width:min(560px,82vh)}}
+#board{position:relative;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;overflow:hidden}
+#sq{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+#sq button{border:0;padding:0;margin:0;position:relative;background:#eee7f8;color:#6f58ab;font-size:13px;font-weight:500;border-radius:0}
+#sq button.d{background:#8a74c4;color:#fff}
+#sq button:focus-visible{outline-offset:-3px}
+#sq button.last{background:#f3dc7c}#sq button.d.last{background:#d9b53e}
+#sq button.sel,#sq button.hint{box-shadow:inset 0 0 0 5px #1486c9}
+#sq button.no{background:#e4626a}#sq button.yes{background:#5cc587}
+#sq button.dot::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#21182f55}
+#sq i{position:absolute;font-style:normal;line-height:1}#sq .r{top:3px;left:3px}#sq .f{bottom:3px;right:4px}
+#pcs{position:absolute;inset:0;pointer-events:none}
+#pcs svg{position:absolute;width:12.5%;height:12.5%;transition:transform .22s}#pcs svg.drag{transition:none;z-index:2}
+@media(prefers-reduced-motion:reduce){#pcs svg{transition:none}}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.row button,#modes button,#lines button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:none}
+#next{background:var(--act)!important;color:var(--on);border-color:var(--act)!important;font-weight:500}
+#modes{margin-bottom:18px}#modes button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:500}
+#mv{min-height:48px;margin:0 0 18px;overflow-wrap:anywhere}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 18px}.bar b{display:block;height:100%;background:var(--good)}
+#know{margin:0}
+details{border-top:1.5px solid var(--line);padding-top:10px}summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}summary::before{content:"+";width:22px;font-size:22px}details[open]>summary::before{content:"–"}
+#lines h3{font-size:16px;margin:14px 0 6px}#lines button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;margin-bottom:6px}#lines span:last-child{color:var(--soft);white-space:nowrap}
+footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:13px}
+[hidden]{display:none!important}
+</style></head><body>
+<svg id="sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <title>cm-chessboard pieces and markers sprite</title>
+    <desc>Chess pieces and markers for the cm-chessboard (https://shaack.com/projekte/cm-chessboard/).</desc>
+
+    <g id="wk" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <line x1="15" y1="4.96764706" x2="15" y2="0" id="Shape"/>
+        <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588" id="Shape"/>
+        <path d="M17.5714286,7.5 C17.5714286,7.5 16.7142857,5.29411765 15,5.29411765 C13.2857143,5.29411765 12.4285714,7.5 12.4285714,7.5 C11.1428571,10.1470588 15,16.7647059 15,16.7647059 C15,16.7647059 18.8571429,10.1470588 17.5714286,7.5 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M5.57142857,27.3529412 C10.2857143,30.4411765 18.8571429,30.4411765 23.5714286,27.3529412 L23.5714286,21.1764706 C23.5714286,21.1764706 31.2857143,17.2058824 28.7142857,11.9117647 C25.2857143,6.17647059 17.1428571,8.82352941 15,15.4411765 L15,18.5294118 L15,15.4411765 C12,8.82352941 3.85714286,6.17647059 1.28571429,11.9117647 C-1.28571429,17.2058824 5.57142857,20.7352941 5.57142857,20.7352941 L5.57142857,27.3529412 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M5.57142857,21.1764706 C10.2857143,18.5294118 18.8571429,18.5294118 23.5714286,21.1764706" id="Shape"
+              fill-opacity="0" fill="#000000"/>
+        <path d="M5.57142857,24.2647059 C10.2857143,21.6176471 18.8571429,21.6176471 23.5714286,24.2647059" id="Shape"
+              fill-opacity="0" fill="#000000" stroke-linecap="square"/>
+        <path d="M5.57142857,27.3529412 C10.2857143,24.7058824 18.8571429,24.7058824 23.5714286,27.3529412" id="Shape"
+              fill-opacity="0" fill="#000000"/>
+    </g>
+    <g id="wq" stroke-linecap="round" stroke-linejoin="round" transform="translate(4.000000, 5.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <path d="M3.45945946,6.2 C3.45945946,7.17833299 2.68503308,7.97142857 1.72972973,7.97142857 C0.774426379,7.97142857 0,7.17833299 0,6.2 C0,5.22166701 0.774426379,4.42857143 1.72972973,4.42857143 C2.68503308,4.42857143 3.45945946,5.22166701 3.45945946,6.2 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M17.7297297,2.21428571 C17.7297297,3.1926187 16.9553034,3.98571429 16,3.98571429 C15.0446966,3.98571429 14.2702703,3.1926187 14.2702703,2.21428571 C14.2702703,1.23595273 15.0446966,0.442857143 16,0.442857143 C16.9553034,0.442857143 17.7297297,1.23595273 17.7297297,2.21428571 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M32,6.2 C32,7.17833299 31.2255736,7.97142857 30.2702703,7.97142857 C29.3149669,7.97142857 28.5405405,7.17833299 28.5405405,6.2 C28.5405405,5.22166701 29.3149669,4.42857143 30.2702703,4.42857143 C31.2255736,4.42857143 32,5.22166701 32,6.2 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M10.3783784,3.1 C10.3783784,4.07833299 9.603952,4.87142857 8.64864865,4.87142857 C7.6933453,4.87142857 6.91891892,4.07833299 6.91891892,3.1 C6.91891892,2.12166701 7.6933453,1.32857143 8.64864865,1.32857143 C9.603952,1.32857143 10.3783784,2.12166701 10.3783784,3.1 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M25.0810811,3.54285714 C25.0810811,4.52119013 24.3066547,5.31428571 23.3513514,5.31428571 C22.396048,5.31428571 21.6216216,4.52119013 21.6216216,3.54285714 C21.6216216,2.56452416 22.396048,1.77142857 23.3513514,1.77142857 C24.3066547,1.77142857 25.0810811,2.56452416 25.0810811,3.54285714 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M4.32432432,18.6 C11.6756757,17.2714286 22.4864865,17.2714286 27.6756757,18.6 L29.4054054,7.97142857 L23.3513514,17.7142857 L23.3513514,5.31428571 L18.5945946,17.2714286 L16,3.98571429 L13.4054054,17.2714286 L8.64864865,4.87142857 L8.64864865,17.7142857 L2.59459459,7.97142857 L4.32432432,18.6 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M4.32432432,18.6 C4.32432432,20.3714286 5.62162162,20.3714286 6.48648649,22.1428571 C7.35135135,23.4714286 7.35135135,23.0285714 6.91891892,25.2428571 C5.62162162,26.1285714 5.62162162,27.4571429 5.62162162,27.4571429 C4.32432432,28.7857143 6.05405405,29.6714286 6.05405405,29.6714286 C11.6756757,30.5571429 20.3243243,30.5571429 25.9459459,29.6714286 C25.9459459,29.6714286 27.2432432,28.7857143 25.9459459,27.4571429 C25.9459459,27.4571429 26.3783784,26.1285714 25.0810811,25.2428571 C24.6486486,23.0285714 24.6486486,23.4714286 25.5135135,22.1428571 C26.3783784,20.3714286 27.6756757,20.3714286 27.6756757,18.6 C20.3243243,17.2714286 11.6756757,17.2714286 4.32432432,18.6 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M6.48648649,22.1428571 C9.51351351,21.2571429 22.4864865,21.2571429 25.5135135,22.1428571" id="Shape"/>
+        <path d="M6.91891892,25.2428571 C12.1081081,24.3571429 19.8918919,24.3571429 25.0810811,25.2428571" id="Shape"/>
+    </g>
+    <g id="wb" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 5.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <g id="Group" fill="#FFFFFF">
+            <path d="M2.54545455,27.3529412 C5.42181818,26.4970588 11.1236364,27.7323529 14,25.5882353 C16.8763636,27.7323529 22.5781818,26.4970588 25.4545455,27.3529412 C25.4545455,27.3529412 26.8545455,27.8294118 28,29.1176471 C27.4230303,29.9735294 26.6,29.9911765 25.4545455,29.5588235 C22.5781818,28.7029412 16.8763636,29.9647059 14,28.6764706 C11.1236364,29.9647059 5.42181818,28.7029412 2.54545455,29.5588235 C1.39660606,29.9911765 0.574424242,29.9735294 0,29.1176471 C1.14884848,27.4058824 2.54545455,27.3529412 2.54545455,27.3529412 Z"
+                  id="Shape"/>
+            <path d="M7.63636364,23.8235294 C9.75757576,26.0294118 18.2424242,26.0294118 20.3636364,23.8235294 C20.7878788,22.5 20.3636364,22.0588235 20.3636364,22.0588235 C20.3636364,19.8529412 18.2424242,18.5294118 18.2424242,18.5294118 C22.9090909,17.2058824 23.3333333,8.38235294 14,4.85294118 C4.66666667,8.38235294 5.09090909,17.2058824 9.75757576,18.5294118 C9.75757576,18.5294118 7.63636364,19.8529412 7.63636364,22.0588235 C7.63636364,22.0588235 7.21212121,22.5 7.63636364,23.8235294 Z"
+                  id="Shape"/>
+            <path d="M16.1212121,2.64705882 C16.1212121,3.86533401 15.1715131,4.85294118 14,4.85294118 C12.8284869,4.85294118 11.8787879,3.86533401 11.8787879,2.64705882 C11.8787879,1.42878364 12.8284869,0.441176471 14,0.441176471 C15.1715131,0.441176471 16.1212121,1.42878364 16.1212121,2.64705882 Z"
+                  id="Shape"/>
+        </g>
+        <path d="M9.75757576,18.5294118 L18.2424242,18.5294118 M7.63636364,22.0588235 L20.3636364,22.0588235 M14,9.26470588 L14,13.6764706 M11.8787879,11.4705882 L16.1212121,11.4705882"
+              id="Shape"/>
+    </g>
+    <g id="wn" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 6.000000)"
+       stroke="#000000">
+        <path d="M13.5757576,2.625 C22.4848485,3.5 27.5757576,9.625 27.1515152,28 L7.63636364,28 C7.63636364,20.125 16.1212121,22.3125 14.4242424,9.625"
+              id="Shape" stroke-width="1.5" fill="#FFFFFF"/>
+        <path d="M15.2727273,9.625 C15.5951515,12.17125 10.5636364,16.07375 8.48484848,17.5 C5.93939394,19.25 6.09212121,21.2975 4.24242424,21 C3.35830303,20.1775 5.43878788,18.34 4.24242424,18.375 C3.39393939,18.375 4.40363636,19.45125 3.39393939,20.125 C2.54545455,20.125 -0.00254545455,21 -1.90580876e-06,16.625 C-1.90580876e-06,14.875 5.09090909,6.125 5.09090909,6.125 C5.09090909,6.125 6.69454545,4.4625 6.78787879,3.0625 C6.16848485,2.19275 6.36363636,1.3125 6.36363636,0.4375 C7.21212121,-0.4375 8.90909091,2.625 8.90909091,2.625 L10.6060606,2.625 C10.6060606,2.625 11.2678788,0.882 12.7272727,0 C13.5757576,0 13.5757576,2.625 13.5757576,2.625"
+              id="Shape" stroke-width="1.5" fill="#FFFFFF"/>
+        <path d="M2.96969697,16.1875 C2.96969697,16.4291246 2.77975717,16.625 2.54545455,16.625 C2.31115192,16.625 2.12121212,16.4291246 2.12121212,16.1875 C2.12121212,15.9458754 2.31115192,15.75 2.54545455,15.75 C2.77975717,15.75 2.96969697,15.9458754 2.96969697,16.1875 Z"
+              id="Shape" stroke-width="1.5" fill="#000000"/>
+        <path d="M7.6363543,7.4375 C7.6363543,8.16235779 7.44641868,8.74997112 7.21212121,8.74997112 C6.97782375,8.74997112 6.78788812,8.16235779 6.78788812,7.4375 C6.78788812,6.71264221 6.97782375,6.12502888 7.21212121,6.12502888 C7.44641868,6.12502888 7.6363543,6.71264221 7.6363543,7.4375 L7.6363543,7.4375 Z"
+              id="Shape" stroke-width="1.499967" fill="#000000"
+              transform="translate(7.212121, 7.437500) rotate(30.000728) translate(-7.212121, -7.437500) "/>
+    </g>
+    <g id="wr" stroke-linecap="round" stroke-linejoin="round" transform="translate(9.000000, 8.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <polygon id="Shape" fill="#FFFFFF" points="0 26 22 26 22 23.4 0 23.4"/>
+        <polygon id="Shape" fill="#FFFFFF"
+                 points="2.44444444 23.4 2.44444444 19.9333333 19.5555556 19.9333333 19.5555556 23.4"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="1.62962963 4.33333333 1.62962963 0 4.88888889 0 4.88888889 1.73333333 8.96296296 1.73333333 8.96296296 0 13.037037 0 13.037037 1.73333333 17.1111111 1.73333333 17.1111111 0 20.3703704 0 20.3703704 4.33333333"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="20.3703704 4.33333333 17.9259259 6.93333333 4.07407407 6.93333333 1.62962963 4.33333333"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="17.9259259 6.93333333 17.9259259 17.7666667 4.07407407 17.7666667 4.07407407 6.93333333"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="17.9259259 17.7666667 19.1481481 19.9333333 2.85185185 19.9333333 4.07407407 17.7666667"/>
+        <line x1="1.62962963" y1="4.33333333" x2="20.3703704" y2="4.33333333" id="Shape"/>
+    </g>
+    <g id="wp" transform="translate(10.000000, 9.000000)" fill="#FFFFFF" stroke="#000000" stroke-linecap="round"
+       stroke-width="1.5">
+        <path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z"
+              id="Shape"/>
+    </g>
+    <g id="bk" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)"
+       stroke-width="1.5">
+        <line x1="15" y1="4.96764706" x2="15" y2="0" id="Shape" stroke="#000000"/>
+        <path d="M15,16.7647059 C15,16.7647059 18.8571429,10.1470588 17.5714286,7.5 C17.5714286,7.5 16.7142857,5.29411765 15,5.29411765 C13.2857143,5.29411765 12.4285714,7.5 12.4285714,7.5 C11.1428571,10.1470588 15,16.7647059 15,16.7647059"
+              id="Shape" stroke="#000000" fill="#000000"/>
+        <path d="M5.57142857,27.3529412 C10.2857143,30.4411765 18.8571429,30.4411765 23.5714286,27.3529412 L23.5714286,21.1764706 C23.5714286,21.1764706 31.2857143,17.2058824 28.7142857,11.9117647 C25.2857143,6.17647059 17.1428571,8.82352941 15,15.4411765 L15,18.5294118 L15,15.4411765 C12,8.82352941 3.85714286,6.17647059 1.28571429,11.9117647 C-1.28571429,17.2058824 5.57142857,20.7352941 5.57142857,20.7352941 L5.57142857,27.3529412 Z"
+              id="Shape" stroke="#000000" fill="#000000"/>
+        <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588" id="Shape" stroke="#000000"/>
+        <path d="M23.1428571,20.7352941 C23.1428571,20.7352941 30.4285714,17.2058824 28.3114286,12.2205882 C24.9857143,7.05882353 17.1428571,10.5882353 15,16.3235294 L15.0085714,18.1764706 L15,16.3235294 C12.8571429,10.5882353 4.20514286,7.05882353 1.71171429,12.2205882 C-0.428571429,17.2058824 5.87142857,20.1617647 5.87142857,20.1617647"
+              id="Shape" stroke="#FFFFFF"/>
+        <path d="M5.57142857,21.1764706 C10.2857143,18.5294118 18.8571429,18.5294118 23.5714286,21.1764706 M5.57142857,24.2647059 C10.2857143,21.6176471 18.8571429,21.6176471 23.5714286,24.2647059 M5.57142857,27.3529412 C10.2857143,24.7058824 18.8571429,24.7058824 23.5714286,27.3529412"
+              id="Shape" stroke="#FFFFFF"/>
+    </g>
+    <g id="bq" stroke-linecap="round" stroke-linejoin="round" transform="translate(3.000000, 4.000000)">
+        <g id="Group" fill="#000000">
+            <ellipse id="Oval" cx="2.61538462" cy="6.22222222" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="9.58974359" cy="3.55555556" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="17" cy="2.66666667" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="24.4102564" cy="3.55555556" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="31.3846154" cy="6.22222222" rx="2.3974359" ry="2.44444444"/>
+        </g>
+        <path d="M5.23076923,18.6666667 C12.6410256,17.3333333 23.5384615,17.3333333 28.7692308,18.6666667 L30.9487179,7.55555556 L24.4102564,17.7777778 L24.1487179,5.24444444 L19.6153846,17.3333333 L17,4.44444444 L14.3846154,17.3333333 L9.85128205,5.24444444 L9.58974359,17.7777778 L3.05128205,7.55555556 L5.23076923,18.6666667 Z"
+              id="crown" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M5.23076923,18.6666667 C5.23076923,20.4444444 6.53846154,20.4444444 7.41025641,22.2222222 C8.28205128,23.5555556 8.28205128,23.1111111 7.84615385,25.3333333 C6.53846154,26.2222222 6.53846154,27.5555556 6.53846154,27.5555556 C5.23076923,28.8888889 6.97435897,29.7777778 6.97435897,29.7777778 C12.6410256,30.6666667 21.3589744,30.6666667 27.025641,29.7777778 C27.025641,29.7777778 28.3333333,28.8888889 27.025641,27.5555556 C27.025641,27.5555556 27.4615385,26.2222222 26.1538462,25.3333333 C25.7179487,23.1111111 25.7179487,23.5555556 26.5897436,22.2222222 C27.4615385,20.4444444 28.7692308,20.4444444 28.7692308,18.6666667 C21.3589744,17.3333333 12.6410256,17.3333333 5.23076923,18.6666667 Z"
+              id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M6.97435897,29.7777778 C13.4672777,32.080866 20.5327223,32.080866 27.025641,29.7777778" id="Shape"
+              stroke="#000000" stroke-width="1.5"/>
+        <path d="M6.97435897,21.3333333 C13.4672777,19.0302452 20.5327223,19.0302452 27.025641,21.3333333" id="Shape"
+              stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="8.28205128" y1="23.5555556" x2="25.7179487" y2="23.5555556" id="Shape" stroke="#FFFFFF"
+              stroke-width="1.5"/>
+        <path d="M7.41025641,26.2222222 C13.6372326,28.3241535 20.3627674,28.3241535 26.5897436,26.2222222" id="Shape"
+              stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M6.53846154,28.8888889 C13.2948481,31.4031829 20.7051519,31.4031829 27.4615385,28.8888889" id="Shape"
+              stroke="#FFFFFF" stroke-width="1.5"/>
+    </g>
+    <g id="bb" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 5.000000)"
+       stroke-width="1.5">
+        <g id="Group" fill="#000000" stroke="#000000">
+            <path d="M2.54545455,27.3529412 C5.42181818,26.4970588 11.1236364,27.7323529 14,25.5882353 C16.8763636,27.7323529 22.5781818,26.4970588 25.4545455,27.3529412 C25.4545455,27.3529412 26.8545455,27.8294118 28,29.1176471 C27.4230303,29.9735294 26.6,29.9911765 25.4545455,29.5588235 C22.5781818,28.7029412 16.8763636,29.9647059 14,28.6764706 C11.1236364,29.9647059 5.42181818,28.7029412 2.54545455,29.5588235 C1.39660606,29.9911765 0.574424242,29.9735294 0,29.1176471 C1.14884848,27.4058824 2.54545455,27.3529412 2.54545455,27.3529412 Z"
+                  id="Shape"/>
+            <path d="M7.63636364,23.8235294 C9.75757576,26.0294118 18.2424242,26.0294118 20.3636364,23.8235294 C20.7878788,22.5 20.3636364,22.0588235 20.3636364,22.0588235 C20.3636364,19.8529412 18.2424242,18.5294118 18.2424242,18.5294118 C22.9090909,17.2058824 23.3333333,8.38235294 14,4.85294118 C4.66666667,8.38235294 5.09090909,17.2058824 9.75757576,18.5294118 C9.75757576,18.5294118 7.63636364,19.8529412 7.63636364,22.0588235 C7.63636364,22.0588235 7.21212121,22.5 7.63636364,23.8235294 Z"
+                  id="Shape"/>
+            <path d="M16.1212121,2.64705882 C16.1212121,3.86533401 15.1715131,4.85294118 14,4.85294118 C12.8284869,4.85294118 11.8787879,3.86533401 11.8787879,2.64705882 C11.8787879,1.42878364 12.8284869,0.441176471 14,0.441176471 C15.1715131,0.441176471 16.1212121,1.42878364 16.1212121,2.64705882 Z"
+                  id="Shape"/>
+        </g>
+        <path d="M9.75757576,18.5294118 L18.2424242,18.5294118 M7.63636364,22.0588235 L20.3636364,22.0588235 M14,9.26470588 L14,13.6764706 M11.8787879,11.4705882 L16.1212121,11.4705882"
+              id="Shape" stroke="#FFFFFF"/>
+    </g>
+    <g id="bn" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 6.000000)">
+        <path d="M13.5757576,2.63636364 C22.4848485,3.51515152 27.5757576,9.66666667 27.1515152,28.1212121 L7.63636364,28.1212121 C7.63636364,20.2121212 16.1212121,22.4090909 14.4242424,9.66666667"
+              id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M15.2727273,9.66666667 C15.5951515,12.2239394 10.5636364,16.1433333 8.48484848,17.5757576 C5.93939394,19.3333333 6.09212121,21.389697 4.24242424,21.0909091 C3.35830303,20.2648485 5.43878788,18.4193939 4.24242424,18.4545455 C3.39393939,18.4545455 4.40363636,19.5354545 3.39393939,20.2121212 C2.54545455,20.2121212 -0.00254545455,21.0909091 -1.90580876e-06,16.6969697 C-1.90580876e-06,14.9393939 5.09090909,6.15151515 5.09090909,6.15151515 C5.09090909,6.15151515 6.69454545,4.48181818 6.78787879,3.07575758 C6.16848485,2.20224242 6.36363636,1.31818182 6.36363636,0.439393939 C7.21212121,-0.439393939 8.90909091,2.63636364 8.90909091,2.63636364 L10.6060606,2.63636364 C10.6060606,2.63636364 11.2678788,0.885818182 12.7272727,0 C13.5757576,0 13.5757576,2.63636364 13.5757576,2.63636364"
+              id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M2.96969697,16.2575758 C2.96969697,16.5002463 2.77975717,16.6969697 2.54545455,16.6969697 C2.31115192,16.6969697 2.12121212,16.5002463 2.12121212,16.2575758 C2.12121212,16.0149052 2.31115192,15.8181818 2.54545455,15.8181818 C2.77975717,15.8181818 2.96969697,16.0149052 2.96969697,16.2575758 Z"
+              id="Shape" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/>
+        <path d="M7.6363543,7.46969697 C7.6363543,8.19769267 7.44641868,8.78784979 7.21212121,8.78784979 C6.97782375,8.78784979 6.78788812,8.19769267 6.78788812,7.46969697 C6.78788812,6.74170127 6.97782375,6.15154415 7.21212121,6.15154415 C7.44641868,6.15154415 7.6363543,6.74170127 7.6363543,7.46969697 L7.6363543,7.46969697 Z"
+              id="Shape" stroke="#FFFFFF" stroke-width="1.499967" fill="#FFFFFF"
+              transform="translate(7.212121, 7.469697) rotate(30.000728) translate(-7.212121, -7.469697) "/>
+        <path d="M15.7393939,2.98787879 L15.3575758,4.26212121 L15.7818182,4.39393939 C18.4545455,5.27272727 20.5757576,6.58212121 22.4848485,10.3257576 C24.3939394,14.0693939 25.2424242,19.3860606 24.8181818,28.1212121 L24.7757576,28.5606061 L26.6848485,28.5606061 L26.7272727,28.1212121 C27.1515152,19.2806061 25.9806061,13.3136364 23.969697,9.36787879 C21.9587879,5.42212121 19.0569697,3.53272727 16.1721212,3.07575758 L15.7393939,2.98787879 Z"
+              id="Shape" fill="#FFFFFF"/>
+    </g>
+    <g id="br" stroke-linecap="round" stroke-linejoin="round" transform="translate(9.000000, 8.000000)">
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000" points="0 26 22 26 22 23.4 0 23.4"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="2.85185185 19.9333333 4.07407407 17.7666667 17.9259259 17.7666667 19.1481481 19.9333333"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="2.44444444 23.4 2.44444444 19.9333333 19.5555556 19.9333333 19.5555556 23.4"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="4.07407407 17.7666667 4.07407407 6.5 17.9259259 6.5 17.9259259 17.7666667"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="4.07407407 6.5 1.62962963 4.33333333 20.3703704 4.33333333 17.9259259 6.5"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="1.62962963 4.33333333 1.62962963 0 4.88888889 0 4.88888889 1.73333333 8.96296296 1.73333333 8.96296296 0 13.037037 0 13.037037 1.73333333 17.1111111 1.73333333 17.1111111 0 20.3703704 0 20.3703704 4.33333333"/>
+        <polyline id="Shape" stroke="#FFFFFF"
+                  points="2.44444444 22.9666667 19.5555556 22.9666667 19.5555556 22.9666667"/>
+        <line x1="3.25925926" y1="19.5" x2="18.7407407" y2="19.5" id="Shape" stroke="#FFFFFF"/>
+        <line x1="4.07407407" y1="17.7666667" x2="17.9259259" y2="17.7666667" id="Shape" stroke="#FFFFFF"/>
+        <line x1="4.07407407" y1="6.5" x2="17.9259259" y2="6.5" id="Shape" stroke="#FFFFFF"/>
+        <line x1="1.62962963" y1="4.33333333" x2="20.3703704" y2="4.33333333" id="Shape" stroke="#FFFFFF"/>
+    </g>
+    <g id="bp" transform="translate(10.000000, 8.000000)" fill="#000000" stroke="#000000" stroke-linecap="round"
+       stroke-width="1.5">
+        <path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z"
+              id="Shape"/>
+    </g>
+</svg>
+<header><h1>Opening practice</h1><div id="sets" role="group" aria-label="Openings to practice"></div></header>
+<p id="warn" role="alert" hidden></p>
+<main>
+<div id="say" aria-live="polite"><h2></h2><p></p></div>
+<div id="boardbox"><div id="board"><div id="sq"></div><div id="pcs"></div></div></div>
+<div id="side">
+<div class="row"><button id="next">Next</button><button id="hint">Hint</button><button id="show">Show answer</button><button id="skip">Skip</button></div>
+<p id="mv"></p>
+<div id="modes" role="group" aria-label="Practice type"><button data-m="line">Full lines</button><button data-m="spot">Random positions</button></div>
+<p id="know"></p><div class="bar"><b></b></div>
+<details><summary>All lines</summary><div id="lines"></div></details>
+</div></main>
+<footer>A move is “known” when you get it right 2 times in a row. Your progress is saved in practice.db. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
+<script>var exports={};</script><script src="chess.js"></script><script src="lines.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const SETS=[['we4','White: 1.e4'],['be4','Black vs e4'],['bd4','Black vs d4'],['bnf3','Black vs Nf3'],['bc4','Black vs c4 and others']];
+const keyOf=c=>c.fen().split(' ').slice(0,4).join(' ');
+const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0).toString(36)};
+
+// Build the tree. Same position by another move order counts as one.
+const answers={w:{},b:{}};           // position -> your move
+const lines=LINES.map(([set,name,text,note],n)=>{
+  const side=set[0],c=new Chess(),moves=text.split(' '),keys=[keyOf(c)],asks=[];
+  moves.forEach((san,i)=>{
+    if(c.turn()===side&&!(side==='w'&&i===0)){asks.push({id:side+hash(keys[i]),ply:i});answers[side][keys[i]]=san}
+    c.move(san);keys.push(keyOf(c));
+  });
+  return {n,set,side,name,note,moves,keys,asks};
+});
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let prog={},today={total:0,right:0};   // prog: id -> {s: right in a row, m: misses}
+let sets=store.get('op-sets',SETS.map(s=>s[0])).filter(x=>SETS.some(s=>s[0]===x));if(!sets.length)sets=SETS.map(s=>s[0]);
+let mode=store.get('op-mode','line');
+
+// Progress lives in the SQLite file. Answers are sent one at a time, in order.
+const warn=t=>{$('#warn').textContent=t;$('#warn').hidden=!t};
+const queue=[];let sending=false;
+async function call(path,body){
+  const r=await fetch(path,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status);return r.json();
+}
+async function send(){
+  if(sending)return;sending=true;
+  while(queue.length){
+    try{const s=await call('/api/answer',queue[0]);queue.shift();if(!queue.length){prog=s.progress;today=s.today;stats()}warn('')}
+    catch{warn('Not saved yet. Is the start window still open? Trying again.');await new Promise(r=>setTimeout(r,3000))}
+  }
+  sending=false;
+}
+function record(id,ok){
+  const p=prog[id]||{s:0,m:0};prog[id]={s:ok?p.s+1:0,m:p.m+(ok?0:1)};
+  today={total:today.total+1,right:today.right+(ok?1:0)};stats();
+  queue.push({id,ok,fen:game.fen(),move:answers[side][keyOf(game)]});send();
+}
+const need=id=>{const p=prog[id];return !p?1:p.s===0?3:p.s===1?.7:.12};
+const pick=(a,w)=>{let r=Math.random()*a.reduce((s,x)=>s+w(x),0);for(const x of a)if((r-=w(x))<0)return x;return a[a.length-1]};
+
+// Board
+const sq=$('#sq'),pcs=$('#pcs');let game=new Chess(),side='w',els=[],last=null,sel=null;
+const place=(el,s)=>{let x=s.charCodeAt(0)-97,y=8-s[1];if(side==='b'){x=7-x;y=7-y}el.style.transform=`translate(${x*100}%,${y*100}%)`};
+const NAMES={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
+function squares(){
+  sq.innerHTML=Array.from({length:64},(_,i)=>{let x=i%8,y=i>>3;const fx=side==='b'?7-x:x,ry=side==='b'?y+1:8-y,s='abcdefgh'[fx]+ry;
+    return `<button data-s="${s}" class="${(fx+ry)%2?'d':''}">${x===0?`<i class="r">${ry}</i>`:''}${y===7?`<i class="f">${s[0]}</i>`:''}</button>`}).join('');
+}
+const cell=s=>sq.querySelector(`[data-s="${s}"]`);
+const clear=(...c)=>sq.querySelectorAll('button').forEach(b=>b.classList.remove(...c));
+function draw(jump){
+  const now=[];for(const r of game.board())for(const p of r)if(p)now.push({s:p.square,k:p.color+p.type});
+  let pool=jump?(els.forEach(e=>e.el.remove()),[]):els;const out=[];
+  const left=now.filter(n=>{const i=pool.findIndex(e=>e.s===n.s&&e.k===n.k);if(i<0)return true;out.push(...pool.splice(i,1))});
+  for(const n of left){let i=pool.findIndex(e=>e.k===n.k),e;
+    if(i>=0){e=pool.splice(i,1)[0];e.s=n.s}else{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 40 40');el.innerHTML=`<use href="#${n.k}"/>`;pcs.append(el);e={...n,el}}
+    out.push(e)}
+  pool.forEach(e=>e.el.remove());els=out;els.forEach(e=>place(e.el,e.s));
+  clear('last','sel','dot','hint','no','yes');if(last){cell(last.from).classList.add('last');cell(last.to).classList.add('last')}
+  sq.querySelectorAll('button').forEach(b=>{const p=game.get(b.dataset.s);b.setAttribute('aria-label',b.dataset.s+(p?` ${p.color==='w'?'white':'black'} ${NAMES[p.type]}`:''))});
+  const h=game.history();$('#mv').textContent=h.map((m,i)=>i%2?m:(i/2+1)+'. '+m).join(' ')||'Start position';
+}
+
+// Practice
+let gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],retry=false,only=null,prev=-1,spot=false,prevSpot='';
+const say=(h,p,c='')=>{$('#say').className=c;$('#say h2').textContent=h;$('#say p').textContent=p||''};
+const later=(f,ms)=>{const g=gen;setTimeout(()=>g===gen&&f(),ms)};
+const setName=id=>SETS.find(s=>s[0]===id)[1];
+const active=()=>lines.filter(l=>sets.includes(l.set));
+const buttons=()=>{$('#next').hidden=waiting||!done;$('#hint').hidden=$('#show').hidden=!waiting;$('#skip').hidden=done};let done=false;
+function begin(l,upto){
+  line=l;path=[...l.moves];done=false;waiting=false;sel=null;last=null;tries=0;missed=false;
+  side=l.side;game=new Chess();squares();
+  ply=upto;for(let i=0;i<upto;i++){const m=game.move(path[i]);last=m}
+  draw(true);buttons();
+}
+function start(){
+  gen++;misses=[];
+  if(again.length){const a=again.shift();retry=true;return ask1(a)}
+  retry=false;
+  if(mode==='spot'&&!only){
+    const all=active().flatMap(l=>l.asks.map(a=>({l,...a}))),uniq=[...new Map(all.map(a=>[a.id,a])).values()];
+    const pool=uniq.length>1?uniq.filter(a=>a.id!==prevSpot):uniq;const a=pick(pool,x=>need(x.id));prevSpot=a.id;return ask1(a);
+  }
+  spot=false;
+  let l=only;
+  if(!l){let pool=active();if(pool.length>1)pool=pool.filter(x=>x.n!==prev);l=pick(pool,x=>.2+x.asks.reduce((s,a)=>s+need(a.id),0)/(x.asks.length||1))}
+  prev=l.n;begin(l,l.side==='w'?1:0);
+  say(l.side==='w'?'You are White':'You are Black',setName(l.set));later(step,600);
+}
+function ask1(a){spot=true;begin(a.l,a.ply-1);say(retry?'You missed this one':a.l.side==='w'?'You are White':'You are Black',retry?'Try it again.':setName(a.l.set));later(step,700)}
+function step(){
+  const k=keyOf(game);
+  if(game.turn()===side){if(answers[side][k])return ask();return finish()}
+  let san=path[ply];
+  if(!san){ // the line ended, but another line can go on from here
+    const c=[];for(const l of active())if(!only&&l.side===side){const i=l.keys.indexOf(k);if(i>=0&&l.moves[i])c.push(l)}
+    if(!c.length)return finish();
+    const l=pick(c,x=>.1+x.asks.reduce((s,a)=>s+need(a.id),0));line=l;path=[...game.history(),...l.moves.slice(l.keys.indexOf(k))];san=path[ply];
+  }
+  last=game.move(san);ply++;draw();
+  if(answers[side][keyOf(game)])ask();else later(finish,400);
+}
+function ask(){waiting=true;tries=0;missed=false;buttons();const n=Math.ceil(ply/2);
+  say('Your move',ply?`${side==='w'?'Black':'White'} played ${game.history().at(-1)}.`:'')}
+const askId=()=>side+hash(keyOf(game));
+function miss(){if(!missed){missed=true;record(askId(),false);const l=line,p=ply;const src=lines.find(x=>x.side===side&&x.keys.indexOf(keyOf(game))>=0&&x.moves[x.keys.indexOf(keyOf(game))]);if(src)misses.push({l:src,ply:src.keys.indexOf(keyOf(game)),id:askId()})}}
+function reveal(){miss();const m=new Chess(game.fen()).move(answers[side][keyOf(game)]);clear('hint','sel','dot');sel=null;cell(m.from).classList.add('hint');cell(m.to).classList.add('hint');say('The move is '+m.san,'Play it on the board.')}
+function hint(){miss();const m=new Chess(game.fen()).move(answers[side][keyOf(game)]);clear('hint');cell(m.from).classList.add('hint');say('Hint','Move this '+NAMES[m.piece]+'.')}
+function play(from,to){
+  if(!waiting)return false;let m;const want=answers[side][keyOf(game)];
+  try{m=new Chess(game.fen()).move({from,to,promotion:'q'})}catch{return false}
+  if(m.san!==want){miss();tries++;clear('no');cell(to).classList.add('no');later(()=>clear('no'),700);
+    if(tries>=3)reveal();else say(m.san+' is not in your plan','Try again.','bad');return false}
+  if(!missed)record(askId(),true);
+  waiting=false;last=game.move(want);ply++;draw();cell(to).classList.add('yes');buttons();
+  if(path[ply-1]!==want)path=game.history();
+  say(missed?'Yes, '+want:'Correct',missed?'You will see this one again.':want,'good');
+  later(spot?finish:step,spot?900:650);return true;
+}
+function finish(){
+  waiting=false;
+  if(misses.length)again.push(...misses.filter(m=>!again.some(a=>a.id===m.id)));
+  const n=misses.length;misses=[];
+  if(spot&&!n)return start();
+  done=true;buttons();
+  if(spot)return say('You will see this one again','Look at the board, then press Next.');
+  say(n?`Line done, ${n} missed`:'Line done, no mistakes',line.name+'.'+(line.note&&ply===line.moves.length?' '+line.note:''),n?'':'good');
+}
+
+// Input: tap, drag or keyboard
+const mine=s=>{const p=game.get(s);return p&&p.color===side};
+function select(s){sel=s;clear('sel','dot');if(!s)return;cell(s).classList.add('sel');for(const m of game.moves({square:s,verbose:true}))cell(m.to).classList.add('dot')}
+function tap(s){if(!waiting)return;if(sel&&sel!==s&&!mine(s)){const f=sel;select(null);play(f,s)}else select(mine(s)&&sel!==s?s:null)}
+const at=e=>{const r=$('#board').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);if(x<0||y<0||x>7||y>7)return null;return sq.children[y*8+x].dataset.s};
+let drag=null;const bd=$('#board');
+bd.addEventListener('pointerdown',e=>{if(!waiting||e.button)return;const s=at(e);if(!s)return;if(!mine(s))return tap(s);
+  const was=sel===s;select(s);drag={s,was,x:e.clientX,y:e.clientY,moved:false,e:els.find(p=>p.s===s),g:gen};bd.setPointerCapture(e.pointerId)});
+bd.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;if(!drag.moved||!drag.e)return;
+  const r=bd.getBoundingClientRect(),w=r.width/8;drag.e.el.classList.add('drag');drag.e.el.style.transform=`translate(${e.clientX-r.left-w/2}px,${e.clientY-r.top-w/2}px)`});
+const drop=e=>{if(!drag)return;const d=drag;drag=null;d.e?.el.classList.remove('drag');if(d.g!==gen)return;
+  if(!d.moved){if(d.was)select(null);return}
+  const s=e.type==='pointerup'?at(e):null;select(null);if(!(s&&s!==d.s&&play(d.s,s))&&d.e)place(d.e.el,d.s)};
+bd.addEventListener('pointerup',drop);bd.addEventListener('pointercancel',drop);
+sq.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');if(b)tap(b.dataset.s)}});
+$('#next').onclick=start;$('#skip').onclick=()=>{again=retry?again:[];start()};$('#hint').onclick=()=>waiting&&hint();$('#show').onclick=()=>waiting&&reveal();
+
+// Choices and progress
+const reset=()=>{again=[];only=null;start()};
+$('#sets').innerHTML=SETS.map(s=>`<button data-k="${s[0]}">${s[1]}</button>`).join('');
+$('#sets').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const on=sets.includes(k);if(on&&sets.length===1)return;sets=on?sets.filter(x=>x!==k):[...sets,k];store.set('op-sets',sets);stats();reset()};
+$('#modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;store.set('op-mode',m);stats();reset()};
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;again=[];only=lines[b.dataset.n];stats();start();scrollTo({top:0})};
+function stats(){
+  document.querySelectorAll('#sets button').forEach(b=>b.setAttribute('aria-pressed',sets.includes(b.dataset.k)));
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',!only&&b.dataset.m===mode));
+  const ids=[...new Set(active().flatMap(l=>l.asks.map(a=>a.id)))],k=ids.filter(i=>prog[i]?.s>=2).length;
+  $('#know').textContent=(only?`Repeating one line: ${only.name}. `:'')+`You know ${k} of ${ids.length} moves`+(today.total?`. Today: ${today.right} of ${today.total} right`:'');$('.bar b').style.width=k/ids.length*100+'%';
+  $('#lines').innerHTML=SETS.map(([id,n])=>`<h3>${n}</h3>`+lines.filter(l=>l.set===id).map(l=>`<button data-n="${l.n}"><span>${l.name}</span><span>${l.asks.filter(a=>prog[a.id]?.s>=2).length} of ${l.asks.length}</span></button>`).join('')).join('');
+}
+stats();
+(async()=>{
+  for(;;){try{const s=await call('/api/state');prog=s.progress;today=s.today;warn('');break}
+    catch{warn('Cannot open your saved progress. Is the start window still open?');await new Promise(r=>setTimeout(r,2000))}}
+  stats();start();
+})();
+}
+</script></body></html>
