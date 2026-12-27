@@ -32,3 +32,73 @@
 [Result "*"]
 
 1. Nf3 f5 2. d3 Nf6 3. e4 d6 4. exf5 Bxf5 5. d4 Qd7 *
+
+[Event "Reti - immediate g3"]
+[Result "*"]
+
+1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. c4 O-O 6. d4 d5 7. Qc2 c6 *
+
+[Event "Reti - double fianchetto"]
+[Result "*"]
+
+1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. b3 O-O 6. c4 b6 7. Bb2 Bb7 *
+
+[Event "Reti - early d4"]
+[Result "*"]
+
+1. Nf3 f5 2. d4 Nf6 3. c4 e6 4. g3 d5 5. Nc3 Be7 *
+
+[Event "Reti - queenside knight"]
+[Result "*"]
+
+1. Nf3 f5 2. c4 Nf6 3. Nc3 e6 4. g3 b6 5. Bg2 Bb7 *
+
+[Event "Reti - e3"]
+[Result "*"]
+
+1. Nf3 f5 2. e3 Nf6 3. d4 e6 4. Bd3 Be7 *
+
+[Event "Reti - bishop to g5"]
+[Result "*"]
+
+1. Nf3 f5 2. d4 Nf6 3. Bg5 e6 4. Nbd2 Be7 5. Bxf6 Bxf6 *
+
+[Event "Reti - queenside expansion"]
+[Result "*"]
+
+1. Nf3 f5 2. b4 e6 3. a3 Nf6 4. c4 c5 *
+
+[Event "Reti - h3 and g4"]
+[Result "*"]
+
+1. Nf3 f5 2. h3 Nf6 3. d4 e6 4. Bf4 b6 *
+
+[Event "Lisitsyn - early d3"]
+[Result "*"]
+
+1. Nf3 f5 2. e4 fxe4 3. d3 exf3 4. Qxf3 Nc6 5. Nc3 Nf6 *
+
+[Event "Lisitsyn - knight retreat"]
+[Result "*"]
+
+1. Nf3 f5 2. e4 fxe4 3. Ng5 Nf6 4. Nc3 d5 5. d3 h6 6. Nh3 Bxh3 *
+
+[Event "Mistake - knight on e5"]
+[Result "*"]
+
+1. Nf3 f5 2. Ne5 d6 3. Nf7 Kxf7 4. e4 e6 5. g4 fxe4 {The king can take on f7 because no white piece protects the invading knight.} *
+
+[Event "Mistake - unsupported g4"]
+[Result "*"]
+
+1. Nf3 f5 2. g4 fxg4 3. Ne5 d6 4. Nc4 e5 {Take the pawn, then use d6 to drive the knight off e5.} *
+
+[Event "Mistake - Lisitsyn recapture"]
+[Result "*"]
+
+1. Nf3 f5 2. e4 fxe4 3. Ng5 Nf6 4. Nxe4 Nxe4 5. d4 d5 6. Nd2 Nf6 {The knight on f6 protects e4. Count the attackers before returning the gambit pawn.} *
+
+[Event "Mistake - loose pawn on e4"]
+[Result "*"]
+
+1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. e4 fxe4 6. Ne1 O-O 7. d3 exd3 {Taking on e4 attacks the knight on f3 and gives Black time to castle.} *

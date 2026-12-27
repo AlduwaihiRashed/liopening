@@ -67,3 +67,128 @@
 [Result "*"]
 
 1. d3 c5 2. e4 {Now it is your Sicilian.} *
+
+[Event "English - Nf3 first"]
+[Result "*"]
+
+1. c4 f5 2. Nf3 Nf6 3. g3 e6 4. Bg2 Be7 *
+
+[Event "English - g3 first"]
+[Result "*"]
+
+1. c4 f5 2. g3 e5 3. Bg2 Nf6 4. Nc3 Bb4 *
+
+[Event "English - d4 first"]
+[Result "*"]
+
+1. c4 f5 2. d4 Nf6 3. g3 e6 4. Bg2 Be7 *
+
+[Event "English - early b3"]
+[Result "*"]
+
+1. c4 f5 2. b3 e5 3. Bb2 d6 4. e3 Nf6 *
+
+[Event "English - early e3"]
+[Result "*"]
+
+1. c4 f5 2. e3 e5 3. Be2 Be7 4. Nh3 d6 *
+
+[Event "English - central challenge"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. e4 fxe4 4. d3 exd3 5. Bxd3 e6 *
+
+[Event "English - fianchetto with e4"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. g3 e6 4. Bg2 Be7 5. e4 Nxe4 6. Nxe4 fxe4 7. Bxe4 O-O *
+
+[Event "Larsen - fianchetto and c4"]
+[Result "*"]
+
+1. b3 f5 2. Bb2 Nf6 3. c4 e6 4. g3 c6 5. Bg2 d5 *
+
+[Event "Bird - early e4"]
+[Result "*"]
+
+1. f4 f5 2. e4 fxe4 3. d3 exd3 4. Bxd3 Nf6 *
+
+[Event "King's fianchetto - d4"]
+[Result "*"]
+
+1. g3 f5 2. Bg2 Nf6 3. d4 e6 4. c4 Be7 5. Nf3 O-O *
+
+[Event "Van Geet - Sicilian"]
+[Result "*"]
+
+1. Nc3 c5 2. e4 Nc6 3. Nf3 g6 4. d4 cxd4 *
+
+[Event "Mieses - Sicilian"]
+[Result "*"]
+
+1. d3 c5 2. e4 Nc6 3. Nf3 Nf6 4. c3 g6 *
+
+[Event "Flank - a3"]
+[Result "*"]
+
+1. a3 e5 2. e4 Nf6 3. Nc3 Nc6 *
+
+[Event "Flank - a4"]
+[Result "*"]
+
+1. a4 e5 2. e4 Nf6 3. Nc3 Bb4 *
+
+[Event "Flank - h3"]
+[Result "*"]
+
+1. h3 e5 2. e4 Nf6 3. Nc3 d5 *
+
+[Event "Flank - h4"]
+[Result "*"]
+
+1. h4 d5 2. d4 c5 3. e3 Nf6 *
+
+[Event "Knight on a3"]
+[Result "*"]
+
+1. Na3 e5 2. c4 Nf6 3. d3 Nc6 *
+
+[Event "Knight on h3"]
+[Result "*"]
+
+1. Nh3 d5 2. d4 Nf6 3. Nf4 c5 *
+
+[Event "Mistake - weak light squares"]
+[Result "*"]
+
+1. f3 e5 2. e3 Nc6 3. Bb5 Qh4+ {The f-pawn has cleared the h4-e1 diagonal. Develop with e5 and watch for a queen check.} *
+
+[Event "Mistake - Grob pawn"]
+[Result "*"]
+
+1. g4 d5 2. f3 e5 3. Bg2 Nc6 4. d3 Bc5 {White spent two moves on the kingside. Occupy the center with d5 and e5.} *
+
+[Event "English - early Nd5"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. Nd5 e5 4. e3 d6 5. Ne2 c6 *
+
+[Event "Mistake - premature e4"]
+[Result "*"]
+
+1. b3 f5 2. Bb2 Nf6 3. e4 fxe4 4. d3 e5 5. dxe4 Bc5 {After taking on e4, play e5 to open the diagonal for the f8 bishop.} *
+
+[Event "Mistake - loose bishop"]
+[Result "*"]
+
+1. g3 f5 2. Bg2 Nf6 3. Bxb7 Bxb7 4. Nf3 c5 5. d3 Qc8 {The bishop on c8 guards b7. Recapture and develop in one move.} *
+
+[Event "Mistake - Fool's mate"]
+[Result "0-1"]
+
+1. f3 e5 2. g4 Qh4# {Moving both pawns leaves the e1-h4 diagonal open and takes away the king's escape.} 0-1
+
+[Event "Saragossa - c3"]
+[Result "*"]
+
+1. c3 e5 2. d4 e4 3. Bf4 d5 *

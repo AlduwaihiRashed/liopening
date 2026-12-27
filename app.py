@@ -5,73 +5,26 @@ It needs only Python 3.8 or newer. Nothing else to install.
 """
 import json
 import os
+import sqlite3
 import sys
 import threading
 import webbrowser
-from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pgn
+import store
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "web"
 OPENINGS = HERE / "openings"
-SAVE = HERE / "progress.json"
 FIRST_PORT = 8765
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"}
 
-LOCK = threading.Lock()  # one change to the save file at a time
-
-
-def today():
-    return datetime.now().strftime("%Y-%m-%d")
-
-
-def load_progress():
-    """A damaged file raises an error, so that we never write over it."""
-    try:
-        data = json.loads(SAVE.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        data = {"moves": {}, "today": {}}
-    if not (isinstance(data, dict) and isinstance(data.get("moves"), dict) and isinstance(data.get("today"), dict)):
-        raise ValueError(f"{SAVE.name} is damaged")
-    if data["today"].get("date") != today():
-        data["today"] = {"date": today(), "total": 0, "right": 0}
-    return data
-
-
-def store_progress(data):
-    temp = SAVE.with_name(SAVE.name + ".tmp")
-    temp.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
-    os.replace(temp, SAVE)  # the old file stays whole until the new one is ready
-
-
-def save_answer(data, a):
-    move_id, ok = a["id"], a["ok"]
-    if not (isinstance(move_id, str) and 0 < len(move_id) <= 100 and isinstance(ok, bool)):
-        raise ValueError("bad answer")
-    old = data["moves"].get(move_id, {"streak": 0, "misses": 0})
-    # A right answer adds to the streak, a miss sets it to 0.
-    data["moves"][move_id] = {"streak": old["streak"] + 1 if ok else 0, "misses": old["misses"] + (not ok)}
-    data["today"]["total"] += 1
-    data["today"]["right"] += ok
-
-
-def reset(data, a):
-    if a.get("all") is True:
-        data["moves"] = {}
-        data["today"] = {"date": today(), "total": 0, "right": 0}
-        return
-    ids = a["ids"]
-    if not (isinstance(ids, list) and all(isinstance(i, str) for i in ids)):
-        raise ValueError("bad reset")
-    for move_id in ids:
-        data["moves"].pop(move_id, None)
-
-
-CHANGES = {"/api/answer": save_answer, "/api/reset": reset}
+LOCK = threading.Lock()  # one use of the database at a time
+CHANGES = {"/api/answer": store.save_answer, "/api/reset": store.reset}
+STORE_ERRORS = (OSError, sqlite3.Error)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -101,8 +54,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/state":
             try:
                 with LOCK:
-                    return self.send(200, load_progress())
-            except (OSError, ValueError) as e:
+                    return self.send(200, store.read())
+            except STORE_ERRORS as e:
                 print("Could not open your progress:", e)
                 return self.send(500, {"error": "could not open progress"})
         file = WEB / (path.lstrip("/") or "index.html")
@@ -127,16 +80,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, {"error": "bad request"})
         try:
             with LOCK:
-                data = load_progress()
-                try:
-                    change(data, body)
-                except (ValueError, KeyError, TypeError):
-                    return self.send(400, {"error": "bad request"})
-                store_progress(data)
+                data = store.write(change, body)
             self.send(200, data)
-        except (OSError, ValueError) as e:
+        except STORE_ERRORS as e:
             print("Could not save:", e)
             self.send(500, {"error": "could not save"})
+        except (ValueError, KeyError, TypeError):
+            self.send(400, {"error": "bad request"})
 
     def log_message(self, *args):
         pass

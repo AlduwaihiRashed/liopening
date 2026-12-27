@@ -8,13 +8,15 @@ It runs on your own computer, works without internet, and needs no account.
 
 - Play through your opening lines against the replies in your PGN files.
 - Practice full lines, random positions, or one line again and again.
+- Moves come back after 1, 3, 7 and then 21 days. A missed move starts over. Due moves come first.
+- A missed move comes back by surprise, after 1 to 4 other rounds, chosen at random.
 - See how many moves you know. A move is known when you get it right 2 times in a row.
 - Reset your progress for one line, one opening, or everything.
 - Add your own openings by putting a PGN file in a folder.
 
 ## What is coming
 
-**Next:** spaced repetition, and explanations on each move.
+**Next:** the rest of spaced repetition, and explanations on each move.
 After that: trouble spots, many more openings, and automatic PGN checks.
 See the [roadmap](ROADMAP.md) for details and how to help.
 
@@ -63,13 +65,18 @@ you are allowed to publish.
 
 ## Your progress
 
-It is saved in `progress.json`, next to `app.py`. It stays on your computer and git ignores it.
+It is saved in `practice.db`, an SQLite database next to `app.py`. It stays on your computer and git ignores it.
+For each move it keeps when you last answered it, when it comes back, and every answer you gave.
+
+If you have a `progress.json` from an earlier version, it is copied into the database
+on the first start and renamed to `progress.json.old`.
 
 - **Reset some:** open "All lines" in the app. Use "Reset opening", or the ↺ button next to a line.
   Moves that other lines share are reset for them too.
+  Your past answers stay in the database.
 - **Reset everything:** "Reset all progress" at the bottom of the same list,
-  or stop the app and delete `progress.json`.
-- **Back up:** copy `progress.json`.
+  or stop the app and delete `practice.db`.
+- **Back up:** stop the app, then copy `practice.db`.
 
 The app also remembers which openings you turned on. Your browser keeps that.
 

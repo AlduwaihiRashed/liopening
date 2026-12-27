@@ -231,7 +231,7 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <p id="know"></p><div class="bar"><b></b></div>
 <details><summary>All lines</summary><div id="lines"></div></details>
 </div></main>
-<footer>A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in progress.json. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
+<footer>A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in practice.db. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
 <script>var exports={};</script><script src="chess.js"></script>
 <script>
 {
@@ -264,11 +264,11 @@ function build(data){
 }
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let prog={},today={total:0,right:0};   // prog: id -> {streak: right in a row, misses}
+let prog={},today={total:0,right:0};   // prog: id -> {streak: right in a row, misses, seen, due: day it comes back}
 let sets=[],off=store.get('op-off',[]);   // off: openings you turned off, so a new PGN starts turned on
 let mode=store.get('op-mode','line');
 
-// Progress lives in progress.json. Changes are sent one at a time, in order.
+// Progress lives in practice.db. Changes are sent one at a time, in order.
 const warn=t=>{$('#warn').textContent=t;$('#warn').hidden=!t};
 const queue=[];let sending=false;
 async function call(path,body){
@@ -284,11 +284,15 @@ async function send(){
   sending=false;
 }
 function record(id,ok){
-  const p=prog[id]||{streak:0,misses:0};prog[id]={streak:ok?p.streak+1:0,misses:p.misses+(ok?0:1)};
-  today={total:today.total+1,right:today.right+(ok?1:0)};stats();
+  const p=prog[id]||{streak:0,misses:0};prog[id]={...p,streak:ok?p.streak+1:0,misses:p.misses+(ok?0:1)};
+  today={...today,total:today.total+1,right:today.right+(ok?1:0)};stats();
   queue.push(['/api/answer',{id,ok}]);send();
 }
-const need=id=>{const p=prog[id];return !p?1:p.streak===0?3:p.streak===1?.7:.12};
+// A move waits until its due day. Due moves come first, then new moves, then the rest.
+const waits=id=>prog[id]?.due>new Date().toLocaleDateString('sv');   // sv gives YYYY-MM-DD
+const isNew=id=>!prog[id],isDue=id=>!isNew(id)&&!waits(id)&&!again.some(a=>a.id===id);   // a fresh miss waits for its draw
+const need=id=>{const p=prog[id];return !p?1:waits(id)?.05:p.streak===0?3:p.streak===1?1:.7};
+const first=(a,...tests)=>{for(const t of tests){const r=a.filter(t);if(r.length)return r}return a};
 const pick=(a,w)=>{let r=Math.random()*a.reduce((s,x)=>s+w(x),0);for(const x of a)if((r-=w(x))<0)return x;return a[a.length-1]};
 
 // Board
@@ -315,7 +319,7 @@ function draw(jump){
 }
 
 // Practice
-let gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],retry=false,only=null,prev=-1,spot=false,prevSpot='',want='';
+let gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],only=null,prev=-1,spot=false,prevSpot='',want='';
 const say=(h,p,c='')=>{$('#say').className=c;$('#say h2').textContent=h;$('#say p').textContent=p||''};
 const later=(f,ms)=>{const g=gen;setTimeout(()=>g===gen&&f(),ms)};
 const setName=id=>SETS.find(s=>s[0]===id)[1];
@@ -327,21 +331,30 @@ function begin(l,upto){
   ply=upto;for(let i=0;i<upto;i++){const m=game.move(path[i]);last=m}
   draw(true);buttons();
 }
-function start(){
-  gen++;misses=[];
-  if(again.length){const a=again.shift();retry=true;return ask1(a)}
-  retry=false;
-  if(mode==='spot'&&!only){
-    const all=active().flatMap(l=>l.asks.map(a=>({l,...a}))),uniq=[...new Map(all.map(a=>[a.id,a])).values()];
-    const pool=uniq.length>1?uniq.filter(a=>a.id!==prevSpot):uniq;const a=pick(pool,x=>need(x.id));prevSpot=a.id;return ask1(a);
-  }
-  spot=false;
-  let l=only;
-  if(!l){let pool=active();if(pool.length>1)pool=pool.filter(x=>x.n!==prev);l=pick(pool,x=>.2+x.asks.reduce((s,a)=>s+need(a.id),0)/(x.asks.length||1))}
-  prev=l.n;begin(l,l.side==='w'?1:0);
+// A missed move comes back by surprise. It never comes in the very next round. After that its
+// chance is 1 in 4, then 2 in 4, then 3 in 4, then certain.
+function comeback(){
+  for(const a of again)a.rounds++;
+  const i=again.findIndex(a=>Math.random()<(a.rounds-1)/4);
+  return i<0?null:again.splice(i,1)[0];
+}
+function playLine(l){
+  spot=false;prev=l.n;begin(l,l.side==='w'?1:0);
   say(l.side==='w'?'You are White':'You are Black',setName(l.set));later(step,600);
 }
-function ask1(a){spot=true;begin(a.l,a.ply-1);say(retry?'You missed this one':a.l.side==='w'?'You are White':'You are Black',retry?'Try it again.':setName(a.l.set));later(step,700)}
+function start(){
+  gen++;misses=[];
+  const back=only?null:comeback();   // it looks like any other round, so it can catch you again
+  if(back)return mode==='spot'?ask1(back):playLine(back.l);
+  if(mode==='spot'&&!only){
+    const all=active().flatMap(l=>l.asks.map(a=>({l,...a}))),uniq=[...new Map(all.map(a=>[a.id,a])).values()];
+    const rest=uniq.length>1?uniq.filter(a=>a.id!==prevSpot):uniq,pool=first(rest,a=>isDue(a.id),a=>isNew(a.id));const a=pick(pool,x=>need(x.id));prevSpot=a.id;return ask1(a);
+  }
+  let l=only;
+  if(!l){let pool=active();if(pool.length>1)pool=pool.filter(x=>x.n!==prev);pool=first(pool,x=>x.asks.some(a=>isDue(a.id)),x=>x.asks.some(a=>isNew(a.id)));l=pick(pool,x=>.2+x.asks.reduce((s,a)=>s+need(a.id),0)/(x.asks.length||1))}
+  playLine(l);
+}
+function ask1(a){spot=true;begin(a.l,a.ply-1);say(a.l.side==='w'?'You are White':'You are Black',setName(a.l.set));later(step,700)}
 // Moves that any chosen line plays here, with the line that has each one.
 function choices(){
   const k=keyOf(game),out=new Map();
@@ -381,7 +394,7 @@ function play(from,to){
 }
 function finish(){
   waiting=false;
-  if(misses.length)again.push(...misses.filter(m=>!again.some(a=>a.id===m.id)));
+  for(const m of misses)if(!again.some(a=>a.id===m.id))again.push({...m,rounds:0});
   const n=misses.length;misses=[];
   if(spot&&!n)return start();
   done=true;buttons();
@@ -404,13 +417,13 @@ const drop=e=>{if(!drag)return;const d=drag;drag=null;d.e?.el.classList.remove('
   const s=e.type==='pointerup'?at(e):null;select(null);if(!(s&&s!==d.s&&play(d.s,s))&&d.e)place(d.e.el,d.s)};
 bd.addEventListener('pointerup',drop);bd.addEventListener('pointercancel',drop);
 sq.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');if(b)tap(b.dataset.s)}});
-$('#next').onclick=start;$('#skip').onclick=()=>{again=retry?again:[];start()};$('#hint').onclick=()=>waiting&&hint();$('#show').onclick=()=>waiting&&reveal();
+$('#next').onclick=start;$('#skip').onclick=start;$('#hint').onclick=()=>waiting&&hint();$('#show').onclick=()=>waiting&&reveal();
 
 // Choices and progress
 const reset=()=>{again=[];only=null;start()};
 function erase(body,question){
   if(!confirm(question))return;
-  if(body.all){prog={};today={total:0,right:0}}else for(const id of body.ids)delete prog[id];
+  if(body.all){prog={};today={...today,total:0,right:0}}else for(const id of body.ids)delete prog[id];
   queue.push(['/api/reset',body]);send();stats();reset();
 }
 const idsOf=list=>[...new Set(list.flatMap(l=>l.asks.map(a=>a.id)))];

@@ -72,3 +72,98 @@
 [Result "*"]
 
 1. d4 f5 2. g4 d5 3. gxf5 Bxf5 4. Nc3 e6 *
+
+[Event "Stonewall - queenside knight"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5 7. Nc3 c6 8. Qc2 Ne4 9. Bf4 Nd7 10. Rad1 a5 *
+
+[Event "Stonewall - Nh3"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nh3 d5 6. O-O O-O 7. b3 Ne4 *
+
+[Event "Stonewall - early b3"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5 7. b3 b6 8. cxd5 exd5 9. Ne5 Bb7 *
+
+[Event "Dutch - delayed c4"]
+[Result "*"]
+
+1. d4 f5 2. Nf3 Nf6 3. g3 e6 4. c4 d5 5. Nc3 Be7 *
+
+[Event "Dutch - immediate g3"]
+[Result "*"]
+
+1. d4 f5 2. g3 Nf6 3. Nf3 e6 4. c4 d5 *
+
+[Event "Dutch - early h4"]
+[Result "*"]
+
+1. d4 f5 2. h4 e6 3. Bf4 Nf6 4. e3 Be7 *
+
+[Event "Dutch - queen on d3"]
+[Result "*"]
+
+1. d4 f5 2. Qd3 e6 3. g3 Nf6 4. Bg2 d5 *
+
+[Event "London - Nf3 first"]
+[Result "*"]
+
+1. d4 f5 2. Nf3 Nf6 3. Bf4 e6 4. e3 Be7 5. c4 b6 *
+
+[Event "London - Nc3"]
+[Result "*"]
+
+1. d4 f5 2. Bf4 Nf6 3. Nc3 e6 4. a3 d5 5. e3 a6 *
+
+[Event "Dutch - Bg5 and Nc3"]
+[Result "*"]
+
+1. d4 f5 2. Bg5 g6 3. Nc3 Bg7 4. Nf3 Nf6 5. e3 d6 *
+
+[Event "Staunton - immediate f3"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. f3 e6 4. Nc3 Bb4 5. h4 c5 *
+
+[Event "Staunton - develop the knight"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 g6 5. f3 d5 6. Qd2 Nc6 7. O-O-O Bg7 *
+
+[Event "Staunton - quiet bishop"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bc4 e6 5. f3 d5 6. Bb3 Bb4 *
+
+[Event "Dutch - early e4"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. e4 fxe4 5. Nxe4 Be7 6. Nxf6+ Bxf6 7. Nf3 b6 8. Bd3 Bb7 *
+
+[Event "Dutch - bishop for knight"]
+[Result "*"]
+
+1. d4 f5 2. Nf3 Nf6 3. Bg5 e6 4. e3 Be7 5. Bd3 O-O 6. O-O b6 7. Bxf6 Bxf6 8. c3 c5 9. Re1 d5 *
+
+[Event "Mistake - queen check"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. Qh5+ g6 4. Qh4 d5 5. Nc3 Bg7 {Block with g6 to attack the queen, then use the extra tempo to build a center.} *
+
+[Event "Dutch - knight on g5"]
+[Result "*"]
+
+1. d4 f5 2. Nf3 Nf6 3. Ng5 e6 4. e3 d5 5. c4 Bd6 *
+
+[Event "Mistake - unsupported e4"]
+[Result "*"]
+
+1. d4 f5 2. Bf4 Nf6 3. e4 fxe4 4. f3 d5 5. Nc3 e6 {Take on e4 and meet the pawn challenge with d5 to support the advanced pawn.} *
+
+[Event "Mistake - Staunton knight"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Nxe4 Nxe4 5. Bd3 d5 6. Qe2 e6 {The f6 knight protects e4. White has no piece ready to recapture there.} *

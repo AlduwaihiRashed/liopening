@@ -1,5 +1,6 @@
 # your own progress
 progress.json
-progress.json.tmp
+progress.json.old
 practice.db
+practice.db-journal
 __pycache__/

@@ -1,11 +1,11 @@
 # Liopening roadmap
 
-What we plan to build, in order. Nothing on this page is finished yet.
+What we plan to build, in order. A ticked box is finished.
 For what the app does today, see the [README](README.md).
 
 | # | Feature | Status |
 |---|---------|--------|
-| 1 | [Spaced repetition](#1-spaced-repetition) | **Next** |
+| 1 | [Spaced repetition](#1-spaced-repetition) | **In progress** |
 | 2 | [Explanations on each move](#2-explanations-on-each-move) | **Next** |
 | 3 | [Trouble spots](#3-trouble-spots) | Planned |
 | 4 | [Many more openings](#4-many-more-openings) | Planned |
@@ -18,9 +18,9 @@ For what the app does today, see the [README](README.md).
 **Why:** today a move counts as known after 2 right answers in a row, even if
 you have not seen it for a month.
 
-- [ ] Save when you last saw each move, and keep a history of your answers
-- [ ] Bring each move back after a growing wait, such as 1, 3, 7 and 21 days
-- [ ] Ask a missed move again soon
+- [x] Save when you last saw each move, and keep a history of your answers
+- [x] Bring each move back after a growing wait, such as 1, 3, 7 and 21 days
+- [x] Ask a missed move again soon
 - [ ] Show how many moves are due today, and practice just those
 - [ ] Keep the progress people already have
 

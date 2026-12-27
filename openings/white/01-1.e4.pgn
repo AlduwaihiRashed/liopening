@@ -57,3 +57,333 @@
 [Result "*"]
 
 1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 *
+
+[Event "Lopez - Closed center"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Na5 10. Bc2 c5 11. d4 cxd4 12. cxd4 *
+
+[Event "Lopez - Marshall"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 d5 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 *
+
+[Event "Lopez - Open"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 b5 7. Bb3 d5 8. dxe5 *
+
+[Event "Lopez - early b5"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 b5 5. Bb3 Bb7 6. O-O Nf6 7. d3 *
+
+[Event "Lopez - Berlin"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 *
+
+[Event "Lopez - Berlin with d6"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O d6 5. d4 exd4 6. Nxd4 Bd7 7. Nxc6 *
+
+[Event "Lopez - Classical"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. c3 Nge7 5. O-O Bb6 6. d4 *
+
+[Event "Lopez - Steinitz"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 d6 4. d4 exd4 5. Nxd4 Bd7 6. Nc3 *
+
+[Event "Lopez - Schliemann"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 f5 4. d3 fxe4 5. dxe4 Nf6 6. O-O *
+
+[Event "Lopez - Cozio"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nge7 4. Nc3 g6 5. d4 exd4 6. Nd5 *
+
+[Event "Lopez - fianchetto"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 g6 4. c3 a6 5. Bxc6 dxc6 6. d4 *
+
+[Event "Petrov - main line"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. d4 d5 6. Bd3 Be7 7. O-O Nc6 8. c4 *
+
+[Event "Petrov - Stafford"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 bxc6 5. Nc3 Qe7 6. d3 *
+
+[Event "Philidor - exchange"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Be7 6. Bf4 *
+
+[Event "Philidor - Hanham"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nd7 4. c4 Ne7 5. Nc3 exd4 6. Nxd4 *
+
+[Event "Elephant - e4 push"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d5 3. exd5 e4 4. Qe2 Nf6 5. d3 Qxd5 6. Nc3 *
+
+[Event "Latvian Gambit"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 f5 3. Nxe5 Qf6 4. Nc4 fxe4 5. Nc3 *
+
+[Event "Alapin - central exchange"]
+[Result "*"]
+
+1. e4 c5 2. c3 Nf6 3. e5 Nd5 4. d4 cxd4 5. Nf3 Nc6 6. cxd4 d6 7. Bc4 *
+
+[Event "Alapin - queen on d5"]
+[Result "*"]
+
+1. e4 c5 2. c3 d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 e6 6. Na3 Nc6 7. Be3 *
+
+[Event "Alapin - Nc6"]
+[Result "*"]
+
+1. e4 c5 2. c3 Nc6 3. d4 d5 4. exd5 Qxd5 5. Nf3 *
+
+[Event "Alapin - d6"]
+[Result "*"]
+
+1. e4 c5 2. c3 d6 3. d4 Nf6 4. Bd3 cxd4 5. cxd4 *
+
+[Event "Alapin - French setup"]
+[Result "*"]
+
+1. e4 c5 2. c3 e6 3. d4 d5 4. e5 Nc6 5. Nf3 Bd7 6. Be2 Nge7 7. Na3 *
+
+[Event "Alapin - g6"]
+[Result "*"]
+
+1. e4 c5 2. c3 g6 3. d4 d5 4. e5 Nc6 5. Bb5 *
+
+[Event "French - pressure on d4"]
+[Result "*"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. a3 Bd7 7. b4 cxd4 8. cxd4 *
+
+[Event "French - Bd7"]
+[Result "*"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Bd7 6. Be2 Nge7 7. Na3 cxd4 8. cxd4 *
+
+[Event "French - early c5"]
+[Result "*"]
+
+1. e4 e6 2. d4 c5 3. d5 Nf6 4. Nc3 d6 5. a4 *
+
+[Event "Caro-Kann - short castle"]
+[Result "*"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5 6. O-O Nc6 7. c3 Bg4 8. Nbd2 *
+
+[Event "Caro-Kann - immediate c5"]
+[Result "*"]
+
+1. e4 c6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Bb5 Qa5 6. Bxc6+ *
+
+[Event "Scandinavian - Qa5"]
+[Result "*"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bg4 7. h3 *
+
+[Event "Scandinavian - Qd6"]
+[Result "*"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd6 4. d4 Nf6 5. Nf3 g6 6. Nb5 *
+
+[Event "Scandinavian - Qd8"]
+[Result "*"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 4. d4 Nf6 5. Nf3 e6 6. g3 *
+
+[Event "Scandinavian - delayed recapture"]
+[Result "*"]
+
+1. e4 d5 2. exd5 Nf6 3. d4 Nxd5 4. Nf3 e6 5. c4 *
+
+[Event "Pirc - opposite castling"]
+[Result "*"]
+
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 O-O 6. O-O-O Ng4 7. Bg5 c5 8. dxc5 *
+
+[Event "Modern - queenside expansion"]
+[Result "*"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 a6 5. Nf3 Nf6 6. Qd2 O-O 7. h4 *
+
+[Event "Alekhine - exchange"]
+[Result "*"]
+
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 dxe5 5. Nxe5 e6 6. c4 Nf6 7. Nc3 *
+
+[Event "Nimzowitsch"]
+[Result "*"]
+
+1. e4 Nc6 2. d4 d5 3. e5 Bf5 4. c3 *
+
+[Event "Owen"]
+[Result "*"]
+
+1. e4 b6 2. d4 Bb7 3. Bd3 e6 4. Nc3 *
+
+[Event "Mistake - Damiano"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 f6 3. Nxe5 Qe7 4. Nf3 d5 5. d3 {The f-pawn move weakens the e8-h5 diagonal. Look for a knight sacrifice on e5.} *
+
+[Event "Mistake - Petrov symmetry"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. Qe2 Qe7 5. Qxe4 d6 6. d4 {The queen on e2 lines up with the king on e8. Moving the white knight can uncover check.} *
+
+[Event "Mistake - Philidor pin"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Nc6 5. exd6 Bxd6 6. h3 {Capture on e5 while the d6 pawn is tied to the defense of the center.} *
+
+[Event "Mistake - loose e5 pawn"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Bc5 3. Nxe5 d6 4. Nc4 Qf6 5. Qf3 {The bishop on c5 leaves e5 undefended. Take the pawn before Black can play d6.} *
+
+[Event "Mistake - early queen attack"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Qh4 3. Nxh4 d5 4. Nf5 g6 5. exd5 {The knight on f3 already attacks h4.} *
+
+[Event "Scandinavian - Qe5+"]
+[Result "*"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qe5+ 4. Be2 c6 5. d4 Qc7 6. Nf3 *
+
+[Event "Mistake - Alapin knight"]
+[Result "*"]
+
+1. e4 c5 2. c3 Nf6 3. e5 Ne4 4. d3 Nxf2 5. Kxf2 g6 6. Bf4 {The d3 pawn attacks the knight and the e5 pawn cuts off its retreat to f6.} *
+
+[Event "Mistake - exposed king"]
+[Result "1-0"]
+
+1. e4 f6 2. d4 g5 3. Qh5# {The f-pawn cleared the diagonal to e8 and the g-pawn can no longer block on g6.} 1-0
+
+[Event "Mistake - Alekhine knight"]
+[Result "*"]
+
+1. e4 Nf6 2. e5 Ne4 3. d4 f6 4. Bd3 d5 5. Nc3 {Build a center with d4 and develop the bishop to d3 with tempo.} *
+
+[Event "Mistake - premature f5"]
+[Result "*"]
+
+1. e4 f5 2. exf5 Nf6 3. d4 d5 4. Bd3 {Take on f5 and use d4 to open the c1 bishop's path to the extra pawn.} *
+
+[Event "Mistake - Damiano accepted"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 f6 3. Nxe5 fxe5 4. Qh5+ Ke7 5. Qxe5+ Kf7 6. Bc4+ {The check on h5 forces Black to give up material or walk the king into the open.} *
+
+[Event "Mistake - Petrov discovered check"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4 4. Qe2 Nf6 5. Nc6+ Qe7 6. Nxe7 Bxe7 7. Qd1 {Moving the knight uncovers check and attacks the queen on d8.} *
+
+[Event "Mistake - Philidor exchange"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Qb3 Nd7 7. Be3 {The queen on b3 attacks both b7 and f7 after the bishop leaves c8.} *
+
+[Event "Lopez - Riga variation"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Nxe4 6. d4 exd4 7. Re1 f5 8. Nxd4 Qh4 9. g3 *
+
+[Event "Scandinavian - Qc5"]
+[Result "*"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qc5 4. d4 Qa5 5. Nf3 Nf6 6. Bc4 *
+
+[Event "Mistake - Alapin ignores e5"]
+[Result "*"]
+
+1. e4 c5 2. c3 Nf6 3. e5 d6 4. exf6 gxf6 5. Bb5+ Nc6 6. d4 {Capture the knight before it escapes. The recapture leaves Black with doubled f-pawns.} *
+
+[Event "Mistake - French early queen"]
+[Result "*"]
+
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qh4 6. Nxh4 c4 7. Nf3 Nge7 8. Bd2 {The knight on f3 covers h4. Take the queen before dealing with the queenside pawns.} *
+
+[Event "Mistake - Caro-Kann bishop"]
+[Result "*"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 Bxc2 6. Qxc2 Nd7 7. O-O c5 8. dxc5 {The queen on d1 guards c2, so the bishop cannot safely take that pawn.} *
+
+[Event "St George"]
+[Result "*"]
+
+1. e4 a6 2. d4 e6 3. Nf3 d5 4. Nc3 *
+
+[Event "Basman - early g5"]
+[Result "*"]
+
+1. e4 g5 2. d4 h6 3. h4 gxh4 4. Nc3 *
+
+[Event "Polish Defense"]
+[Result "*"]
+
+1. e4 b5 2. Bxb5 Bb7 3. d3 e6 4. Nf3 *
+
+[Event "Flank - a5"]
+[Result "*"]
+
+1. e4 a5 2. d4 e6 3. Nc3 d5 4. Bd3 *
+
+[Event "Flank - h5"]
+[Result "*"]
+
+1. e4 h5 2. d4 c6 3. c4 d5 4. exd5 *
+
+[Event "Flank - h6"]
+[Result "*"]
+
+1. e4 h6 2. d4 e6 3. Be3 d5 4. Nc3 *
+
+[Event "Knight on a6"]
+[Result "*"]
+
+1. e4 Na6 2. Nf3 g6 3. Nc3 d6 4. d4 *
+
+[Event "Knight on h6"]
+[Result "*"]
+
+1. e4 Nh6 2. d4 c6 3. Nc3 d5 4. Bf4 *
+
+[Event "Mistake - Damiano rook fork"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 f6 3. Nxe5 fxe5 4. Qh5+ g6 5. Qxe5+ Qe7 6. Qxh8 d5 7. Qc3 {Qxe5+ checks the king and attacks the rook on h8 along the diagonal.} *
+
+[Event "Mistake - Philidor leaves b7"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Qb3 Nc6 7. Qxb7 Nd4 8. Bb5+ Ke7 9. Ba4 {After Qxb7, Nd4 threatens a fork on c2. Bb5+ buys time to deal with it.} *
+
+[Event "Barnes - central defense"]
+[Result "*"]
+
+1. e4 f6 2. d4 e6 3. Bd3 Nc6 4. Nf3 d5 5. Nc3 *
