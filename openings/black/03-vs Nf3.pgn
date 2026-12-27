@@ -1,0 +1,34 @@
+[Event "2.d4 (your Dutch)"]
+[Result "*"]
+
+1. Nf3 f5 2. d4 Nf6 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. c4 d5 7. Nc3 c6 *
+
+[Event "2.c4"]
+[Result "*"]
+
+1. Nf3 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. d4 d5 7. Nc3 c6 *
+
+[Event "2.g3 with d3 and e4"]
+[Result "*"]
+
+1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 O-O 6. Nbd2 d5 7. e4 fxe4 8. dxe4 Nc6 *
+
+[Event "2.e4 (the trap line)"]
+[Result "*"]
+
+1. Nf3 f5 2. e4 fxe4 3. Ng5 Nf6 4. d3 h6 5. Nxe4 e6 6. Be2 d5 *
+
+[Event "2.Nc3"]
+[Result "*"]
+
+1. Nf3 f5 2. Nc3 Nf6 3. d4 d5 4. Bf4 e6 5. e3 Be7 6. Bd3 O-O *
+
+[Event "2.b3"]
+[Result "*"]
+
+1. Nf3 f5 2. b3 Nf6 3. Bb2 e6 4. e3 Be7 5. Be2 O-O 6. O-O d5 7. c4 c6 *
+
+[Event "2.d3 and 3.e4 (rare)"]
+[Result "*"]
+
+1. Nf3 f5 2. d3 Nf6 3. e4 d6 4. exf5 Bxf5 5. d4 Qd7 *

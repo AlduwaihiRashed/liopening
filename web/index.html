@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Opening practice</title>
+<title>Liopening</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Rubik;src:url(rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+#problems{margin:0;padding:12px max(16px,calc(50vw - 540px));border-bottom:2px solid #f2b705}
 #warn{margin:0;padding:12px max(16px,calc(50vw - 540px));background:#b3202c;color:#fff}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17121f);--ink:light-dark(#21182f,#f1ecf8);--soft:light-dark(#645a75,#b3a8c4);--line:light-dark(#d9d0e6,#41364f);--top:#46307a;--act:light-dark(#46307a,#c9b6f5);--on:light-dark(#fff,#21182f);--good:light-dark(#13713c,#6fdc9b);--bad:light-dark(#b3202c,#ff8f92)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -44,7 +45,7 @@ main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;g
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 18px}.bar b{display:block;height:100%;background:var(--good)}
 #know{margin:0}
 details{border-top:1.5px solid var(--line);padding-top:10px}summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}summary::before{content:"+";width:22px;font-size:22px}details[open]>summary::before{content:"–"}
-#lines h3{font-size:16px;margin:14px 0 6px}#lines button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;margin-bottom:6px}#lines span:last-child{color:var(--soft);white-space:nowrap}
+#lines h3{font-size:16px;margin:14px 0 6px}#lines .line{display:flex;gap:6px;margin-bottom:6px}#lines .line button:first-child{display:flex;flex:1;justify-content:space-between;gap:12px;text-align:start}#lines .line span:last-child{color:var(--soft);white-space:nowrap}#lines .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px}#lines h3{margin:0}#lines button:disabled{opacity:.35;cursor:default}#lines .all{margin-top:14px;color:var(--bad)}
 footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:13px}
 [hidden]{display:none!important}
 </style></head><body>
@@ -218,8 +219,8 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
               id="Shape"/>
     </g>
 </svg>
-<header><h1>Opening practice</h1><div id="sets" role="group" aria-label="Openings to practice"></div></header>
-<p id="warn" role="alert" hidden></p>
+<header><h1>Liopening</h1><div id="sets" role="group" aria-label="Openings to practice"></div></header>
+<p id="warn" role="alert" hidden></p><p id="problems" hidden></p>
 <main>
 <div id="say" aria-live="polite"><h2></h2><p></p></div>
 <div id="boardbox"><div id="board"><div id="sq"></div><div id="pcs"></div></div></div>
@@ -230,32 +231,44 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <p id="know"></p><div class="bar"><b></b></div>
 <details><summary>All lines</summary><div id="lines"></div></details>
 </div></main>
-<footer>A move is “known” when you get it right 2 times in a row. Your progress is saved in practice.db. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
-<script>var exports={};</script><script src="chess.js"></script><script src="lines.js"></script>
+<footer>A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in progress.json. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
+<script>var exports={};</script><script src="chess.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
-const SETS=[['we4','White: 1.e4'],['be4','Black vs e4'],['bd4','Black vs d4'],['bnf3','Black vs Nf3'],['bc4','Black vs c4 and others']];
 const keyOf=c=>c.fen().split(' ').slice(0,4).join(' ');
 const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0).toString(36)};
 
-// Build the tree. Same position by another move order counts as one.
-const answers={w:{},b:{}};           // position -> your move
-const lines=LINES.map(([set,name,text,note],n)=>{
-  const side=set[0],c=new Chess(),moves=text.split(' '),keys=[keyOf(c)],asks=[];
-  moves.forEach((san,i)=>{
-    if(c.turn()===side&&!(side==='w'&&i===0)){asks.push({id:side+hash(keys[i]),ply:i});answers[side][keys[i]]=san}
-    c.move(san);keys.push(keyOf(c));
-  });
-  return {n,set,side,name,note,moves,keys,asks};
-});
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+
+// One entry for each PGN file, and all their lines. Filled by build().
+let SETS=[],lines=[],problems=[];
+function build(data){
+  problems=data.problems;
+  for(const o of data.openings){
+    const side=o.side,own=[];
+    for(const {name,moves:text,note} of o.lines){
+      const c=new Chess(),moves=[],keys=[keyOf(c)],asks=[];
+      try{
+        for(const word of text){
+          const i=moves.length,san=c.move(word).san;   // throws on an illegal move
+          if(c.turn()!==side&&!(side==='w'&&i===0))asks.push({id:side+hash(keys[i])+':'+san,ply:i});
+          moves.push(san);keys.push(keyOf(c));
+        }
+      }catch{problems.push(`${o.key}: ${name}: skipped, "${text[moves.length]}" is not a legal move`);continue}
+      if(asks.length)own.push({n:lines.length+own.length,set:o.key,side,name,note,moves,keys,asks});
+      else problems.push(`${o.key}: ${name}: skipped, it has no move for you to play`);
+    }
+    if(own.length){SETS.push([o.key,o.title]);lines.push(...own)}
+  }
+}
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let prog={},today={total:0,right:0};   // prog: id -> {s: right in a row, m: misses}
-let sets=store.get('op-sets',SETS.map(s=>s[0])).filter(x=>SETS.some(s=>s[0]===x));if(!sets.length)sets=SETS.map(s=>s[0]);
+let prog={},today={total:0,right:0};   // prog: id -> {streak: right in a row, misses}
+let sets=[],off=store.get('op-off',[]);   // off: openings you turned off, so a new PGN starts turned on
 let mode=store.get('op-mode','line');
 
-// Progress lives in the SQLite file. Answers are sent one at a time, in order.
+// Progress lives in progress.json. Changes are sent one at a time, in order.
 const warn=t=>{$('#warn').textContent=t;$('#warn').hidden=!t};
 const queue=[];let sending=false;
 async function call(path,body){
@@ -265,17 +278,17 @@ async function call(path,body){
 async function send(){
   if(sending)return;sending=true;
   while(queue.length){
-    try{const s=await call('/api/answer',queue[0]);queue.shift();if(!queue.length){prog=s.progress;today=s.today;stats()}warn('')}
+    try{const s=await call(...queue[0]);queue.shift();if(!queue.length){prog=s.moves;today=s.today;stats()}warn('')}
     catch{warn('Not saved yet. Is the start window still open? Trying again.');await new Promise(r=>setTimeout(r,3000))}
   }
   sending=false;
 }
 function record(id,ok){
-  const p=prog[id]||{s:0,m:0};prog[id]={s:ok?p.s+1:0,m:p.m+(ok?0:1)};
+  const p=prog[id]||{streak:0,misses:0};prog[id]={streak:ok?p.streak+1:0,misses:p.misses+(ok?0:1)};
   today={total:today.total+1,right:today.right+(ok?1:0)};stats();
-  queue.push({id,ok,fen:game.fen(),move:answers[side][keyOf(game)]});send();
+  queue.push(['/api/answer',{id,ok}]);send();
 }
-const need=id=>{const p=prog[id];return !p?1:p.s===0?3:p.s===1?.7:.12};
+const need=id=>{const p=prog[id];return !p?1:p.streak===0?3:p.streak===1?.7:.12};
 const pick=(a,w)=>{let r=Math.random()*a.reduce((s,x)=>s+w(x),0);for(const x of a)if((r-=w(x))<0)return x;return a[a.length-1]};
 
 // Board
@@ -302,7 +315,7 @@ function draw(jump){
 }
 
 // Practice
-let gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],retry=false,only=null,prev=-1,spot=false,prevSpot='';
+let gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],retry=false,only=null,prev=-1,spot=false,prevSpot='',want='';
 const say=(h,p,c='')=>{$('#say').className=c;$('#say h2').textContent=h;$('#say p').textContent=p||''};
 const later=(f,ms)=>{const g=gen;setTimeout(()=>g===gen&&f(),ms)};
 const setName=id=>SETS.find(s=>s[0]===id)[1];
@@ -329,32 +342,40 @@ function start(){
   say(l.side==='w'?'You are White':'You are Black',setName(l.set));later(step,600);
 }
 function ask1(a){spot=true;begin(a.l,a.ply-1);say(retry?'You missed this one':a.l.side==='w'?'You are White':'You are Black',retry?'Try it again.':setName(a.l.set));later(step,700)}
-function step(){
-  const k=keyOf(game);
-  if(game.turn()===side){if(answers[side][k])return ask();return finish()}
-  let san=path[ply];
-  if(!san){ // the line ended, but another line can go on from here
-    const c=[];for(const l of active())if(!only&&l.side===side){const i=l.keys.indexOf(k);if(i>=0&&l.moves[i])c.push(l)}
-    if(!c.length)return finish();
-    const l=pick(c,x=>.1+x.asks.reduce((s,a)=>s+need(a.id),0));line=l;path=[...game.history(),...l.moves.slice(l.keys.indexOf(k))];san=path[ply];
-  }
-  last=game.move(san);ply++;draw();
-  if(answers[side][keyOf(game)])ask();else later(finish,400);
+// Moves that any chosen line plays here, with the line that has each one.
+function choices(){
+  const k=keyOf(game),out=new Map();
+  for(const l of only?[only]:active())if(l.side===side){const i=l.keys.indexOf(k);if(i>=0&&l.moves[i]){const a=out.get(l.moves[i])||[];a.push({l,i});out.set(l.moves[i],a)}}
+  return out;
 }
-function ask(){waiting=true;tries=0;missed=false;buttons();const n=Math.ceil(ply/2);
+const follow=(l,i)=>{line=l;path=[...game.history(),...l.moves.slice(i)]};
+function step(){
+  if(!path[ply]){ // the line ended, but another line can go on from here
+    const c=only?[]:[...choices().values()].flat();
+    if(!c.length)return finish();
+    const {l,i}=pick(c,x=>.1+x.l.asks.reduce((s,a)=>s+need(a.id),0));follow(l,i);
+  }
+  if(game.turn()===side&&!(side==='w'&&ply===0))return ask();
+  last=game.move(path[ply]);ply++;draw();
+  if(path[ply]||choices().size)step();else later(finish,400);
+}
+function ask(){want=path[ply];waiting=true;tries=0;missed=false;buttons();
   say('Your move',ply?`${side==='w'?'Black':'White'} played ${game.history().at(-1)}.`:'')}
-const askId=()=>side+hash(keyOf(game));
-function miss(){if(!missed){missed=true;record(askId(),false);const l=line,p=ply;const src=lines.find(x=>x.side===side&&x.keys.indexOf(keyOf(game))>=0&&x.moves[x.keys.indexOf(keyOf(game))]);if(src)misses.push({l:src,ply:src.keys.indexOf(keyOf(game)),id:askId()})}}
-function reveal(){miss();const m=new Chess(game.fen()).move(answers[side][keyOf(game)]);clear('hint','sel','dot');sel=null;cell(m.from).classList.add('hint');cell(m.to).classList.add('hint');say('The move is '+m.san,'Play it on the board.')}
-function hint(){miss();const m=new Chess(game.fen()).move(answers[side][keyOf(game)]);clear('hint');cell(m.from).classList.add('hint');say('Hint','Move this '+NAMES[m.piece]+'.')}
+const askId=m=>side+hash(keyOf(game))+':'+m;
+function miss(){if(!missed){missed=true;record(askId(want),false);misses.push({l:line,ply:line.keys.indexOf(keyOf(game)),id:askId(want)})}}
+function reveal(){miss();const m=new Chess(game.fen()).move(want);clear('hint','sel','dot');sel=null;cell(m.from).classList.add('hint');cell(m.to).classList.add('hint');say('The move is '+m.san,'Play it on the board.')}
+function hint(){miss();const m=new Chess(game.fen()).move(want);clear('hint');cell(m.from).classList.add('hint');say('Hint','Move this '+NAMES[m.piece]+'.')}
 function play(from,to){
-  if(!waiting)return false;let m;const want=answers[side][keyOf(game)];
-  try{m=new Chess(game.fen()).move({from,to,promotion:'q'})}catch{return false}
-  if(m.san!==want){miss();tries++;clear('no');cell(to).classList.add('no');later(()=>clear('no'),700);
-    if(tries>=3)reveal();else say(m.san+' is not in your plan','Try again.','bad');return false}
-  if(!missed)record(askId(),true);
+  if(!waiting)return false;let m;const promotion=(want.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
+  try{m=new Chess(game.fen()).move({from,to,promotion})}catch{return false}
+  if(m.san!==want){
+    const other=choices().get(m.san);   // another move that your PGN files also play here
+    if(other){want=m.san;follow(other[0].l,other[0].i)}
+    else{miss();tries++;clear('no');cell(to).classList.add('no');later(()=>clear('no'),700);
+      if(tries>=3)reveal();else say(m.san+' is not in your plan','Try again.','bad');return false}
+  }
+  if(!missed)record(askId(want),true);
   waiting=false;last=game.move(want);ply++;draw();cell(to).classList.add('yes');buttons();
-  if(path[ply-1]!==want)path=game.history();
   say(missed?'Yes, '+want:'Correct',missed?'You will see this one again.':want,'good');
   later(spot?finish:step,spot?900:650);return true;
 }
@@ -387,21 +408,44 @@ $('#next').onclick=start;$('#skip').onclick=()=>{again=retry?again:[];start()};$
 
 // Choices and progress
 const reset=()=>{again=[];only=null;start()};
-$('#sets').innerHTML=SETS.map(s=>`<button data-k="${s[0]}">${s[1]}</button>`).join('');
-$('#sets').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const on=sets.includes(k);if(on&&sets.length===1)return;sets=on?sets.filter(x=>x!==k):[...sets,k];store.set('op-sets',sets);stats();reset()};
+function erase(body,question){
+  if(!confirm(question))return;
+  if(body.all){prog={};today={total:0,right:0}}else for(const id of body.ids)delete prog[id];
+  queue.push(['/api/reset',body]);send();stats();reset();
+}
+const idsOf=list=>[...new Set(list.flatMap(l=>l.asks.map(a=>a.id)))];
+const SHARED=' Moves that other lines share with it are reset too.';
+$('#sets').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const on=sets.includes(k);if(on&&sets.length===1)return;sets=on?sets.filter(x=>x!==k):[...sets,k];
+  off=SETS.map(s=>s[0]).filter(x=>!sets.includes(x));store.set('op-off',off);stats();reset()};
 $('#modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;store.set('op-mode',m);stats();reset()};
-$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;again=[];only=lines[b.dataset.n];stats();start();scrollTo({top:0})};
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.n){again=[];only=lines[d.n];stats();start();scrollTo({top:0})}
+  else if(d.line)erase({ids:idsOf([lines[d.line]])},`Reset your progress for "${lines[d.line].name}"?`+SHARED);
+  else if(d.set)erase({ids:idsOf(lines.filter(l=>l.set===d.set))},`Reset your progress for "${setName(d.set)}"?`+SHARED);
+  else if('all' in d)erase({all:true},'Reset ALL your progress? This cannot be undone.');
+};
 function stats(){
   document.querySelectorAll('#sets button').forEach(b=>b.setAttribute('aria-pressed',sets.includes(b.dataset.k)));
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',!only&&b.dataset.m===mode));
-  const ids=[...new Set(active().flatMap(l=>l.asks.map(a=>a.id)))],k=ids.filter(i=>prog[i]?.s>=2).length;
-  $('#know').textContent=(only?`Repeating one line: ${only.name}. `:'')+`You know ${k} of ${ids.length} moves`+(today.total?`. Today: ${today.right} of ${today.total} right`:'');$('.bar b').style.width=k/ids.length*100+'%';
-  $('#lines').innerHTML=SETS.map(([id,n])=>`<h3>${n}</h3>`+lines.filter(l=>l.set===id).map(l=>`<button data-n="${l.n}"><span>${l.name}</span><span>${l.asks.filter(a=>prog[a.id]?.s>=2).length} of ${l.asks.length}</span></button>`).join('')).join('');
+  const known=id=>prog[id]?.streak>=2,seen=l=>l.asks.some(a=>prog[a.id]);
+  const ids=idsOf(active()),k=ids.filter(known).length;
+  $('#know').textContent=(only?`Repeating one line: ${only.name}. `:'')+`You know ${k} of ${ids.length} moves`+(today.total?`. Today: ${today.right} of ${today.total} right`:'');$('.bar b').style.width=(ids.length?k/ids.length*100:0)+'%';
+  $('#lines').innerHTML=SETS.map(([id,n])=>{const own=lines.filter(l=>l.set===id);
+    return `<div class="head"><h3>${esc(n)}</h3><button data-set="${esc(id)}" aria-label="Reset ${esc(n)}"${own.some(seen)?'':' disabled'}>Reset opening</button></div>`+
+      own.map(l=>`<div class="line"><button data-n="${l.n}"><span>${esc(l.name)}</span><span>${l.asks.filter(a=>known(a.id)).length} of ${l.asks.length}</span></button><button data-line="${l.n}" aria-label="Reset ${esc(l.name)}" title="Reset this line"${seen(l)?'':' disabled'}>↺</button></div>`).join('')}).join('')
+    +'<button class="all" data-all>Reset all progress</button>';
 }
-stats();
+async function load(path){
+  for(;;){try{const r=await call(path);warn('');return r}
+    catch{warn('Cannot open your openings or saved progress. Look at the start window.');await new Promise(r=>setTimeout(r,2000))}}
+}
 (async()=>{
-  for(;;){try{const s=await call('/api/state');prog=s.progress;today=s.today;warn('');break}
-    catch{warn('Cannot open your saved progress. Is the start window still open?');await new Promise(r=>setTimeout(r,2000))}}
+  build(await load('/api/openings'));
+  const s=await load('/api/state');prog=s.moves;today=s.today;
+  sets=SETS.map(s=>s[0]).filter(x=>!off.includes(x));if(!sets.length)sets=SETS.map(s=>s[0]);
+  $('#sets').innerHTML=SETS.map(s=>`<button data-k="${esc(s[0])}">${esc(s[1])}</button>`).join('');
+  if(problems.length){$('#problems').hidden=false;$('#problems').textContent='Check your PGN files. '+problems.join('. ')}
+  if(!lines.length){say('No openings yet','Put a .pgn file in openings/white or openings/black, then reload this page.');squares();draw(true);$('#side').hidden=true;return}
   stats();start();
 })();
 }

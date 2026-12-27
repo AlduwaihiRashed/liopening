@@ -1,0 +1,69 @@
+[Event "1.c4 main line"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. g3 e6 4. Bg2 Be7 5. d4 O-O 6. Nf3 d5 7. O-O c6 *
+
+[Event "1.c4 with d3"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5 7. d3 c6 *
+
+[Event "1.c4 with e3"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. Nf3 e6 4. e3 Be7 5. d4 O-O 6. Bd3 d5 7. O-O c6 *
+
+[Event "1.c4 with d3 and e4"]
+[Result "*"]
+
+1. c4 f5 2. Nc3 Nf6 3. d3 e6 4. e4 fxe4 5. dxe4 e5 {Here play e5, not d5.} *
+
+[Event "1.c4 with 2.e4"]
+[Result "*"]
+
+1. c4 f5 2. e4 fxe4 3. Nc3 Nf6 4. d3 exd3 5. Bxd3 e6 6. Nf3 Be7 7. O-O O-O *
+
+[Event "1.c4 with 2.g4 (rare)"]
+[Result "*"]
+
+1. c4 f5 2. g4 fxg4 3. h3 d5 *
+
+[Event "1.b3"]
+[Result "*"]
+
+1. b3 f5 2. Bb2 Nf6 3. e3 e6 4. Nf3 Be7 5. c4 O-O 6. Be2 d5 7. O-O c6 *
+
+[Event "1.g3"]
+[Result "*"]
+
+1. g3 f5 2. Bg2 Nf6 3. d3 e6 4. Nf3 Be7 5. O-O O-O 6. c4 d5 *
+
+[Event "1.f4"]
+[Result "*"]
+
+1. f4 f5 2. Nf3 Nf6 3. e3 e6 4. Be2 Be7 5. O-O O-O 6. d3 d5 *
+
+[Event "1.e3"]
+[Result "*"]
+
+1. e3 f5 2. d4 Nf6 3. Nf3 e6 4. Bd3 Be7 5. O-O O-O 6. c4 d5 *
+
+[Event "1.b4 (rare)"]
+[Result "*"]
+
+1. b4 e5 2. Bb2 Bxb4 3. Bxe5 Nf6 4. Nf3 O-O 5. e3 d5 *
+
+[Event "1.g4 (rare)"]
+[Result "*"]
+
+1. g4 d5 2. Bg2 Bxg4 3. c4 c6 *
+
+[Event "1.Nc3 (rare)"]
+[Result "*"]
+
+1. Nc3 c5 2. e4 {Now it is your Sicilian.} *
+
+[Event "1.d3 (rare)"]
+[Result "*"]
+
+1. d3 c5 2. e4 {Now it is your Sicilian.} *

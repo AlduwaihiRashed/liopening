@@ -1,0 +1,74 @@
+[Event "Main line: c4 and g3"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5 7. Nc3 c6 *
+
+[Event "c4 and e3"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. e3 Be7 5. Bd3 O-O 6. Nf3 d5 7. O-O c6 *
+
+[Event "c4 and Bg5"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. Bg5 Be7 5. e3 O-O 6. Nf3 d5 7. Bd3 c6 *
+
+[Event "c4 and Bf4"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. Bf4 Be7 5. e3 O-O 6. Nf3 d5 7. Bd3 c6 *
+
+[Event "c4 and e4"]
+[Result "*"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. e4 fxe4 5. Nxe4 Be7 *
+
+[Event "London (Bf4)"]
+[Result "*"]
+
+1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. O-O b6 7. Nbd2 Bb7 *
+
+[Event "Nf3 and Bg5"]
+[Result "*"]
+
+1. d4 f5 2. Nf3 Nf6 3. Bg5 e6 4. e3 Be7 5. Bd3 O-O 6. O-O b6 7. Nbd2 Bb7 *
+
+[Event "e3 and Bd3"]
+[Result "*"]
+
+1. d4 f5 2. e3 Nf6 3. Bd3 e6 4. Nf3 Be7 5. O-O O-O 6. b3 b6 7. Bb2 Bb7 *
+
+[Event "Nc3 and Bf4"]
+[Result "*"]
+
+1. d4 f5 2. Nc3 d5 3. Bf4 e6 4. e3 Nf6 5. Nf3 Be7 6. Bd3 O-O *
+
+[Event "Nc3 and Bg5"]
+[Result "*"]
+
+1. d4 f5 2. Nc3 d5 3. Bg5 Nf6 4. Bxf6 exf6 5. e3 Be6 *
+
+[Event "Nc3 and e4"]
+[Result "*"]
+
+1. d4 f5 2. Nc3 d5 3. e4 dxe4 4. Bf4 Nf6 5. f3 e6 *
+
+[Event "2. Bg5"]
+[Result "*"]
+
+1. d4 f5 2. Bg5 g6 3. e3 Bg7 4. Nf3 h6 5. Bh4 d6 *
+
+[Event "2. e4 with Bg5"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. Bg5 g6 5. Bxf6 exf6 6. Nxe4 d5 *
+
+[Event "2. e4 with f3"]
+[Result "*"]
+
+1. d4 f5 2. e4 fxe4 3. Nc3 Nf6 4. f3 d5 5. fxe4 dxe4 6. Bg5 Bf5 *
+
+[Event "2. g4 (rare)"]
+[Result "*"]
+
+1. d4 f5 2. g4 d5 3. gxf5 Bxf5 4. Nc3 e6 *
