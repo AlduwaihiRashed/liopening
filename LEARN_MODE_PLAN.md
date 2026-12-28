@@ -107,10 +107,10 @@ warning: {after, moves, mark, comments}  after: moves before; moves: bad move, t
 - **Check:** the five files give the same line names and moves as before (compare before and after).
 
 ### 3. Learn list and lesson
-- [ ] Header switch and Learn layout. `web/learn.js` with the list and search
-- [ ] Pass `comments` and `warnings` through `build()`
-- [ ] Arrow, explanation, playing both sides, move list, branches, keys
-- [ ] Entering Learn cancels Practice timers (`gen++`). A finished save must not restart
+- [x] Header switch and Learn layout. `web/learn.js` with the list and search
+- [x] Pass `comments` and `warnings` through `build()`
+- [x] Arrow, explanation, playing both sides, move list, branches, keys
+- [x] Entering Learn cancels Practice timers (`gen++`). A finished save must not restart
       Practice while Learn is open (`send()` calls `start()` when idle)
 - **Check:** every line opens and reaches its end. `sha256sum practice.db` is the same
   before and after a Learn session.

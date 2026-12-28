@@ -13,17 +13,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-u
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #f2b705;outline-offset:2px}
 header{background:var(--top);color:#fff;padding:14px max(16px,calc(50vw - 540px))}
-h1{font-size:24px;line-height:1.1;margin:0 0 10px}
+h1{font-size:24px;line-height:1.1;margin:0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#switch{display:flex;background:#312055;border-radius:10px;padding:3px}
+#switch button{padding:7px clamp(10px,3vw,20px);border:none;border-radius:7px;background:none}
+#switch [aria-pressed=true]{background:white;color:#2c1c54;font-weight:500}
+.openings{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 h2{font-size:22px;line-height:1.2;margin:0 0 6px}
-#sets,#modes{display:flex;flex-wrap:wrap;gap:8px}
-#sets button{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid #a693d6;background:none}
-#sets button[aria-pressed=true]{background:#fff;color:#2c1c54;border-color:#fff;font-weight:500}
+#modes{display:flex;flex-wrap:wrap;gap:8px}
+.openings button{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid #a693d6;background:none}
+.openings button[aria-pressed=true]{background:#fff;color:#2c1c54;border-color:#fff;font-weight:500}
 main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;grid-template:"say" "board" "side"/minmax(0,1fr)}
 #say{grid-area:say;min-height:62px}#say h2{font-size:26px;margin:0}#say p{margin:2px 0 0;color:var(--soft)}
 #say.good h2{color:var(--good)}#say.bad h2{color:var(--bad)}
-#boardbox{grid-area:board;width:100%;max-width:min(560px,66vh);justify-self:center}
+.boardbox{grid-area:board;width:100%;max-width:min(560px,66vh);justify-self:center}
 #side{grid-area:side}
-@media(min-width:820px){main{grid-template:"board say" auto "board side" 1fr/minmax(0,560px) minmax(0,1fr)}#say{padding-top:4px}#boardbox{justify-self:start;max-width:min(560px,82vh)}}
+@media(min-width:820px){main{grid-template:"board say" auto "board side" 1fr/minmax(0,560px) minmax(0,1fr)}#say{padding-top:4px}.boardbox{justify-self:start;max-width:min(560px,82vh)}}
 .board{position:relative;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;overflow:hidden}
 .squares{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
 .squares button{border:0;padding:0;margin:0;position:relative;background:#eee7f8;color:#6f58ab;font-size:13px;font-weight:500;border-radius:0}
@@ -40,7 +45,7 @@ main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;g
 @media(prefers-reduced-motion:reduce){.pieces svg{transition:none}}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .row button,#modes button,#lines button,#trouble button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:none}
-#next,#trouble .practice{background:var(--act)!important;color:var(--on);border-color:var(--act)!important;font-weight:500}
+#next,#forward,#trouble .practice{background:var(--act)!important;color:var(--on);border-color:var(--act)!important;font-weight:500}
 #modes{margin-bottom:18px}#modes button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:500}#modes button:disabled,#lines button:disabled{opacity:.35;cursor:default}
 #mv{min-height:48px;margin:0 0 18px;overflow-wrap:anywhere}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 18px}.bar b{display:block;height:100%;background:var(--good)}
@@ -49,6 +54,37 @@ details{border-top:1.5px solid var(--line);padding:10px 0}summary{min-height:44p
 #trouble .practice{width:100%;margin:4px 0 10px}#trouble .spot{display:flex;flex-direction:column;gap:2px;width:100%;margin-bottom:6px;text-align:start}#trouble .top{display:flex;justify-content:space-between;gap:12px;width:100%}#trouble .cnt{color:var(--bad);white-space:nowrap;font-weight:500}#trouble .seq{color:var(--soft);font-size:14px;overflow-wrap:anywhere}#trouble .empty{color:var(--soft);margin:4px 0 8px}
 #lines h3{font-size:16px;margin:14px 0 6px}#lines .line{display:flex;gap:6px;margin-bottom:6px}#lines .line button:first-child{display:flex;flex:1;justify-content:space-between;gap:12px;text-align:start}#lines .line span:last-child{color:var(--soft);white-space:nowrap}#lines .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px}#lines h3{margin:0}#lines .all{margin-top:14px;color:var(--bad)}
 footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:13px}
+#library{display:block;max-width:1112px;margin:auto;padding:24px 16px 40px}
+#library .heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#library h2{margin:0}#count{color:var(--soft);font-size:16px;font-weight:400;margin-left:8px}
+#search{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;width:min(100%,400px)}
+#library h3,#branches h3{font-size:17px;font-weight:500;margin:20px 0 6px}
+#results button,#options button{background:none;border:none;border-top:1px solid var(--line);display:flex;width:100%;align-items:center;gap:14px;text-align:left;padding:12px 8px;overflow-wrap:anywhere}
+#results button::after,#options button::after{content:"›";font-size:22px;color:var(--act);margin-left:auto}
+#results button span{width:40%;font-weight:500}
+#results button small{color:var(--soft);font-size:15px}
+#results button:hover,#options button:hover,.notation button:hover{background:color-mix(in srgb,var(--act) 9%,transparent)}
+@media(max-width:680px){
+  #search{width:100%}
+  #results button{display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+  #results button span{width:auto}#results button::after{grid-area:1/2/3}
+}
+#lesson{grid-template:"board" "panel"/1fr;overflow-wrap:anywhere}
+@media(min-width:820px){#lesson{grid-template:"board panel"/minmax(0,1.25fr) minmax(0,1fr)}}
+#panel{grid-area:panel}
+#explanation{border-left:4px solid var(--act);padding:12px 16px;background:color-mix(in srgb,var(--act) 6%,transparent);border-radius:0 8px 8px 0;margin-bottom:18px}
+#explanation h2{font-size:26px;color:var(--act)}
+#explanation p{margin:4px 0 0}
+#lesson-name{font-size:19px;line-height:1.3;margin-bottom:8px}
+.notation{display:flex;gap:4px 10px;flex-wrap:wrap;margin:0 0 16px}
+.notation span{color:var(--soft);white-space:nowrap}
+.notation button{color:var(--ink);padding:4px 6px;border:none;background:none;border-radius:5px}
+.notation [aria-current=step]{background:var(--act);color:var(--on)}
+#lesson .row button:disabled{opacity:.45;cursor:default}
+#options strong{font-weight:500;color:var(--act);flex:0 0 64px}
+#options button{padding:7px 8px}
+#shortcuts{font-size:14px;color:var(--soft)}
+@media(pointer:coarse){#shortcuts{display:none}}
 [hidden]{display:none!important}
 </style></head><body>
 <svg id="sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -221,11 +257,18 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
               id="Shape"/>
     </g>
 </svg>
-<header><h1>Liopening</h1><div id="sets" role="group" aria-label="Openings to practice"></div></header>
+<header>
+<div class="brand"><h1>Liopening</h1>
+<div id="switch" role="group" aria-label="Mode" hidden>
+<button id="practice-mode" aria-pressed="true">Practice</button><button id="learn-mode" aria-pressed="false">Learn</button>
+</div></div>
+<div id="sets" class="openings" role="group" aria-label="Openings to practice"></div>
+<div id="tabs" class="openings" role="group" aria-label="Opening to learn" hidden></div>
+</header>
 <p id="warn" role="alert" hidden></p><p id="problems" hidden></p>
-<main>
+<main id="practice">
 <div id="say" aria-live="polite"><h2></h2><p></p></div>
-<div id="boardbox"><div id="board"></div></div>
+<div id="boardbox" class="boardbox"><div id="board"></div></div>
 <div id="side">
 <div class="row" id="controls"><button id="next">Next</button><button id="hint">Hint</button><button id="show">Show answer</button><button id="skip">Skip</button></div>
 <p id="mv"></p>
@@ -234,9 +277,26 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <details id="trouble-box"><summary id="trouble-sum">Trouble spots</summary><div id="trouble"></div></details>
 <details><summary>All lines</summary><div id="lines"></div></details>
 </div></main>
-<footer>A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in practice.db. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
+<main id="library" hidden>
+<div class="heading"><h2>All lines <span id="count"></span></h2>
+<input id="search" type="search" autocomplete="off" placeholder="Search by line or moves" aria-label="Search by line or moves"></div>
+<div id="results"></div>
+</main>
+<main id="lesson" hidden>
+<div class="boardbox"><div id="learn-board"></div></div>
+<div id="panel">
+<div id="explanation" aria-live="polite"><h2 id="move"></h2><p id="why"></p></div>
+<h2 id="lesson-name"></h2>
+<div id="sequence" class="notation" aria-label="Lesson moves"></div>
+<div class="row"><button id="back">Back</button><button id="forward">Next</button><button id="all-lines">All lines</button></div>
+<section id="branches"><h3>Other moves here</h3><div id="options"></div></section>
+<p id="shortcuts">← Back &nbsp; → Next &nbsp; ↑ ↓ Switch branch &nbsp; Home Restart</p>
+</div>
+</main>
+<footer><span id="practice-note">A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in practice.db. </span>Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
 <script>var exports={};</script><script src="chess.js"></script>
 <script src="board.js"></script>
+<script src="learn.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -253,7 +313,7 @@ function build(data){
   problems=data.problems;
   for(const o of data.openings){
     const side=o.side,own=[];
-    for(const {name,moves:text,note} of o.lines){
+    for(const {name,moves:text,note,comments=[]} of o.lines){
       const c=new Chess(),moves=[],keys=[keyOf(c)],asks=[];
       try{
         for(const word of text){
@@ -262,10 +322,10 @@ function build(data){
           moves.push(san);keys.push(keyOf(c));
         }
       }catch{problems.push(`${o.key}: ${name}: skipped, "${text[moves.length]}" is not a legal move`);continue}
-      if(asks.length)own.push({n:lines.length+own.length,set:o.key,side,name,note,moves,keys,asks});
+      if(asks.length)own.push({n:lines.length+own.length,set:o.key,side,name,note,comments,moves,keys,asks});
       else problems.push(`${o.key}: ${name}: skipped, it has no move for you to play`);
     }
-    if(own.length){SETS.push([o.key,o.title]);lines.push(...own)}
+    if(own.length){SETS.push([o.key,o.title,o.warnings||[]]);lines.push(...own)}
   }
 }
 
@@ -292,7 +352,9 @@ async function send(){
     }
     queue.shift();warn('');
     if(!queue.length){
-      prog=s.moves;today=s.today;stats();
+      prog=s.moves;today=s.today;
+      if(learning)continue;
+      stats();
       if(idle&&idsOf(active()).some(isDue))start();
     }
   }
@@ -316,7 +378,7 @@ const pick=(a,w)=>{let r=Math.random()*a.reduce((s,x)=>s+w(x),0);for(const x of 
 
 let game=new Chess(),side='w',last=null;
 const board=createBoard($('#board'),{
-  canMove:s=>waiting&&game.get(s)?.color===side,
+  canMove:s=>!learning&&waiting&&game.get(s)?.color===side,
   targets:s=>game.moves({square:s,verbose:true}).map(m=>m.to),
   onMove:play
 });
@@ -328,7 +390,13 @@ function draw(jump){
 // Practice
 let idle=false,gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],only=null,prev=-1,spot=false,prevSpot='',want='';
 const say=(h,p,c='')=>{$('#say').className=c;$('#say h2').textContent=h;$('#say p').textContent=p||''};
-const later=(f,ms)=>{const g=gen;setTimeout(()=>g===gen&&f(),ms)};
+let learning=false,pending=null;
+// Keep the next Practice step so a trip to Learn can pause a line mid-reply.
+function later(f,ms){
+  const g=gen;
+  pending=f;
+  setTimeout(()=>{if(g===gen){pending=null;f()}},ms);
+}
 const setName=id=>SETS.find(s=>s[0]===id)[1];
 const active=()=>lines.filter(l=>sets.includes(l.set));
 function troubles(list=active()){
@@ -371,7 +439,7 @@ function caughtUp(){
   say('All caught up','No moves due for the selected openings. Choose another mode to keep practicing.','good');
 }
 function start(){
-  gen++;misses=[];idle=false;$('#controls').hidden=false;
+  gen++;pending=null;misses=[];idle=false;$('#controls').hidden=false;
   const back=only?null:comeback();   // it looks like any other round, so it can catch you again
   if(!only&&(mode==='spot'||mode==='due'||mode==='trouble')){
     if(back)return ask1(back);
@@ -433,7 +501,7 @@ function play(from,to){
       say(m.san+' is in your plan','Try the trouble spot move here.');return false;
     }
     if(other){want=m.san;follow(other[0].l,other[0].i)}
-    else{miss();tries++;board.unmark('no');board.mark(to,'no');later(()=>board.unmark('no'),700);
+    else{miss();tries++;board.unmark('no');board.mark(to,'no');const g=gen;setTimeout(()=>{if(g===gen)board.unmark('no')},700);
       if(tries>=3)reveal();else say(m.san+' is not in your plan','Try again.','bad');return false}
   }
   if(!missed)record(askId(want),true);
@@ -468,7 +536,7 @@ $('#modes').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)ret
 $('#trouble').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('practice' in d){mode='trouble';store.set('op-mode',mode);stats();reset();scrollTo({top:0})}
   else if(d.id){const a=troubles().find(t=>t.id===d.id);if(!a)return;
-    mode='trouble';store.set('op-mode',mode);only=null;again=[];gen++;misses=[];idle=false;$('#controls').hidden=false;stats();ask1(a);scrollTo({top:0})}
+    mode='trouble';store.set('op-mode',mode);only=null;again=[];gen++;pending=null;misses=[];idle=false;$('#controls').hidden=false;stats();ask1(a);scrollTo({top:0})}
 };
 $('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.n){again=[];only=lines[d.n];stats();start();scrollTo({top:0})}
@@ -511,6 +579,26 @@ async function load(path){
   $('#sets').innerHTML=SETS.map(s=>`<button data-k="${esc(s[0])}">${esc(s[1])}</button>`).join('');
   if(problems.length){$('#problems').hidden=false;$('#problems').textContent='Check your PGN files. '+problems.join('. ')}
   if(!lines.length){say('No openings yet','Put a .pgn file in openings/white or openings/black, then reload this page.');draw(true);$('#side').hidden=true;return}
+  const learn=createLearn(SETS,lines,{$,esc,fmt,keyOf});
+  function switchMode(toLearn){
+    if(learning===toLearn)return;
+    learning=toLearn;
+    $('#practice-mode').setAttribute('aria-pressed',!learning);
+    $('#learn-mode').setAttribute('aria-pressed',learning);
+    $('#practice').hidden=$('#sets').hidden=$('#practice-note').hidden=learning;
+    if(learning){
+      gen++;board.select(null);board.unmark('no');
+      learn.show();
+    }else{
+      learn.hide();stats();
+      if(pending)later(pending,300);
+      else if(idle&&idsOf(active()).some(isDue))start();
+    }
+    scrollTo(0,0);
+  }
+  $('#switch').hidden=false;
+  $('#practice-mode').onclick=()=>switchMode(false);
+  $('#learn-mode').onclick=()=>switchMode(true);
   stats();start();
   // Refresh the server's local day and totals if the tab stays open overnight.
   function refreshAtMidnight(){
