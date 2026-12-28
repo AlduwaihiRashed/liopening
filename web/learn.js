@@ -58,11 +58,13 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     opening=e.target.dataset.key;search.value='';show();
   };
   function show(){
+    pause();
     lesson.hidden=true;library.hidden=tabs.hidden=false;
     for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.key===opening);
     list();scrollTo(0,0);
   }
   function hide(){
+    pause();
     lesson.hidden=library.hidden=tabs.hidden=true;
   }
   search.oninput=list;
@@ -102,6 +104,8 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     return [...moves.values()];
   }
   function play(from,to){
+    if(lesson.hidden)return false;
+    pause();
     const expected=analyzing()?null:line.moves[ply];
     const promotion=(expected?.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
     let move;
@@ -150,7 +154,8 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     $('#engine-help').hidden=true;
     $('#engine-help').open=false;
     $('#back').disabled=!history.length;
-    $('#forward').disabled=!san;
+    playButton.disabled=$('#forward').disabled=!san;
+    playButton.hidden=free;
     $('#lesson-keys').hidden=$('#forward').hidden=free;
     $('#return').hidden=!free;
     if(free)$('#sequence').textContent=fmt(history.map(m=>m.san));
@@ -178,6 +183,7 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
   $('#options').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     const branch=branches[b.dataset.branch];jump(branch.line,branch.ply);
+    scrollTo(0,0);
   };
   $('#return').onclick=()=>jump(line,ply);
   $('#back').onclick=back;
@@ -189,8 +195,44 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     const branch=paths[(i+direction+paths.length)%paths.length];
     jump(branch.line,branch.ply);
   }
+  const playButton=$('#play');
+  let timer=null;
+  function pause(){
+    if(timer===null)return;
+    clearTimeout(timer);timer=null;
+    playButton.textContent='Play';
+  }
+  function schedule(){
+    const san=line.moves[ply];
+    if(!san||analyzing()||lesson.hidden)return pause();
+    const words=position().comments.get(san)?.trim().split(/\s+/).length||0;
+    // Allow time to see the arrow, plus about 200 words per minute to read.
+    timer=setTimeout(()=>{next();schedule()},1400+300*words);
+  }
+  function toggle(){
+    if(timer!==null)return pause();
+    if(playButton.disabled||playButton.hidden)return;
+    board.select(null);
+    playButton.textContent='Pause';
+    schedule();
+  }
+  playButton.onclick=toggle;
+  function interrupt(e){
+    if(e.target!==playButton||e.type==='wheel')pause();
+  }
+  document.addEventListener('pointerdown',interrupt,true);
+  document.addEventListener('click',interrupt,true);
+  document.addEventListener('wheel',interrupt,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   document.addEventListener('keydown',e=>{
-    if(lesson.hidden||e.target===search||e.altKey||e.metaKey||e.ctrlKey)return;
+    if(lesson.hidden||e.target===search)return;
+    if(e.key===' '&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!analyzing()){
+      e.preventDefault();
+      if(!e.repeat)toggle();
+      return;
+    }
+    if(e.key!=='Enter'||e.target!==playButton)pause();
+    if(e.altKey||e.metaKey||e.ctrlKey)return;
     const action={ArrowLeft:back,ArrowRight:next,Home:()=>jump(line,0),
       ArrowUp:()=>switchBranch(-1),ArrowDown:()=>switchBranch(1)}[e.key];
     if(action){e.preventDefault();action()}

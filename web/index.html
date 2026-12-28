@@ -86,6 +86,9 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 .notation span{color:var(--soft);white-space:nowrap}
 .notation button{color:var(--ink);padding:4px 6px;border:none;background:none;border-radius:5px}
 .notation [aria-current=step]{background:var(--act);color:var(--on)}
+#lesson .row button{padding-inline:clamp(8px,2.6vw,14px)}
+#play{min-width:78px}
+@media(max-width:370px){#lesson .row{gap:4px}#lesson .row button{font-size:15px;padding-inline:7px}#play{min-width:62px}}
 #lesson .row button:disabled{opacity:.45;cursor:default}
 #options strong{font-weight:500;color:var(--act);flex:0 0 64px}
 #options button{padding:7px 8px}
@@ -296,9 +299,9 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <p id="also" hidden></p></div>
 <h2 id="lesson-name" aria-live="polite"></h2>
 <div id="sequence" class="notation" aria-label="Lesson moves"></div>
-<div class="row"><button id="back">Back</button><button id="forward">Next</button><button id="return" hidden>Back to lesson</button><button id="all-lines">All lines</button></div>
+<div class="row"><button id="back">Back</button><button id="forward">Next</button><button id="play">Play</button><button id="return" hidden>Back to lesson</button><button id="all-lines">All lines</button></div>
 <section id="branches"><h3>Other moves here</h3><div id="options"></div></section>
-<p id="shortcuts">← Back &nbsp; <span id="lesson-keys">→ Next &nbsp; ↑ ↓ Switch branch &nbsp; </span>Home Restart</p>
+<p id="shortcuts">← Back &nbsp; <span id="lesson-keys">→ Next &nbsp; ↑ ↓ Switch branch &nbsp; Space Play/pause &nbsp; </span>Home Restart</p>
 </div>
 </main>
 <footer><span id="practice-note">A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in practice.db. </span>Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
@@ -498,7 +501,7 @@ function miss(){if(!missed){missed=true;record(askId(want),false);misses.push({l
 function reveal(){miss();const m=new Chess(game.fen()).move(want);board.select(null);board.unmark('hint');board.mark(m.from,'hint');board.mark(m.to,'hint');say('The move is '+m.san,'Play it on the board.')}
 function hint(){miss();const m=new Chess(game.fen()).move(want);board.unmark('hint');board.mark(m.from,'hint');say('Hint','Move this '+board.names[m.piece]+'.')}
 function play(from,to){
-  if(!waiting)return false;let m;const promotion=(want.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
+  if(learning||!waiting)return false;let m;const promotion=(want.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
   try{m=new Chess(game.fen()).move({from,to,promotion})}catch{return false}
   if(m.san!==want){
     const other=choices().get(m.san);   // another move that your PGN files also play here

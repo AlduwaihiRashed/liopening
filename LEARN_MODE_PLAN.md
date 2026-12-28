@@ -146,7 +146,7 @@ warning: {after, moves, mark, comments}  after: moves before; moves: bad move, t
 - [ ] `test_explain.py` with a fake model
 
 ### 8. Autoplay
-- [ ] `Play`/`Pause` and `Space`. Stops at the end of the line, on any input and on leaving
+- [x] `Play`/`Pause` and `Space`. Stops at the end of the line, on any input and on leaving
 
 ### 9. Finish
 - [ ] Draft the other four files, one commit each, you review each
