@@ -1,28 +1,46 @@
 # Liopening roadmap
 
-What we plan to build, in order. A ticked box is finished.
+The table shows the proposed build order. A ticked box is finished.
 For what the app does today, see the [README](README.md).
 
-| # | Feature | Status |
-|---|---------|--------|
-| 1 | [Spaced repetition](#1-spaced-repetition) | **In progress** |
-| 2 | [Explanations on each move](#2-explanations-on-each-move) | **Next** |
-| 3 | [Trouble spots](#3-trouble-spots) | Planned |
-| 4 | [Many more openings](#4-many-more-openings) | Planned |
-| 5 | [Automatic PGN checks](#5-automatic-pgn-checks) | Planned |
+Priority reflects what to tackle first. **High** items come first, **Medium**
+items follow, and **Low** items can wait. Within each priority, follow the
+table order. Item numbers stay stable so contributors can reference them.
+
+Size estimates cover the remaining work for each feature. **S** means a
+focused change, **M** spans several related changes, **L** adds a section
+or crosses several parts of the app, and **XL** involves multiple systems
+or platforms.
+
+| # | Feature | Status | Priority | Size |
+|---|---------|--------|----------|------|
+| 6 | [Learn mode](#6-learn-mode) | **Next** | High | L |
+| 10 | [Puzzles and tactics](#10-puzzles-and-tactics) | Planned | High | L |
+| 2 | [Explanations on each move](#2-explanations-on-each-move) | Planned | High | M |
+| 7 | [Lichess-style board controls and sound](#7-lichess-style-board-controls-and-sound) | Planned | High | M |
+| 8 | [One-click desktop app](#8-one-click-desktop-app) | Planned | Medium | XL |
+| 9 | [Account linking and game analysis](#9-account-linking-and-game-analysis) | Planned | Low | XL |
+| 4 | [Many more openings](#4-many-more-openings) | Planned | Low | L |
 
 ## Next
 
-### 1. Spaced repetition
+### 6. Learn mode
 
-**Why:** today a move counts as known after 2 right answers in a row, even if
-you have not seen it for a month.
+Explore an opening at your own pace until you can picture the line.
 
-- [x] Save when you last saw each move, and keep a history of your answers
-- [x] Bring each move back after a growing wait, such as 1, 3, 7 and 21 days
-- [x] Ask a missed move again soon
-- [ ] Show how many moves are due today, and practice just those
-- [ ] Keep the progress people already have
+- [ ] Add a separate Learn section where you can choose an opening and line
+- [ ] Draw an arrow for the next move and let you play it or step through both sides
+- [ ] Let you go back, replay a line, or switch variations at any position where they branch
+- [ ] Keep the session in memory only. Never score moves, flag mistakes, save session data, or change practice progress or review dates
+
+## Planned
+
+### 10. Puzzles and tactics
+
+- [ ] Add a Puzzles section with filters for game phase, theme, and difficulty
+- [ ] Include middlegame tactics such as forks, pins, discovered attacks, and mating combinations
+- [ ] Include endgame puzzles on opposition, pawn promotion, and rook endings
+- [ ] Support multi-move solutions with opponent replies, retries, and a solution replay
 
 ### 2. Explanations on each move
 
@@ -33,14 +51,24 @@ you have not seen it for a month.
 - [ ] Make sure a comment never gives away your next move
 - [ ] Explain in the README how to write comments
 
-## Planned
+### 7. Lichess-style board controls and sound
 
-### 3. Trouble spots
+- [ ] Let you draw and clear arrows on the board, sharing the arrow display with Learn mode
+- [ ] Let you queue a premove during the opponent's turn, cancel it, and play it only if legal after the reply
+- [ ] Add sounds for moves, captures, and checks, with a mute control
 
-**Why:** your weak positions need the most practice.
+### 8. One-click desktop app
 
-- [ ] List the positions you miss most
-- [ ] Add a button to practice only those
+- [ ] Package the app and its dependencies for Windows, macOS, and Linux so users need no separate Python installation
+- [ ] Open the board in its own app window with one click, without launching a browser or requiring a terminal
+- [ ] Test offline startup and access to existing openings and practice progress on each platform
+
+### 9. Account linking and game analysis
+
+- [ ] Let players optionally link a chess account, import past games, and disconnect while keeping offline practice available
+- [ ] Add a Game Analysis section where players can replay a game and see where a chess engine found mistakes
+- [ ] Let players retry each position before revealing the engine's suggested move and continuation
+- [ ] Compare the played line with the suggested line on the board so players can see the consequences
 
 ### 4. Many more openings
 
@@ -50,13 +78,6 @@ you have not seen it for a month.
 - [ ] Add more openings for White and Black
 
 You can help now: see [how to add an opening](README.md#add-an-opening).
-
-### 5. Automatic PGN checks
-
-**Why:** a new file should never break the collection.
-
-- [ ] Check every pull request for illegal moves
-- [ ] Warn when two files give different moves for the same position
 
 ## Want to help?
 

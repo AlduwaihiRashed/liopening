@@ -38,14 +38,15 @@ main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;g
 #pcs svg{position:absolute;width:12.5%;height:12.5%;transition:transform .22s}#pcs svg.drag{transition:none;z-index:2}
 @media(prefers-reduced-motion:reduce){#pcs svg{transition:none}}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.row button,#modes button,#lines button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:none}
-#next{background:var(--act)!important;color:var(--on);border-color:var(--act)!important;font-weight:500}
-#modes{margin-bottom:18px}#modes button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:500}
+.row button,#modes button,#lines button,#trouble button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:none}
+#next,#trouble .practice{background:var(--act)!important;color:var(--on);border-color:var(--act)!important;font-weight:500}
+#modes{margin-bottom:18px}#modes button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:500}#modes button:disabled,#lines button:disabled{opacity:.35;cursor:default}
 #mv{min-height:48px;margin:0 0 18px;overflow-wrap:anywhere}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 18px}.bar b{display:block;height:100%;background:var(--good)}
 #know{margin:0}
-details{border-top:1.5px solid var(--line);padding-top:10px}summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}summary::before{content:"+";width:22px;font-size:22px}details[open]>summary::before{content:"–"}
-#lines h3{font-size:16px;margin:14px 0 6px}#lines .line{display:flex;gap:6px;margin-bottom:6px}#lines .line button:first-child{display:flex;flex:1;justify-content:space-between;gap:12px;text-align:start}#lines .line span:last-child{color:var(--soft);white-space:nowrap}#lines .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px}#lines h3{margin:0}#lines button:disabled{opacity:.35;cursor:default}#lines .all{margin-top:14px;color:var(--bad)}
+details{border-top:1.5px solid var(--line);padding:10px 0}summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}summary::before{content:"+";width:22px;font-size:22px}details[open]>summary::before{content:"–"}
+#trouble .practice{width:100%;margin:4px 0 10px}#trouble .spot{display:flex;flex-direction:column;gap:2px;width:100%;margin-bottom:6px;text-align:start}#trouble .top{display:flex;justify-content:space-between;gap:12px;width:100%}#trouble .cnt{color:var(--bad);white-space:nowrap;font-weight:500}#trouble .seq{color:var(--soft);font-size:14px;overflow-wrap:anywhere}#trouble .empty{color:var(--soft);margin:4px 0 8px}
+#lines h3{font-size:16px;margin:14px 0 6px}#lines .line{display:flex;gap:6px;margin-bottom:6px}#lines .line button:first-child{display:flex;flex:1;justify-content:space-between;gap:12px;text-align:start}#lines .line span:last-child{color:var(--soft);white-space:nowrap}#lines .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px}#lines h3{margin:0}#lines .all{margin-top:14px;color:var(--bad)}
 footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:13px}
 [hidden]{display:none!important}
 </style></head><body>
@@ -225,10 +226,11 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <div id="say" aria-live="polite"><h2></h2><p></p></div>
 <div id="boardbox"><div id="board"><div id="sq"></div><div id="pcs"></div></div></div>
 <div id="side">
-<div class="row"><button id="next">Next</button><button id="hint">Hint</button><button id="show">Show answer</button><button id="skip">Skip</button></div>
+<div class="row" id="controls"><button id="next">Next</button><button id="hint">Hint</button><button id="show">Show answer</button><button id="skip">Skip</button></div>
 <p id="mv"></p>
-<div id="modes" role="group" aria-label="Practice type"><button data-m="line">Full lines</button><button data-m="spot">Random positions</button></div>
+<div id="modes" role="group" aria-label="Practice type"><button data-m="line">Full lines</button><button data-m="spot">Random positions</button><button data-m="due"></button><button data-m="trouble">Trouble spots</button></div>
 <p id="know"></p><div class="bar"><b></b></div>
+<details id="trouble-box"><summary id="trouble-sum">Trouble spots</summary><div id="trouble"></div></details>
 <details><summary>All lines</summary><div id="lines"></div></details>
 </div></main>
 <footer>A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in practice.db. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
@@ -240,6 +242,8 @@ const keyOf=c=>c.fen().split(' ').slice(0,4).join(' ');
 const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0).toString(36)};
 
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const fmt=m=>m.map((x,i)=>i%2?x:(i/2+1)+'. '+x).join(' ');
+const TROUBLE_LIMIT=20;
 
 // One entry for each PGN file, and all their lines. Filled by build().
 let SETS=[],lines=[],problems=[];
@@ -266,7 +270,7 @@ function build(data){
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let prog={},today={total:0,right:0};   // prog: id -> {streak: right in a row, misses, seen, due: day it comes back}
 let sets=[],off=store.get('op-off',[]);   // off: openings you turned off, so a new PGN starts turned on
-let mode=store.get('op-mode','line');
+let mode=store.get('op-mode','line');if(!['line','spot','due','trouble'].includes(mode))mode='line';
 
 // Progress lives in practice.db. Changes are sent one at a time, in order.
 const warn=t=>{$('#warn').textContent=t;$('#warn').hidden=!t};
@@ -278,20 +282,33 @@ async function call(path,body){
 async function send(){
   if(sending)return;sending=true;
   while(queue.length){
-    try{const s=await call(...queue[0]);queue.shift();if(!queue.length){prog=s.moves;today=s.today;stats()}warn('')}
-    catch{warn('Not saved yet. Is the start window still open? Trying again.');await new Promise(r=>setTimeout(r,3000))}
+    let s;
+    try{s=await call(...queue[0])}
+    catch{
+      warn('Cannot sync progress. Is the start window still open? Trying again.');
+      await new Promise(r=>setTimeout(r,3000));continue;
+    }
+    queue.shift();warn('');
+    if(!queue.length){
+      prog=s.moves;today=s.today;stats();
+      if(idle&&idsOf(active()).some(isDue))start();
+    }
   }
   sending=false;
 }
 function record(id,ok){
-  const p=prog[id]||{streak:0,misses:0};prog[id]={...p,streak:ok?p.streak+1:0,misses:p.misses+(ok?0:1)};
+  // Until the save returns the exact date, a right answer waits and a miss is due.
+  const p=prog[id]||{streak:0,misses:0};
+  prog[id]={...p,pendingRight:ok,due:null,streak:ok?p.streak+1:0,misses:p.misses+(ok?0:1),seen:new Date().toLocaleString('sv')};
   today={...today,total:today.total+1,right:today.right+(ok?1:0)};stats();
   queue.push(['/api/answer',{id,ok}]);send();
 }
 // A move waits until its due day. Due moves come first, then new moves, then the rest.
-const waits=id=>prog[id]?.due>new Date().toLocaleDateString('sv');   // sv gives YYYY-MM-DD
-const isNew=id=>!prog[id],isDue=id=>!isNew(id)&&!waits(id)&&!again.some(a=>a.id===id);   // a fresh miss waits for its draw
+const waits=id=>prog[id]?.pendingRight||prog[id]?.due>today.date;
+const isNew=id=>!prog[id],isDue=id=>!isNew(id)&&!waits(id);
+const ready=id=>isDue(id)&&!again.some(a=>a.id===id);   // count fresh misses even while they wait for their draw
 const need=id=>{const p=prog[id];return !p?1:waits(id)?.05:p.streak===0?3:p.streak===1?1:.7};
+const troubleNeed=id=>{const p=prog[id];return !p?1:p.misses*(p.streak===0?3:p.streak===1?1.5:.7)*(isDue(id)?1.5:1)};
 const first=(a,...tests)=>{for(const t of tests){const r=a.filter(t);if(r.length)return r}return a};
 const pick=(a,w)=>{let r=Math.random()*a.reduce((s,x)=>s+w(x),0);for(const x of a)if((r-=w(x))<0)return x;return a[a.length-1]};
 
@@ -315,15 +332,30 @@ function draw(jump){
   pool.forEach(e=>e.el.remove());els=out;els.forEach(e=>place(e.el,e.s));
   clear('last','sel','dot','hint','no','yes');if(last){cell(last.from).classList.add('last');cell(last.to).classList.add('last')}
   sq.querySelectorAll('button').forEach(b=>{const p=game.get(b.dataset.s);b.setAttribute('aria-label',b.dataset.s+(p?` ${p.color==='w'?'white':'black'} ${NAMES[p.type]}`:''))});
-  const h=game.history();$('#mv').textContent=h.map((m,i)=>i%2?m:(i/2+1)+'. '+m).join(' ')||'Start position';
+  $('#mv').textContent=fmt(game.history())||'Start position';
 }
 
 // Practice
-let gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],only=null,prev=-1,spot=false,prevSpot='',want='';
+let idle=false,gen=0,line=null,ply=0,path=null,waiting=false,missed=false,tries=0,misses=[],again=[],only=null,prev=-1,spot=false,prevSpot='',want='';
 const say=(h,p,c='')=>{$('#say').className=c;$('#say h2').textContent=h;$('#say p').textContent=p||''};
 const later=(f,ms)=>{const g=gen;setTimeout(()=>g===gen&&f(),ms)};
 const setName=id=>SETS.find(s=>s[0]===id)[1];
 const active=()=>lines.filter(l=>sets.includes(l.set));
+function troubles(list=active()){
+  const byId=new Map();
+  for(const l of list)for(const a of l.asks){
+    const p=prog[a.id];if(!p||!p.misses)continue;
+    const cur=byId.get(a.id);
+    if(cur)cur.lines.push(l);
+    else byId.set(a.id,{l,...a,misses:p.misses,streak:p.streak,seen:p.seen||'',lines:[l]});
+  }
+  const all=[...byId.values()].sort((a,b)=>b.misses-a.misses||a.streak-b.streak||(b.seen>a.seen?1:b.seen<a.seen?-1:0)||a.l.n-b.l.n||a.ply-b.ply);
+  for(const t of all){
+    const bases=[...new Set(t.lines.map(l=>l.name.replace(/ \(\d+\)$/,'')))];
+    t.label=t.lines.length===1?t.l.name:bases.length===1?bases[0]:setName(t.l.set);
+  }
+  return all;
+}
 const buttons=()=>{$('#next').hidden=waiting||!done;$('#hint').hidden=$('#show').hidden=!waiting;$('#skip').hidden=done};let done=false;
 function begin(l,upto){
   line=l;path=[...l.moves];done=false;waiting=false;sel=null;last=null;tries=0;missed=false;
@@ -331,8 +363,8 @@ function begin(l,upto){
   ply=upto;for(let i=0;i<upto;i++){const m=game.move(path[i]);last=m}
   draw(true);buttons();
 }
-// A missed move comes back by surprise. It never comes in the very next round. After that its
-// chance is 1 in 4, then 2 in 4, then 3 in 4, then certain.
+// Wait one round if possible. Then a miss returns with a chance of 1 in 4,
+// then 2 in 4, then 3 in 4, then certain.
 function comeback(){
   for(const a of again)a.rounds++;
   const i=again.findIndex(a=>Math.random()<(a.rounds-1)/4);
@@ -342,19 +374,40 @@ function playLine(l){
   spot=false;prev=l.n;begin(l,l.side==='w'?1:0);
   say(l.side==='w'?'You are White':'You are Black',setName(l.set));later(step,600);
 }
+function caughtUp(){
+  idle=true;waiting=false;sel=null;last=null;
+  $('#controls').hidden=true;
+  game=new Chess();squares();draw(true);
+  say('All caught up','No moves due for the selected openings. Choose another mode to keep practicing.','good');
+}
 function start(){
-  gen++;misses=[];
+  gen++;misses=[];idle=false;$('#controls').hidden=false;
   const back=only?null:comeback();   // it looks like any other round, so it can catch you again
-  if(back)return mode==='spot'?ask1(back):playLine(back.l);
-  if(mode==='spot'&&!only){
-    const all=active().flatMap(l=>l.asks.map(a=>({l,...a}))),uniq=[...new Map(all.map(a=>[a.id,a])).values()];
-    const rest=uniq.length>1?uniq.filter(a=>a.id!==prevSpot):uniq,pool=first(rest,a=>isDue(a.id),a=>isNew(a.id));const a=pick(pool,x=>need(x.id));prevSpot=a.id;return ask1(a);
+  if(!only&&(mode==='spot'||mode==='due'||mode==='trouble')){
+    if(back)return ask1(back);
+    if(mode==='trouble'){
+      const top=troubles().slice(0,TROUBLE_LIMIT);
+      if(top.length){const rest=top.length>1?top.filter(a=>a.id!==prevSpot):top;return ask1(pick(rest,x=>troubleNeed(x.id)))}
+      mode='line';store.set('op-mode',mode);stats();
+    }else{
+      const all=active().flatMap(l=>l.asks.map(a=>({l,...a})));
+      let pool=[...new Map(all.map(a=>[a.id,a])).values()];
+      if(mode==='due'){
+        pool=pool.filter(a=>ready(a.id));
+        // If only misses remain, bring the oldest back early.
+        if(!pool.length)return again.length?ask1(again.shift()):caughtUp();
+      }
+      if(pool.length>1)pool=pool.filter(a=>a.id!==prevSpot);
+      if(mode==='spot')pool=first(pool,a=>ready(a.id),a=>isNew(a.id));
+      return ask1(pick(pool,x=>need(x.id)));
+    }
   }
+  if(back)return playLine(back.l);
   let l=only;
-  if(!l){let pool=active();if(pool.length>1)pool=pool.filter(x=>x.n!==prev);pool=first(pool,x=>x.asks.some(a=>isDue(a.id)),x=>x.asks.some(a=>isNew(a.id)));l=pick(pool,x=>.2+x.asks.reduce((s,a)=>s+need(a.id),0)/(x.asks.length||1))}
+  if(!l){let pool=active();if(pool.length>1)pool=pool.filter(x=>x.n!==prev);pool=first(pool,x=>x.asks.some(a=>ready(a.id)),x=>x.asks.some(a=>isNew(a.id)));l=pick(pool,x=>.2+x.asks.reduce((s,a)=>s+need(a.id),0)/(x.asks.length||1))}
   playLine(l);
 }
-function ask1(a){spot=true;begin(a.l,a.ply-1);say(a.l.side==='w'?'You are White':'You are Black',setName(a.l.set));later(step,700)}
+function ask1(a){prevSpot=a.id;spot=true;begin(a.l,a.ply-1);say(a.l.side==='w'?'You are White':'You are Black',setName(a.l.set));later(step,700)}
 // Moves that any chosen line plays here, with the line that has each one.
 function choices(){
   const k=keyOf(game),out=new Map();
@@ -383,6 +436,12 @@ function play(from,to){
   try{m=new Chess(game.fen()).move({from,to,promotion})}catch{return false}
   if(m.san!==want){
     const other=choices().get(m.san);   // another move that your PGN files also play here
+    if(other&&spot&&mode==='due'&&(missed||!ready(askId(m.san)))){
+      say(m.san+' is in your plan','Try the other move due here.');return false;
+    }
+    if(other&&spot&&mode==='trouble'&&(missed||!troubles().slice(0,TROUBLE_LIMIT).some(t=>t.id===askId(m.san)))){
+      say(m.san+' is in your plan','Try the trouble spot move here.');return false;
+    }
     if(other){want=m.san;follow(other[0].l,other[0].i)}
     else{miss();tries++;clear('no');cell(to).classList.add('no');later(()=>clear('no'),700);
       if(tries>=3)reveal();else say(m.san+' is not in your plan','Try again.','bad');return false}
@@ -430,7 +489,12 @@ const idsOf=list=>[...new Set(list.flatMap(l=>l.asks.map(a=>a.id)))];
 const SHARED=' Moves that other lines share with it are reset too.';
 $('#sets').onclick=e=>{const k=e.target.dataset.k;if(!k)return;const on=sets.includes(k);if(on&&sets.length===1)return;sets=on?sets.filter(x=>x!==k):[...sets,k];
   off=SETS.map(s=>s[0]).filter(x=>!sets.includes(x));store.set('op-off',off);stats();reset()};
-$('#modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;store.set('op-mode',m);stats();reset()};
+$('#modes').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const m=b.dataset.m;if(!m)return;mode=m;store.set('op-mode',m);stats();reset()};
+$('#trouble').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('practice' in d){mode='trouble';store.set('op-mode',mode);stats();reset();scrollTo({top:0})}
+  else if(d.id){const a=troubles().find(t=>t.id===d.id);if(!a)return;
+    mode='trouble';store.set('op-mode',mode);only=null;again=[];gen++;misses=[];idle=false;$('#controls').hidden=false;stats();ask1(a);scrollTo({top:0})}
+};
 $('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.n){again=[];only=lines[d.n];stats();start();scrollTo({top:0})}
   else if(d.line)erase({ids:idsOf([lines[d.line]])},`Reset your progress for "${lines[d.line].name}"?`+SHARED);
@@ -438,11 +502,24 @@ $('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=
   else if('all' in d)erase({all:true},'Reset ALL your progress? This cannot be undone.');
 };
 function stats(){
+  const allTrouble=troubles(),topTrouble=allTrouble.slice(0,TROUBLE_LIMIT);
+  if(mode==='trouble'&&!topTrouble.length){mode='line';store.set('op-mode',mode)}
+  const tb=$('#modes [data-m="trouble"]');tb.disabled=!topTrouble.length;tb.textContent=topTrouble.length?`Trouble spots (${topTrouble.length})`:'Trouble spots';
   document.querySelectorAll('#sets button').forEach(b=>b.setAttribute('aria-pressed',sets.includes(b.dataset.k)));
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',!only&&b.dataset.m===mode));
   const known=id=>prog[id]?.streak>=2,seen=l=>l.asks.some(a=>prog[a.id]);
   const ids=idsOf(active()),k=ids.filter(known).length;
+  $('#modes [data-m="due"]').textContent=`${ids.filter(isDue).length} due today`;
   $('#know').textContent=(only?`Repeating one line: ${only.name}. `:'')+`You know ${k} of ${ids.length} moves`+(today.total?`. Today: ${today.right} of ${today.total} right`:'');$('.bar b').style.width=(ids.length?k/ids.length*100:0)+'%';
+  $('#trouble-sum').textContent=topTrouble.length?`Trouble spots (${topTrouble.length})`:'Trouble spots';
+  if(topTrouble.length){
+    $('#trouble').innerHTML='<button class="practice" data-practice>Practice trouble spots</button>'
+      +topTrouble.map(t=>`<button class="spot" data-id="${esc(t.id)}"><span class="top"><span>${esc(t.label)}</span><span class="cnt">${t.misses} ${t.misses===1?'miss':'misses'}</span></span><span class="seq">${t.l.side==='w'?'White':'Black'} · ${esc(fmt(t.l.moves.slice(0,t.ply)))}</span></button>`).join('')
+      +(allTrouble.length>TROUBLE_LIMIT?`<p class="empty">Showing top ${topTrouble.length} of ${allTrouble.length} missed positions.</p>`:'');
+  }else{
+    const elsewhere=troubles(lines).length>0;
+    $('#trouble').innerHTML=`<p class="empty">${elsewhere?'No missed positions in these openings yet.':'No missed positions yet. Moves you miss will show up here.'}</p>`;
+  }
   $('#lines').innerHTML=SETS.map(([id,n])=>{const own=lines.filter(l=>l.set===id);
     return `<div class="head"><h3>${esc(n)}</h3><button data-set="${esc(id)}" aria-label="Reset ${esc(n)}"${own.some(seen)?'':' disabled'}>Reset opening</button></div>`+
       own.map(l=>`<div class="line"><button data-n="${l.n}"><span>${esc(l.name)}</span><span>${l.asks.filter(a=>known(a.id)).length} of ${l.asks.length}</span></button><button data-line="${l.n}" aria-label="Reset ${esc(l.name)}" title="Reset this line"${seen(l)?'':' disabled'}>↺</button></div>`).join('')}).join('')
@@ -460,6 +537,12 @@ async function load(path){
   if(problems.length){$('#problems').hidden=false;$('#problems').textContent='Check your PGN files. '+problems.join('. ')}
   if(!lines.length){say('No openings yet','Put a .pgn file in openings/white or openings/black, then reload this page.');squares();draw(true);$('#side').hidden=true;return}
   stats();start();
+  // Refresh the server's local day and totals if the tab stays open overnight.
+  function refreshAtMidnight(){
+    const next=new Date();next.setHours(24,0,0,0);
+    setTimeout(()=>{queue.push(['/api/state']);send();refreshAtMidnight()},next-Date.now()+100);
+  }
+  refreshAtMidnight();
 })();
 }
 </script></body></html>

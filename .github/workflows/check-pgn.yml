@@ -1,0 +1,16 @@
+name: Check PGN files
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest  # it already has Python and Node
+    steps:
+      - uses: actions/checkout@v4
+      - run: node check.js

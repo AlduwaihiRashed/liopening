@@ -27,6 +27,10 @@ SCHEMA = (
          at      TEXT NOT NULL      -- your local time
        )""",
     "CREATE INDEX IF NOT EXISTS answers_at ON answers(at)",
+    # Older JSON saves counted answers without recording individual moves.
+    """CREATE TABLE IF NOT EXISTS legacy_totals (
+         day TEXT PRIMARY KEY, total INTEGER NOT NULL, right INTEGER NOT NULL
+       )""",
 )
 
 
@@ -61,11 +65,20 @@ def import_old(db):
             data = json.loads(OLD_SAVE.read_text(encoding="utf-8"))
         except FileNotFoundError:
             data = {"moves": {}}
+        daily = data.get("today", {})
+        total, right = int(daily.get("total", 0)), int(daily.get("right", 0))
         for move_id, m in data["moves"].items():
             seen = stamp(datetime.fromtimestamp(m["seen"])) if "seen" in m else None
             seen = seen or moves.get(move_id, [0, 0, None])[2]
             moves[move_id] = [int(m["streak"]), int(m["misses"]), seen]
-            answers += [(move_id, int(ok), stamp(datetime.fromtimestamp(at))) for at, ok in m.get("history", [])]
+            for at, ok in m.get("history", []):
+                when = stamp(datetime.fromtimestamp(at))
+                answers.append((move_id, int(ok), when))
+                if when[:10] == daily.get("date"):
+                    total -= 1
+                    right -= int(ok)
+        if total > 0 and 0 <= right <= total:
+            db.execute("INSERT INTO legacy_totals VALUES (?,?,?)", (daily["date"], total, right))
     except (AttributeError, KeyError, TypeError, ValueError, OverflowError) as e:
         raise sqlite3.DatabaseError(f"{OLD_SAVE.name} is damaged") from e
 
@@ -84,15 +97,17 @@ def connect():
     db = sqlite3.connect(DB, timeout=10, isolation_level=None)  # we start transactions ourselves
     try:
         version = lambda: db.execute("PRAGMA user_version").fetchone()[0]
-        if version() == 0:
+        if version() < 2:
             with db:  # all of the import, or none of it
                 db.execute("BEGIN IMMEDIATE")
-                if version() == 0:  # a second copy of the app may have imported while we waited
+                old_version = version()  # a second copy may have upgraded while we waited
+                if old_version < 2:
                     for statement in SCHEMA:
                         db.execute(statement)
-                    import_old(db)
-                    db.execute("PRAGMA user_version = 1")
-            if OLD_SAVE.exists():  # so that deleting practice.db really starts from zero
+                    if old_version == 0:
+                        import_old(db)
+                    db.execute("PRAGMA user_version = 2")
+            if old_version == 0 and OLD_SAVE.exists():
                 os.replace(OLD_SAVE, OLD_SAVE.with_name(OLD_SAVE.name + ".old"))
     except BaseException:
         db.close()
@@ -106,7 +121,9 @@ def state(db):
     day = date.today().isoformat()
     total, right = db.execute("SELECT COUNT(*), COALESCE(SUM(correct), 0) FROM answers WHERE at >= ?",
                               (day,)).fetchone()
-    return {"moves": moves, "today": {"date": day, "total": total, "right": right}}
+    old_total, old_right = db.execute("SELECT total, right FROM legacy_totals WHERE day = ?",
+                                      (day,)).fetchone() or (0, 0)
+    return {"moves": moves, "today": {"date": day, "total": total + old_total, "right": right + old_right}}
 
 
 def save_answer(db, a):
@@ -127,6 +144,7 @@ def reset(db, a):
     if a.get("all") is True:
         db.execute("DELETE FROM moves")
         db.execute("DELETE FROM answers")
+        db.execute("DELETE FROM legacy_totals")
         return
     ids = a["ids"]
     if not (isinstance(ids, list) and all(isinstance(i, str) for i in ids)):

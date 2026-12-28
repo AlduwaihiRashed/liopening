@@ -7,17 +7,23 @@ It runs on your own computer, works without internet, and needs no account.
 ## What you can do
 
 - Play through your opening lines against the replies in your PGN files.
-- Practice full lines, random positions, or one line again and again.
-- Moves come back after 1, 3, 7 and then 21 days. A missed move starts over. Due moves come first.
-- A missed move comes back by surprise, after 1 to 4 other rounds, chosen at random.
-- See how many moves you know. A move is known when you get it right 2 times in a row.
+- Move by tapping, dragging or with the keyboard.
+- Stuck? Ask for a hint or the answer. After 3 wrong tries the answer is shown.
+- Practice full lines, random positions, trouble spots, or one line again and again.
+- Open **Trouble spots** to see the positions you miss most and practice only those.
+- Moves come back after 1, 3, 7 and then 21 days. A missed move starts over. Due moves come first, then new ones.
+- Choose **Due today** to practice only moves due or overdue in the openings you turned on. Shared moves count once. Practice stops when the count reaches zero.
+- A missed move comes back after 1 to 4 other rounds, or sooner if you run out of other reviews.
+- See how many moves you know and how you did today. A move is known when you get it right 2 times in a row.
 - Reset your progress for one line, one opening, or everything.
 - Add your own openings by putting a PGN file in a folder.
 
 ## What is coming
 
-**Next:** the rest of spaced repetition, and explanations on each move.
-After that: trouble spots, many more openings, and automatic PGN checks.
+**First:** a learn mode, puzzles and tactics, explanations on each move,
+and Lichess-style board controls and sound.
+After that: a one-click desktop app.
+Later: game analysis and many more openings.
 See the [roadmap](ROADMAP.md) for details and how to help.
 
 ## Start
@@ -25,10 +31,14 @@ See the [roadmap](ROADMAP.md) for details and how to help.
 You need [Python](https://www.python.org/downloads/) 3.8 or newer. There is nothing else to install.
 
 1. Get the code: `git clone` this repository, or download it and unzip it.
-2. Start the app:
-   - **Windows:** double-click `start-windows.bat`
-   - **Mac and Linux:** run `python3 app.py` in the folder
+2. Open a terminal in the folder and start the app:
+   - **Windows:** `py app.py`
+   - **Mac and Linux:** `python3 app.py`
 3. Your browser opens by itself. Keep the terminal window open while you practice.
+   Press Ctrl+C to stop.
+
+The app is at `http://127.0.0.1:8765/`, or the next free port if that one is taken.
+The terminal shows the address. To start without opening a browser, add `--no-browser`.
 
 ## Add an opening
 
@@ -63,13 +73,20 @@ Pull requests with new PGN files are welcome, so everyone who installs
 Liopening gets them. Please share only lines that you wrote yourself or that
 you are allowed to publish.
 
+GitHub checks the PGN files on every pull request. The check fails on a move that
+is not legal, and on a file or line that the app cannot use. It warns when two
+files give you different moves for the same position. To run it yourself, install
+[Node.js](https://nodejs.org/) and run `node check.js`. You do not need Node.js
+to use the app.
+
 ## Your progress
 
 It is saved in `practice.db`, an SQLite database next to `app.py`. It stays on your computer and git ignores it.
 For each move it keeps when you last answered it, when it comes back, and every answer you gave.
 
 If you have a `progress.json` from an earlier version, it is copied into the database
-on the first start and renamed to `progress.json.old`.
+on the first start and renamed to `progress.json.old`. Moves without a review date
+are due right away. You keep your streaks and misses.
 
 - **Reset some:** open "All lines" in the app. Use "Reset opening", or the ↺ button next to a line.
   Moves that other lines share are reset for them too.
