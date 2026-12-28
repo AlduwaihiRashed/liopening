@@ -24,19 +24,20 @@ main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;g
 #boardbox{grid-area:board;width:100%;max-width:min(560px,66vh);justify-self:center}
 #side{grid-area:side}
 @media(min-width:820px){main{grid-template:"board say" auto "board side" 1fr/minmax(0,560px) minmax(0,1fr)}#say{padding-top:4px}#boardbox{justify-self:start;max-width:min(560px,82vh)}}
-#board{position:relative;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;overflow:hidden}
-#sq{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
-#sq button{border:0;padding:0;margin:0;position:relative;background:#eee7f8;color:#6f58ab;font-size:13px;font-weight:500;border-radius:0}
-#sq button.d{background:#8a74c4;color:#fff}
-#sq button:focus-visible{outline-offset:-3px}
-#sq button.last{background:#f3dc7c}#sq button.d.last{background:#d9b53e}
-#sq button.sel,#sq button.hint{box-shadow:inset 0 0 0 5px #1486c9}
-#sq button.no{background:#e4626a}#sq button.yes{background:#5cc587}
-#sq button.dot::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#21182f55}
-#sq i{position:absolute;font-style:normal;line-height:1}#sq .r{top:3px;left:3px}#sq .f{bottom:3px;right:4px}
-#pcs{position:absolute;inset:0;pointer-events:none}
-#pcs svg{position:absolute;width:12.5%;height:12.5%;transition:transform .22s}#pcs svg.drag{transition:none;z-index:2}
-@media(prefers-reduced-motion:reduce){#pcs svg{transition:none}}
+.board{position:relative;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;overflow:hidden}
+.squares{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+.squares button{border:0;padding:0;margin:0;position:relative;background:#eee7f8;color:#6f58ab;font-size:13px;font-weight:500;border-radius:0}
+.squares button.d{background:#8a74c4;color:#fff}
+.squares button:focus-visible{outline-offset:-3px}
+.squares button.last{background:#f3dc7c}.squares button.d.last{background:#d9b53e}
+.squares button.sel,.squares button.hint{box-shadow:inset 0 0 0 5px #1486c9}
+.squares button.no{background:#e4626a}.squares button.yes{background:#5cc587}
+.squares button.dot::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#21182f55}
+.squares i{position:absolute;font-style:normal;line-height:1}.squares .r{top:3px;left:3px}.squares .f{bottom:3px;right:4px}
+.pieces,.arrows{position:absolute;inset:0;pointer-events:none}
+.arrows{width:100%;height:100%;fill:#007959;opacity:.86}
+.pieces svg{position:absolute;width:12.5%;height:12.5%;transition:transform .22s}.pieces svg.drag{transition:none;z-index:2}
+@media(prefers-reduced-motion:reduce){.pieces svg{transition:none}}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .row button,#modes button,#lines button,#trouble button{min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--line);background:none}
 #next,#trouble .practice{background:var(--act)!important;color:var(--on);border-color:var(--act)!important;font-weight:500}
@@ -224,7 +225,7 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <p id="warn" role="alert" hidden></p><p id="problems" hidden></p>
 <main>
 <div id="say" aria-live="polite"><h2></h2><p></p></div>
-<div id="boardbox"><div id="board"><div id="sq"></div><div id="pcs"></div></div></div>
+<div id="boardbox"><div id="board"></div></div>
 <div id="side">
 <div class="row" id="controls"><button id="next">Next</button><button id="hint">Hint</button><button id="show">Show answer</button><button id="skip">Skip</button></div>
 <p id="mv"></p>
@@ -235,6 +236,7 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 </div></main>
 <footer>A move is “known” when you get it right 2 times in a row. Your progress is saved on this computer, in practice.db. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</footer>
 <script>var exports={};</script><script src="chess.js"></script>
+<script src="board.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -312,26 +314,14 @@ const troubleNeed=id=>{const p=prog[id];return !p?1:p.misses*(p.streak===0?3:p.s
 const first=(a,...tests)=>{for(const t of tests){const r=a.filter(t);if(r.length)return r}return a};
 const pick=(a,w)=>{let r=Math.random()*a.reduce((s,x)=>s+w(x),0);for(const x of a)if((r-=w(x))<0)return x;return a[a.length-1]};
 
-// Board
-const sq=$('#sq'),pcs=$('#pcs');let game=new Chess(),side='w',els=[],last=null,sel=null;
-const place=(el,s)=>{let x=s.charCodeAt(0)-97,y=8-s[1];if(side==='b'){x=7-x;y=7-y}el.style.transform=`translate(${x*100}%,${y*100}%)`};
-const NAMES={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
-function squares(){
-  sq.innerHTML=Array.from({length:64},(_,i)=>{let x=i%8,y=i>>3;const fx=side==='b'?7-x:x,ry=side==='b'?y+1:8-y,s='abcdefgh'[fx]+ry;
-    return `<button data-s="${s}" class="${(fx+ry)%2?'d':''}">${x===0?`<i class="r">${ry}</i>`:''}${y===7?`<i class="f">${s[0]}</i>`:''}</button>`}).join('');
-}
-const cell=s=>sq.querySelector(`[data-s="${s}"]`);
-const clear=(...c)=>sq.querySelectorAll('button').forEach(b=>b.classList.remove(...c));
+let game=new Chess(),side='w',last=null;
+const board=createBoard($('#board'),{
+  canMove:s=>waiting&&game.get(s)?.color===side,
+  targets:s=>game.moves({square:s,verbose:true}).map(m=>m.to),
+  onMove:play
+});
 function draw(jump){
-  const now=[];for(const r of game.board())for(const p of r)if(p)now.push({s:p.square,k:p.color+p.type});
-  let pool=jump?(els.forEach(e=>e.el.remove()),[]):els;const out=[];
-  const left=now.filter(n=>{const i=pool.findIndex(e=>e.s===n.s&&e.k===n.k);if(i<0)return true;out.push(...pool.splice(i,1))});
-  for(const n of left){let i=pool.findIndex(e=>e.k===n.k),e;
-    if(i>=0){e=pool.splice(i,1)[0];e.s=n.s}else{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox','0 0 40 40');el.innerHTML=`<use href="#${n.k}"/>`;pcs.append(el);e={...n,el}}
-    out.push(e)}
-  pool.forEach(e=>e.el.remove());els=out;els.forEach(e=>place(e.el,e.s));
-  clear('last','sel','dot','hint','no','yes');if(last){cell(last.from).classList.add('last');cell(last.to).classList.add('last')}
-  sq.querySelectorAll('button').forEach(b=>{const p=game.get(b.dataset.s);b.setAttribute('aria-label',b.dataset.s+(p?` ${p.color==='w'?'white':'black'} ${NAMES[p.type]}`:''))});
+  board.set(game,side,last,jump);
   $('#mv').textContent=fmt(game.history())||'Start position';
 }
 
@@ -358,8 +348,8 @@ function troubles(list=active()){
 }
 const buttons=()=>{$('#next').hidden=waiting||!done;$('#hint').hidden=$('#show').hidden=!waiting;$('#skip').hidden=done};let done=false;
 function begin(l,upto){
-  line=l;path=[...l.moves];done=false;waiting=false;sel=null;last=null;tries=0;missed=false;
-  side=l.side;game=new Chess();squares();
+  line=l;path=[...l.moves];done=false;waiting=false;last=null;tries=0;missed=false;
+  side=l.side;game=new Chess();
   ply=upto;for(let i=0;i<upto;i++){const m=game.move(path[i]);last=m}
   draw(true);buttons();
 }
@@ -375,9 +365,9 @@ function playLine(l){
   say(l.side==='w'?'You are White':'You are Black',setName(l.set));later(step,600);
 }
 function caughtUp(){
-  idle=true;waiting=false;sel=null;last=null;
+  idle=true;waiting=false;last=null;
   $('#controls').hidden=true;
-  game=new Chess();squares();draw(true);
+  game=new Chess();draw(true);
   say('All caught up','No moves due for the selected openings. Choose another mode to keep practicing.','good');
 }
 function start(){
@@ -429,8 +419,8 @@ function ask(){want=path[ply];waiting=true;tries=0;missed=false;buttons();
   say('Your move',ply?`${side==='w'?'Black':'White'} played ${game.history().at(-1)}.`:'')}
 const askId=m=>side+hash(keyOf(game))+':'+m;
 function miss(){if(!missed){missed=true;record(askId(want),false);misses.push({l:line,ply:line.keys.indexOf(keyOf(game)),id:askId(want)})}}
-function reveal(){miss();const m=new Chess(game.fen()).move(want);clear('hint','sel','dot');sel=null;cell(m.from).classList.add('hint');cell(m.to).classList.add('hint');say('The move is '+m.san,'Play it on the board.')}
-function hint(){miss();const m=new Chess(game.fen()).move(want);clear('hint');cell(m.from).classList.add('hint');say('Hint','Move this '+NAMES[m.piece]+'.')}
+function reveal(){miss();const m=new Chess(game.fen()).move(want);board.select(null);board.unmark('hint');board.mark(m.from,'hint');board.mark(m.to,'hint');say('The move is '+m.san,'Play it on the board.')}
+function hint(){miss();const m=new Chess(game.fen()).move(want);board.unmark('hint');board.mark(m.from,'hint');say('Hint','Move this '+board.names[m.piece]+'.')}
 function play(from,to){
   if(!waiting)return false;let m;const promotion=(want.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
   try{m=new Chess(game.fen()).move({from,to,promotion})}catch{return false}
@@ -443,11 +433,11 @@ function play(from,to){
       say(m.san+' is in your plan','Try the trouble spot move here.');return false;
     }
     if(other){want=m.san;follow(other[0].l,other[0].i)}
-    else{miss();tries++;clear('no');cell(to).classList.add('no');later(()=>clear('no'),700);
+    else{miss();tries++;board.unmark('no');board.mark(to,'no');later(()=>board.unmark('no'),700);
       if(tries>=3)reveal();else say(m.san+' is not in your plan','Try again.','bad');return false}
   }
   if(!missed)record(askId(want),true);
-  waiting=false;last=game.move(want);ply++;draw();cell(to).classList.add('yes');buttons();
+  waiting=false;last=game.move(want);ply++;draw();board.mark(to,'yes');buttons();
   say(missed?'Yes, '+want:'Correct',missed?'You will see this one again.':want,'good');
   later(spot?finish:step,spot?900:650);return true;
 }
@@ -461,21 +451,6 @@ function finish(){
   say(n?`Line done, ${n} missed`:'Line done, no mistakes',line.name+'.'+(line.note&&ply===line.moves.length?' '+line.note:''),n?'':'good');
 }
 
-// Input: tap, drag or keyboard
-const mine=s=>{const p=game.get(s);return p&&p.color===side};
-function select(s){sel=s;clear('sel','dot');if(!s)return;cell(s).classList.add('sel');for(const m of game.moves({square:s,verbose:true}))cell(m.to).classList.add('dot')}
-function tap(s){if(!waiting)return;if(sel&&sel!==s&&!mine(s)){const f=sel;select(null);play(f,s)}else select(mine(s)&&sel!==s?s:null)}
-const at=e=>{const r=$('#board').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);if(x<0||y<0||x>7||y>7)return null;return sq.children[y*8+x].dataset.s};
-let drag=null;const bd=$('#board');
-bd.addEventListener('pointerdown',e=>{if(!waiting||e.button)return;const s=at(e);if(!s)return;if(!mine(s))return tap(s);
-  const was=sel===s;select(s);drag={s,was,x:e.clientX,y:e.clientY,moved:false,e:els.find(p=>p.s===s),g:gen};bd.setPointerCapture(e.pointerId)});
-bd.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;if(!drag.moved||!drag.e)return;
-  const r=bd.getBoundingClientRect(),w=r.width/8;drag.e.el.classList.add('drag');drag.e.el.style.transform=`translate(${e.clientX-r.left-w/2}px,${e.clientY-r.top-w/2}px)`});
-const drop=e=>{if(!drag)return;const d=drag;drag=null;d.e?.el.classList.remove('drag');if(d.g!==gen)return;
-  if(!d.moved){if(d.was)select(null);return}
-  const s=e.type==='pointerup'?at(e):null;select(null);if(!(s&&s!==d.s&&play(d.s,s))&&d.e)place(d.e.el,d.s)};
-bd.addEventListener('pointerup',drop);bd.addEventListener('pointercancel',drop);
-sq.addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('button');if(b)tap(b.dataset.s)}});
 $('#next').onclick=start;$('#skip').onclick=start;$('#hint').onclick=()=>waiting&&hint();$('#show').onclick=()=>waiting&&reveal();
 
 // Choices and progress
@@ -535,7 +510,7 @@ async function load(path){
   sets=SETS.map(s=>s[0]).filter(x=>!off.includes(x));if(!sets.length)sets=SETS.map(s=>s[0]);
   $('#sets').innerHTML=SETS.map(s=>`<button data-k="${esc(s[0])}">${esc(s[1])}</button>`).join('');
   if(problems.length){$('#problems').hidden=false;$('#problems').textContent='Check your PGN files. '+problems.join('. ')}
-  if(!lines.length){say('No openings yet','Put a .pgn file in openings/white or openings/black, then reload this page.');squares();draw(true);$('#side').hidden=true;return}
+  if(!lines.length){say('No openings yet','Put a .pgn file in openings/white or openings/black, then reload this page.');draw(true);$('#side').hidden=true;return}
   stats();start();
   // Refresh the server's local day and totals if the tab stays open overnight.
   function refreshAtMidnight(){

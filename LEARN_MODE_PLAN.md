@@ -90,10 +90,10 @@ warning: {after, moves, mark, comments}  after: moves before; moves: bad move, t
 ## Steps
 
 ### 1. Split the board
-- [ ] Move squares, pieces, drag, tap and keyboard input from `index.html` to `web/board.js`:
+- [x] Move squares, pieces, drag, tap and keyboard input from `index.html` to `web/board.js`:
       `createBoard(element, {canMove, targets, onMove})` with `set`, `mark`, `unmark`, `select`
-- [ ] Add an arrow layer: `arrows([{from, to, kind}])`, drawn in SVG, ignoring the pointer
-- [ ] Practice uses `board.js`
+- [x] Add an arrow layer: `arrows([{from, to, kind}])`, drawn in SVG, ignoring the pointer
+- [x] Practice uses `board.js`
 - **Check by hand:** tap, drag, keyboard, Black's flipped board, hint, show answer, all four modes.
 
 ### 2. Read comments and warnings
