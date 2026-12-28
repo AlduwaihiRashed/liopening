@@ -122,9 +122,9 @@ warning: {after, moves, mark, comments}  after: moves before; moves: bad move, t
 - [ ] **You review the style before anything else is drafted**
 
 ### 5. Free analysis
-- [ ] Off-lesson moves in red, both sides playable, `←` undoes, `Back to lesson`
-- [ ] Written warnings, line names, transpositions
-- [ ] The "enable the engine" message
+- [x] Off-lesson moves in red, both sides playable, `←` undoes, `Back to lesson`
+- [x] Written warnings, line names, transpositions
+- [x] The "enable the engine" message
 - **Check:** play a warned move, an unknown move and another line's move.
 
 ### 6. Stockfish

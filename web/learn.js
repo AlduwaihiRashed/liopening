@@ -22,6 +22,18 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
   }
   const position=()=>positions.get(line.side+keyOf(game));
 
+  const warnings=new Map();
+  for(const [,,{warnings:items,side}] of sets){
+    for(const w of items){
+      const c=new Chess();
+      try{
+        for(const san of w.after)c.move(san);
+        const before=keyOf(c),move=c.move(w.moves[0]);
+        warnings.set(side+before+':'+move.san,w);
+      }catch{ /* An illegal warning cannot match a move on the board. */ }
+    }
+  }
+
   function list(){
     const groups=new Map(),query=search.value.trim().toLowerCase();
     let count=0;
@@ -68,12 +80,15 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     game=new Chess();history=line.moves.slice(0,ply).map(san=>game.move(san));
     render(true);
   }
+  // During free analysis ply stays at the position we left in the lesson.
+  const analyzing=()=>history.length>ply;
   function back(){
-    if(!ply)return;
-    game.undo();history.pop();ply--;render();
+    if(!history.length)return;
+    if(!analyzing())ply--;
+    game.undo();history.pop();render();
   }
   function next(){
-    if(!line.moves[ply])return;
+    if(analyzing()||!line.moves[ply])return;
     history.push(game.move(line.moves[ply]));ply++;render();
   }
   function choices(){
@@ -87,14 +102,18 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     return [...moves.values()];
   }
   function play(from,to){
-    const promotion=(line.moves[ply]?.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
+    const expected=analyzing()?null:line.moves[ply];
+    const promotion=(expected?.match(/=([QRBN])/)?.[1]||'q').toLowerCase();
     let move;
     try{move=new Chess(game.fen()).move({from,to,promotion})}catch{return false}
-    if(move.san===line.moves[ply])next();
+    if(move.san===expected)next();
     else{
       const branch=branches.find(b=>b.line.moves[b.ply]===move.san);
-      if(!branch)return false;
-      jump(branch.line,branch.ply+1);
+      if(branch)jump(branch.line,branch.ply+1);
+      else{
+        history.push(game.move(move.san));
+        render();
+      }
     }
     return true;
   }
@@ -106,14 +125,39 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
       (i%2||i===moves.length-1?'</span>':'')
     ).join('');
   }
+  function feedback(last){
+    const before=keyOf(new Chess(last.before));
+    const warning=warnings.get(line.side+before+':'+last.san);
+    board.mark(last.to,'no');
+    $('#move').textContent='Free analysis · '+last.san+(warning?.mark||'');
+    $('#why').textContent=warning
+      ? warning.comments.filter(Boolean).join(' ')||'No explanation yet'
+      : 'Not in this lesson. Enable the engine to get feedback.';
+    $('#engine-help').hidden=!!warning;
+  }
+  function transposition(){
+    // A common prefix alone isn't a transposition.
+    const match=position()?.paths.find(p=>p.line!==line&&
+      (p.ply!==history.length||history.some((m,i)=>m.san!==p.line.moves[i])));
+    $('#also').hidden=!match;
+    $('#also').textContent=match?'Also in '+match.line.name:'';
+  }
   function render(jump=false){
-    board.set(game,line.side,history.at(-1),jump);
-    const san=line.moves[ply];
+    const last=history.at(-1),free=analyzing(),san=line.moves[ply];
+    board.set(game,line.side,last,jump);
     $('#lesson-name').textContent=line.name;
-    $('#sequence').innerHTML=notation(line.moves,ply);
-    $('#back').disabled=!ply;
+    $('#explanation').classList.toggle('analysis',free);
+    $('#engine-help').hidden=true;
+    $('#engine-help').open=false;
+    $('#back').disabled=!history.length;
     $('#forward').disabled=!san;
-    if(san){
+    $('#lesson-keys').hidden=$('#forward').hidden=free;
+    $('#return').hidden=!free;
+    if(free)$('#sequence').textContent=fmt(history.map(m=>m.san));
+    else $('#sequence').innerHTML=notation(line.moves,ply);
+    transposition();
+    if(free)feedback(last);
+    else if(san){
       const move=new Chess(game.fen()).move(san);
       board.arrows([{from:move.from,to:move.to,kind:'lesson'}]);
       $('#move').textContent=(game.turn()==='w'?'White':'Black')+' · '+(Math.floor(ply/2)+1)+(ply%2?'... ':'. ')+san;
@@ -122,7 +166,7 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
       $('#move').textContent='Line complete';
       $('#why').textContent=line.note||'Go back to review a move or choose another line.';
     }
-    branches=choices();
+    branches=free?[]:choices();
     $('#branches').hidden=!branches.length;
     $('#options').innerHTML=branches.map(({line:l,ply:i},n)=>
       `<button data-branch="${n}"><strong>${esc(l.moves[i])}</strong>${esc(l.name)}</button>`
@@ -135,6 +179,7 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     const b=e.target.closest('button');if(!b)return;
     const branch=branches[b.dataset.branch];jump(branch.line,branch.ply);
   };
+  $('#return').onclick=()=>jump(line,ply);
   $('#back').onclick=back;
   $('#forward').onclick=next;
   function switchBranch(direction){
