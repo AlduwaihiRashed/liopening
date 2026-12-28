@@ -1,161 +1,134 @@
-# Learn mode plan
+# Learn mode — remaining work
 
-Learn mode is for knowing **why** each move is played. Practice stays for remembering it.
+Start with the material calculation. Both the default explanation and LFM3 use it.
+Keep Learn sessions in memory, preserve Practice progress and move IDs, and keep
+Python as the only required runtime. Stockfish and Ollama stay optional.
 
-Work through the steps in order. Each one leaves the app working and ends with a commit.
-Tick the boxes as you go.
+**Left:** the human PGN review (section 4) and the release commits (section 5).
+LFM3 was not accepted; see [LFM3_TRIAL.md](LFM3_TRIAL.md). The authored warning for
+`5...Nxe4??` was added. Space on a button reached with Tab still needs a check by hand.
 
-## Rules for every step
+## 1. Fix misleading chess feedback
 
-- Learn mode saves nothing: no scores, history or review dates, and nothing in the browser.
-- The app still needs only Python. Stockfish and Ollama are optional extras.
-- Without them there are no errors or warnings on screen, only the message below.
-- Practice behaves as it does today.
-- `python3 -m unittest` passes before each commit.
+- [x] Fix `facts()` in `web/learn.js` and add a deterministic regression test.
+  After `1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Bxf7+`, replay the fixed continuation
+  `4...Kxf7 5.Nxe5+ Nxe5 6.Qh5+ Kf8 7.Qxe5`. The check and king move make
+  the code stop counting before White recaptures. Black ends **one** pawn ahead.
+  Both the template and the model input must reflect that. Omit the gain when
+  an exchange is unresolved. Test a simple capture and an immediate mate too.
+- [x] Correct the six castling notes in `openings/black/03-vs Nf3.pgn` (lines
+  19, 30, 93) and `openings/black/04-vs c4 and others.pgn` (lines 8, 79, 89).
+  The knight on f6 blocks the f8 rook. The e6 pawn defends f5. Explain that
+  the rook can support f5 once the knight moves.
 
-## How it behaves
+## 2. Evaluate LFM3-1.7B through local Ollama
 
-**List.** A `Practice | Learn` switch in the header. Learn shows one tab per opening, a search
-box, and lines grouped by the part of the name before ` - ` or `: `. Each row has the name
-and first moves. One click starts the line. Enter opens the first search result.
+- [x] Use [Ollama’s lfm3:1.7b](https://ollama.com/library/lfm3:1.7b) for
+  the next trial. Use the existing `--llm-model` option. Keep AI off by default.
 
-**Lesson.** Board on the left, explanation top right. Under it: line name, move list,
-`Back`, `Next`, `Play`, `All lines`. On a phone the explanation goes under the board.
+  ```sh
+  ollama pull lfm3:1.7b
+  python3 app.py --llm-model lfm3:1.7b
+  ```
 
-- An arrow shows the next move, and the panel says why it is played.
-- You play your move. The reply gets its own arrow and explanation and waits for you:
-  press `Next` or `→`, or drag it.
-- Where lines split, "Other moves here" lists each move with its line name.
-- A move with no comment says "No explanation yet".
+- [x] Compare LFM3 with the corrected template on the 20 cases below. For
+  each case, judge the last move with Stockfish. Generate the page’s facts
+  once and pass the same facts to both versions of `explain.explain`.
+  Test directly because the UI switches lines for some repertoire moves.
+  Record both texts, factual errors, response times and fallback count.
+  Count a timeout separately from a successful model answer.
+- [x] Check that the model only rewords supplied facts. Stockfish owns the
+  verdict. Watch for invented captures, reversed sides and confusing material
+  value with actual pawns. In case 3 the f6 pawn attacks e5. In case 16 White
+  has `4.Qxf7#`. In case 20 use the fixed continuation from section 1.
+- [x] Recommend LFM3 only if it improves the explanations without adding chess
+  errors. Otherwise retain the template and record the reason. Verify the
+  template appears on timeout, invalid output or unavailable Ollama, and that
+  only model-written text carries “Written by AI, may be wrong”. Keep the
+  server address local and fixed. Preserve written warnings over engine feedback.
 
-**When you play something else**
+<details>
+<summary>20 trial positions in order, one line per case</summary>
 
-| You play | What happens |
-|---|---|
-| A move from another line at this position | Switches to that line and says its name. Not red. |
-| Any other move | Red square and feedback. You can keep playing. `Back to lesson` returns. |
-
-**Feedback on a red move**
-
-| Situation | What the panel says |
-|---|---|
-| The PGN has a warning for it | The written `?`/`??` mark and reason, engine on or off. |
-| Stockfish and Ollama on | Verdict, then the reason worded by the model. |
-| Only Stockfish on | Verdict and a template: "Blunder. Black can play Nxe4 and win a pawn." |
-| Stockfish off (Ollama on or off) | "Not in this lesson. Enable the engine to get feedback." and a short "How?" note: install Stockfish, restart the app. |
-
-The panel always names the current line. If the move reaches a position that another line
-has, it names that line too. Ollama alone gives no feedback, because a small model cannot
-judge a chess move reliably.
-
-**Keys.** `→` next, `←` back, `↑` `↓` switch branch, `Space` play or pause, `Home` restart.
-Ignored while typing in the search box.
-
-**Autoplay.** Plays both sides. The pause grows with the length of the explanation.
-Any click or move stops it.
-
-## Data
-
-**Comments** are written after a move in the PGN: `3. Bb5 {Puts pressure on the knight that guards e5.}`
-A move shared by many lines is explained once. The key is side, position and move, so
-transpositions share it. Comments must not change the move ids used for saved progress.
-
-**Warnings** are variations marked `?`, `??` or `?!` (or `$2`, `$4`, `$6`) **on your side**:
-`3. Bc4 (3. Nxe5?? {Gives a knight for a pawn.} 3... Nxe5) 3... Bc5`.
-They are not lines and Practice never quizzes them. A marked move that is not a variation
-stays in its line. Opponent mistakes stay normal lines. No file has marks today.
-
-**`pgn.load`** returns:
-
+```text
+e4 e5 Nf3 Nc6 Nxe5
+e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 Nxe5
+e4 e5 Nf3 f6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5 Bxf7+
+e4 e5 Nf3 Nc6 Bb5 Qh4
+e4 e5 Nf3 Nc6 Bb5 a6 Bxa6
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 Nxe5
+e4 e5 Nf3 Qg5
+e4 c5 c3 Nf6 e5 Ne4
+e4 d5 exd5 Qxd5 Nc3 Qe4+
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 Nxe5
+e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bxb5
+e4 e6 d4 d5 e5 c5 c3 Nc6 Ba6
+e4 c6 d4 d5 e5 Bf5 Qg4
+e4 d5 exd5 Qxd5 Nc3 Qa5 b4
+e4 e5 Qh5 Nc6 Bc4 Nf6
+f3 e5 g4
+e4 e5 Bc4 Nc6 Qf3 d6
+e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5
+e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+
 ```
-opening: {key, side, title, lines: [...], warnings: [...]}
-line:    {name, moves, note, comments}   comments: one string per move, "" if none
-warning: {after, moves, mark, comments}  after: moves before; moves: bad move, then any reply
-```
 
-## Server API
+</details>
 
-| Request | Body | Reply |
-|---|---|---|
-| `GET /api/features` | | `{engine, llm}` |
-| `POST /api/judge` | `{fen, move}` (move in UCI) | `{verdict, line}`: `blunder`, `mistake`, `inaccuracy` or `ok`, and the engine reply in UCI |
-| `POST /api/explain` | `{verdict, move, reply, material, lesson, note}` | `{text}` |
+## 3. Fix input and error handling
 
-- Verdict: compare winning chances before and after, `2 / (1 + exp(-0.00368208 * cp)) - 1`
-  from the mover's side. A drop of 0.1 is an inaccuracy, 0.2 a mistake, 0.3 a blunder.
-  A forced mate counts as 1 or -1. `ok` reads "Playable, but not in this lesson".
-- The page works out captures and material with `chess.js`; the server has no chess library.
-- Engine missing or failing returns 503, and the page shows the "enable the engine" message.
+- [x] In the `web/learn.js` keyboard handler, make Space toggle autoplay
+  after a pointer click on Next or a board square. It currently advances
+  again or activates the square. Test both cases in a browser. Preserve
+  keyboard access to focused controls and normal typing in search.
+- [x] In `pgn.py`, split adjacent numeric annotations from move text.
+  Add tests for `1. e4 (1. f3$4 {Bad}) e5 2. Nf3 *` and the spaced form.
+  Test `$2`, `$4` and `$6`. Each marked variation on the learner’s side
+  must become a warning and stay out of Practice.
+- [x] Preserve conflicting comments before `pgn.py` merges sibling moves.
+  Make `node check.js` warn on `1. e4 {A} (1. e4 {B}) e5 2. Nf3 *`.
+  Test that identical comments merge without a warning.
+- [x] Tighten `engine.check_fen()`. Reject duplicate castling rights such as
+  `KKKK` and fullmove number `0` before starting Stockfish. Add negative tests.
+- [x] In `engine.py` and `app.py`, distinguish an engine failure from invalid
+  input. Simulate a legal starting move with a fake engine returning
+  `bestmove e2e4` without a score. Expect HTTP 503 and the engine-help message.
+  Keep HTTP 400 for malformed requests, illegal moves and terminal positions.
 
-## Steps
+## 4. Review content and the Practice change
 
-### 1. Split the board
-- [x] Move squares, pieces, drag, tap and keyboard input from `index.html` to `web/board.js`:
-      `createBoard(element, {canMove, targets, onMove})` with `set`, `mark`, `unmark`, `select`
-- [x] Add an arrow layer: `arrows([{from, to, kind}])`, drawn in SVG, ignoring the pointer
-- [x] Practice uses `board.js`
-- **Check by hand:** tap, drag, keyboard, Black's flipped board, hint, show answer, all four modes.
+- [x] Document the intentional correction in `openings/black/02-vs d4.pgn`.
+  Keep `5...Nxe4` after `1.d4 f5 2.c4 Nf6 3.Nc3 e6 4.e4 fxe4 5.Nxe4`.
+  Stockfish rated the former `5...Be7` a blunder. The change to “c4 and e4”
+  and removal of “Dutch - early e4” account for 215 → 214 lines and
+  670 → 667 Practice prompts against `b9ccedf`. Four old prompts retire and
+  one new prompt appears. Leave old scores intact and verify no further ID
+  changes from comment or warning edits.
+- [ ] Get a human accuracy and style review of the five PGNs, starting with
+  Black vs Nf3. Check tactical claims and that each end note explains its last
+  move. Keep instructive opponent mistakes as lines. For repertoire choices,
+  review `6...d5` in “c4 and Bf4” first. It remained an inaccuracy in the
+  longer search. The flags for `6...d5` in “c4 and Bg5” and `1...f5` against
+  `1.b3` varied with search time. Avoid changing moves solely on a short search.
+- [x] Decide whether to include authored warnings. The bundled files have
+  none. One useful candidate is `5...Nxe4??` in “2.e4 (the trap line)” in
+  Black vs Nf3, where `6.Qh5+ g6 7.Qxg6#` follows. If added, verify the
+  explanation with the engine on and off and keep the variation out of Practice.
 
-### 2. Read comments and warnings
-- [ ] `pgn.py`: keep a comment for each move
-- [ ] Fix comments at the start of a variation, which now land on the previous move.
-      Attach them to the variation's first move
-- [ ] Keep move marks and return warnings apart from lines
-- [ ] `check.js`: check warning moves are legal; warn when a move has two different comments,
-      or a warning move is also a lesson move
-- [ ] `test_pgn.py`: comments, variation-start comments, marks, unchanged line names
-- **Check:** the five files give the same line names and moves as before (compare before and after).
+## 5. Documentation and release
 
-### 3. Learn list and lesson
-- [x] Header switch and Learn layout. `web/learn.js` with the list and search
-- [x] Pass `comments` and `warnings` through `build()`
-- [x] Arrow, explanation, playing both sides, move list, branches, keys
-- [x] Entering Learn cancels Practice timers (`gen++`). A finished save must not restart
-      Practice while Learn is open (`send()` calls `start()` when idle)
-- **Check:** every line opens and reaches its end. `sha256sum practice.db` is the same
-  before and after a Learn session.
-
-### 4. Sample explanations
-- [ ] Draft comments for `black/03-vs Nf3.pgn` (166 moves), checked against Stockfish
-- [ ] Rewrite end notes that describe a whole line rather than the last move
-- [ ] List lesson moves the engine dislikes, so you decide whether to keep them
-- [ ] **You review the style before anything else is drafted**
-
-### 5. Free analysis
-- [x] Off-lesson moves in red, both sides playable, `←` undoes, `Back to lesson`
-- [x] Written warnings, line names, transpositions
-- [x] The "enable the engine" message
-- **Check:** play a warned move, an unknown move and another line's move.
-
-### 6. Stockfish
-- [ ] `engine.py`: one Stockfish process over UCI, found through `LIOPENING_STOCKFISH` then `PATH`,
-      a time limit per search, restart if it dies, its own lock (not the database lock)
-- [ ] `/api/features` and `/api/judge`. Accept only a well-formed FEN and UCI move, with no
-      line breaks, so no other command can reach the engine
-- [ ] Template feedback and a reply arrow. Drop late replies after you move on
-- [ ] `test_engine.py` with a fake engine: verdicts, mate scores, bad input, missing engine
-- **Check:** feedback appears in about a second. Start with `LIOPENING_STOCKFISH=/nonexistent`
-  to see the message.
-
-### 7. Ollama
-- [ ] Trial first: 20 bad moves through `qwen3.5:4b`, `qwen3:4b` and `gemma4:e4b`,
-      compared with the template. **If they add chess errors, stop here and keep the template**
-- [ ] `explain.py`: `python3 app.py --llm-model NAME`, off by default, local address set by
-      the app and never by the page, short timeout, falls back to the template
-- [ ] Give the model only the facts in `/api/explain`. Label it "Written by AI, may be wrong"
-- [ ] `test_explain.py` with a fake model
-
-### 8. Autoplay
-- [x] `Play`/`Pause` and `Space`. Stops at the end of the line, on any input and on leaving
-
-### 9. Finish
-- [ ] Draft the other four files, one commit each, you review each
-- [ ] README: Learn mode, writing comments and warnings, enabling the engine and the model
-- [ ] ROADMAP: tick Learn mode, and change "never flag mistakes" to "show them, never record them"
-
-## Before step 1
-
-- [ ] Commit your current work, apart from this plan, so the steps start clean
-- [ ] Install Node, needed to run `check.js` in step 2
-
-Already in place: Stockfish 19, Ollama with the three models, and passing tests.
+- [x] Update `README.md` with Learn controls, what stays unsaved, per-move
+  comments, warning examples, Stockfish setup via `LIOPENING_STOCKFISH` or
+  `PATH`, and the LFM3 trial decision. Document the optional setup if accepted.
+  Correct the claim that every variation becomes a line.
+- [x] Align the documented `POST /api/explain` contract with the page and
+  server. Include `side` (`w` or `b`) alongside `verdict`, `move`, `reply`,
+  `material`, `lesson` and `note`. The response contains `text` and `ai`.
+- [x] Update `ROADMAP.md` when ready. Mark Learn complete, describe mistakes
+  as “show them, never record them”, and reconcile the separate explanations item.
+- [ ] Include the pending integrations and untracked `engine.py`, `explain.py`,
+  `test_engine.py`, `test_explain.py` and `test_pgn.py` in the release commits.
+  Keep each PGN in its own reviewed commit. Exclude unrelated nested worktrees.
+- [ ] Run `python3 -m unittest` before each commit. Verify the release from a
+  clean checkout with `python3 -m unittest`, `node check.js` and
+  `git diff --check`. Consider running the Python tests in CI alongside the PGN check.

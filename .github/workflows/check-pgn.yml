@@ -13,4 +13,6 @@ jobs:
     runs-on: ubuntu-latest  # it already has Python and Node
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest
+      - run: node test_learn.js
       - run: node check.js

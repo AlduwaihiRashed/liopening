@@ -1,194 +1,327 @@
 [Event "1.c4 main line"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. g3 e6 4. Bg2 Be7 5. d4 O-O 6. Nf3 d5 7. O-O c6 *
+1. c4 {White claims d5 with a side pawn and keeps the centre flexible.} 1... f5 {The Dutch: f5 takes control of e4 and grabs kingside space before White can.}
+2. Nc3 {The knight adds control of d5 and e4, the two central squares.} 2... Nf6 {The knight fights for e4, the square Black's whole Dutch setup is built around.}
+3. g3 {White prepares to put the bishop on g2, aiming down the long diagonal at d5 and b7.} 3... e6 {Supports f5, prepares d5 and lets the f8 bishop out.}
+4. Bg2 {The bishop takes the long diagonal, pressing on e4, d5 and b7.} 4... Be7 {A solid square for the bishop that readies castling. Bb4 is a bit more active, but this keeps the setup simple.}
+5. d4 {White takes central space and stops Black's e5 advance for now.} 5... O-O {Castle first to get your king safe. Your e6 pawn already defends f5, and the rook can support it too once the f6 knight moves.}
+6. Nf3 {The knight guards d4 and watches e5, the square Black would love to use.} 6... d5 {The Stonewall idea: pawns on d5 and f5 clamp e4, giving your knight a future home there.}
+7. O-O {White gets the king safe before deciding how to challenge the Stonewall.} 7... c6 {Reinforces d5 so your centre holds, completing the Stonewall wall of pawns.} *
 
 [Event "1.c4 with d3"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. g3 e6 4. Bg2 Be7 5. Nf3 O-O 6. O-O d5 7. d3 c6 *
+1. c4 f5
+2. Nc3 Nf6
+3. g3 e6
+4. Bg2 Be7
+5. Nf3 {White finishes kingside development and keeps the d-pawn's choice for later.} 5... O-O {Castle now; the centre can wait until your king is safe.}
+6. O-O {Both kings are safe, and White can now decide where to strike in the centre.} 6... d5 {Takes central space and controls e4, so White cannot push e2-e4 comfortably.}
+7. d3 {A quiet move preparing e4. Taking on d5 at once is stronger according to the engine.} 7... c6 {Reinforces d5, so White's e4 break will have less bite.} *
 
 [Event "1.c4 with e3"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. Nf3 e6 4. e3 Be7 5. d4 O-O 6. Bd3 d5 7. O-O c6 *
+1. c4 f5
+2. Nc3 Nf6
+3. Nf3 {Develops, taking control of d4 and e5.} 3... e6 {Opens your f8-bishop and prepares to contest the centre.}
+4. e3 {A modest setup: it supports d4 and lets the f1 bishop out.} 4... Be7 {Develops quietly and prepares to castle; d5 or d6 can be chosen next.}
+5. d4 {White takes the centre now that e3 supports the d4 pawn.} 5... O-O {King to safety before committing your central pawns.}
+6. Bd3 {The bishop eyes f5 and supports a later e3-e4 push.} 6... d5 {Sets up the Stonewall: d5 and f5 both cover e4, stopping White's e4 break.}
+7. O-O {White's king steps to safety before choosing how to break your centre.} 7... c6 {Holds d5 firmly, so a trade on d5 can be met by a pawn and your centre stays.} *
 
 [Event "1.c4 with d3 and e4"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. d3 e6 4. e4 fxe4 5. dxe4 e5 {Here play e5, not d5.} *
+1. c4 f5
+2. Nc3 Nf6
+3. d3 {White supports e4 and intends to push it next.} 3... e6 {Holds f5 and prepares d5 or e5. Playing e5 at once was also good.}
+4. e4 {White breaks in the centre, attacking your f5 pawn.} 4... fxe4 {Trade off White's e-pawn; otherwise it can take on f5 or push past your pieces.}
+5. dxe4 {White recaptures and holds a pawn in the centre on e4.} 5... e5 {Fixes e4 and grabs d4. Not d5: White takes twice on d5 and wins a pawn.} *
 
 [Event "1.c4 with 2.e4"]
 [Result "*"]
 
-1. c4 f5 2. e4 fxe4 3. Nc3 Nf6 4. d3 exd3 5. Bxd3 e6 6. Nf3 Be7 7. O-O O-O *
+1. c4 f5
+2. e4 {White challenges f5 at once, offering the e-pawn. The engine prefers quiet development.} 2... fxe4 {Accept the pawn: White must spend time and another pawn to get it back.}
+3. Nc3 {White attacks e4 and develops while doing so.} 3... Nf6 {Develops and defends your extra pawn on e4.}
+4. d3 {White offers a second exchange to open lines for quick development.} 4... exd3 {Removes White's d-pawn and leaves you a pawn up once the bishop recaptures.}
+5. Bxd3 {The bishop recaptures and aims at h7; White has activity for the missing pawn.} 5... e6 {A solid wall: it blunts White's pieces and frees your f8 bishop.}
+6. Nf3 {White develops and prepares to castle, relying on open lines as compensation.} 6... Be7 {Gets ready to castle. Bb4, pinning or exchanging the c3 knight, is a little stronger.}
+7. O-O {White castles to bring the rook towards the open lines.} 7... O-O {King safe and still a pawn up.} *
 
 [Event "1.c4 with 2.g4 (rare)"]
 [Result "*"]
 
-1. c4 f5 2. g4 fxg4 3. h3 d5 *
+1. c4 f5
+2. g4 {A risky gambit: White gives up the g-pawn to deflect your f-pawn, leaving the kingside loose.} 2... fxg4 {Take it. White's own king side is now full of holes.}
+3. h3 {White offers to open the h-file and win the pawn back.} 3... d5 {Strikes the centre and opens your c8 bishop to defend g4. The engine slightly prefers d6.} *
 
 [Event "1.b3"]
 [Result "*"]
 
-1. b3 f5 2. Bb2 Nf6 3. e3 e6 4. Nf3 Be7 5. c4 O-O 6. Be2 d5 7. O-O c6 *
+1. b3 {White plans to put the bishop on b2, firing at your kingside along the long diagonal.} 1... f5 {Stays in your Dutch setup and controls e4. Playing e5 to block b2's diagonal is slightly stronger.}
+2. Bb2 {The bishop takes the long diagonal, pointing towards g7.} 2... Nf6 {Blocks the b2 bishop's view of g7 and controls e4.}
+3. e3 {White opens the f1 bishop and keeps a flexible centre.} 3... e6 {Supports f5 and opens the way for your f8 bishop.}
+4. Nf3 {The knight watches e5, a square White already hits with the b2 bishop.} 4... Be7 {A second guard for f6: Bxf6 can be met by ...Bxf6, again hitting a1. It also lets you castle.}
+5. c4 {White gains queenside space and fights for d5.} 5... O-O {Castle before the centre opens.}
+6. Be2 {The bishop develops so White can castle.} 6... d5 {Takes e4 and space in the centre. Your knight can later jump into e4.}
+7. O-O {White castles and will pressure your centre from the side.} 7... c6 {Supports d5 so cxd5 can be met by a pawn recapture. Pushing ...d4 would just lose a pawn.} *
 
 [Event "1.g3"]
 [Result "*"]
 
-1. g3 f5 2. Bg2 Nf6 3. d3 e6 4. Nf3 Be7 5. O-O O-O 6. c4 d5 *
+1. g3 {White plans Bg2 to control the long diagonal from a distance.} 1... f5 {Claims e4 and kingside space while White is slow in the centre.}
+2. Bg2 {The bishop eyes e4, d5 and the b7 pawn.} 2... Nf6 {Develops and keeps a hold on e4.}
+3. d3 {White prepares e2-e4 to challenge your f5 pawn.} 3... e6 {Supports f5 and prepares to develop the f8 bishop.}
+4. Nf3 {The knight adds support to a future e4 push and watches e5.} 4... Be7 {Gets ready to castle before White opens the centre.}
+5. O-O {White castles, keeping c4 and e4 ideas in reserve.} 5... O-O {Castle now, before White opens the centre with e4. Your e6 pawn already defends f5, and the rook can support it too once the f6 knight moves.}
+6. c4 {White gains queenside space and prepares to meet d5 with pressure.} 6... d5 {Takes the centre and makes e2-e4 much harder for White.} *
 
 [Event "1.f4"]
 [Result "*"]
 
-1. f4 f5 2. Nf3 Nf6 3. e3 e6 4. Be2 Be7 5. O-O O-O 6. d3 d5 *
+1. f4 {Bird's Opening: White grabs control of e5, at the cost of loosening the king.} 1... f5 {Mirror the idea: f5 takes control of e4 just as White controls e5.}
+2. Nf3 {The knight adds control of e5 and stops an early Qh4 check.} 2... Nf6 {Fights for e4, White's most useful square in this structure.}
+3. e3 {White supports f4 and opens the f1 bishop.} 3... e6 {Opens your dark-squared bishop and supports f5.}
+4. Be2 {A safe square for the bishop so White can castle.} 4... Be7 {Develops and prepares castling.}
+5. O-O {White castles; the rook stays behind the f4 pawn.} 5... O-O {Castle too. Your e6 pawn already defends f5, and the rook can support it too once the f6 knight moves.}
+6. d3 {White prepares to push e4 later.} 6... d5 {Stops White's e3-e4 break and claims space in the middle.} *
 
 [Event "1.e3"]
 [Result "*"]
 
-1. e3 f5 2. d4 Nf6 3. Nf3 e6 4. Bd3 Be7 5. O-O O-O 6. c4 d5 *
+1. e3 {A quiet first move that opens the queen and f1 bishop without committing.} 1... f5 {Take e4 under control and play your Dutch setup.}
+2. d4 {White claims the centre with d4.} 2... Nf6 {Stops White's e4 by adding the knight to f5's control of that square.}
+3. Nf3 {Develops and guards e5.} 3... e6 {Supports a later ...d5 and opens your f8-bishop. Fianchettoing with ...b6 first is also good.}
+4. Bd3 {The bishop aims through e4 at your f5-pawn.} 4... Be7 {A safe developing square that prepares kingside castling.}
+5. O-O {King to safety, keeping c4 or b3 and Bb2 for later.} 5... O-O {Castle now; your rook comes to the f-file, ready if the position opens there.}
+6. c4 {White grabs queenside space and pressures d5.} 6... d5 {Blocks White's central advance and secures e4 as a knight outpost.} *
 
 [Event "1.b4 (rare)"]
 [Result "*"]
 
-1. b4 e5 2. Bb2 Bxb4 3. Bxe5 Nf6 4. Nf3 O-O 5. e3 d5 *
+1. b4 {White grabs queenside space, but the b4 pawn is loose.} 1... e5 {Take the centre and attack b4 with your f8 bishop.}
+2. Bb2 {White gives up b4 to attack your e5 pawn from b2.} 2... Bxb4 {Grab the free pawn; White will take on e5 in return.}
+3. Bxe5 {White wins back a central pawn, and the bishop now aims at g7.} 3... Nf6 {Blocks the bishop's line to g7 and develops, ready to castle.}
+4. Nf3 {White develops and prepares to castle.} 4... O-O {Castle: your king is safe while White's is still in the centre.}
+5. e3 {Opens the f1 bishop and prepares to castle.} 5... d5 {White's centre pawns are held back, so take space with d5 before White does.} *
 
 [Event "1.g4 (rare)"]
 [Result "*"]
 
-1. g4 d5 2. Bg2 Bxg4 3. c4 c6 *
+1. g4 {The Grob: a flank pawn lunge that badly weakens White's kingside.} 1... d5 {Take the centre; your c8 bishop now attacks the g4 pawn.}
+2. Bg2 {White offers g4 to aim the g2 bishop at your d5 pawn.} 2... Bxg4 {Take the free pawn. Nc6 is slightly stronger, but you are still clearly better.}
+3. c4 {White strikes at d5, hoping to open lines for the g2 bishop and queen.} 3... c6 {Supports d5. If White grabs b7 with the queen, your quick development more than makes up for it.} *
 
 [Event "1.Nc3 (rare)"]
 [Result "*"]
 
-1. Nc3 c5 2. e4 {Now it is your Sicilian.} *
+1. Nc3 {White develops a knight and keeps the pawns flexible.} 1... c5 {Fights for d4 and invites a Sicilian if White plays e4. d5 is slightly more testing.}
+2. e4 {White takes central space, and the game becomes a Sicilian you know.} *
 
 [Event "1.d3 (rare)"]
 [Result "*"]
 
-1. d3 c5 2. e4 {Now it is your Sicilian.} *
+1. d3 {A modest move that prepares e4 without committing yet.} 1... c5 {Claims d4 and steers towards a Sicilian. d5 is also fine.}
+2. e4 {White plays e4, turning this into a quiet Sicilian.} *
 
 [Event "English - Nf3 first"]
 [Result "*"]
 
-1. c4 f5 2. Nf3 Nf6 3. g3 e6 4. Bg2 Be7 *
+1. c4 f5
+2. Nf3 {White controls e5 and d4 before choosing a central setup.} 2... Nf6 {The knight controls e4 and d5. These are the squares that matter most in the Dutch.}
+3. g3 {White prepares Bg2, putting the bishop on the long diagonal that runs through d5.} 3... e6 {Opens a path for your f8-bishop and prepares ...d5.}
+4. Bg2 {The bishop presses the long diagonal, and White is now ready to castle.} 4... Be7 {Develops the bishop and clears the way for you to castle.} *
 
 [Event "English - g3 first"]
 [Result "*"]
 
-1. c4 f5 2. g3 e5 3. Bg2 Nf6 4. Nc3 Bb4 *
+1. c4 f5
+2. g3 {White plans Bg2 before showing the central pawns.} 2... e5 {White has not played d4, so take the centre with e5.}
+3. Bg2 {The bishop presses on the long diagonal towards d5 and b7.} 3... Nf6 {Develops and supports the centre, keeping an eye on e4.}
+4. Nc3 {The knight adds control of d5 and e4.} 4... Bb4 {Threatens to take the c3 knight and double White's pawns. Be7 is also good.} *
 
 [Event "English - d4 first"]
 [Result "*"]
 
-1. c4 f5 2. d4 Nf6 3. g3 e6 4. Bg2 Be7 *
+1. c4 f5
+2. d4 {White takes the centre and stops your e5 push.} 2... Nf6 {The knight adds a second guard to e4 and prepares kingside castling.}
+3. g3 {White prepares Bg2, where the bishop fights for e4 and d5 from the long diagonal and shelters the king.} 3... e6 {Opens the path for your f8 bishop and backs up the f5 pawn, preparing to castle.}
+4. Bg2 {The bishop takes the long diagonal, eyeing the centre squares e4 and d5 and the queenside beyond.} 4... Be7 {A simple, solid square: the bishop guards the f6 knight and clears the way to castle.} *
 
 [Event "English - early b3"]
 [Result "*"]
 
-1. c4 f5 2. b3 e5 3. Bb2 d6 4. e3 Nf6 *
+1. c4 f5
+2. b3 {White prepares Bb2 to pressure the centre from the flank.} 2... e5 {Takes the centre and shuts the long diagonal before the b2 bishop can use it.}
+3. Bb2 {The bishop arrives and attacks your e5 pawn.} 3... d6 {Defends e5, keeping the b2 bishop blocked behind your pawn.}
+4. e3 {White opens the f1 bishop and prepares d4.} 4... Nf6 {Develops, controls e4 and prepares Be7 and castling.} *
 
 [Event "English - early e3"]
 [Result "*"]
 
-1. c4 f5 2. e3 e5 3. Be2 Be7 4. Nh3 d6 *
+1. c4 f5
+2. e3 {A quiet move preparing d4.} 2... e5 {Take central space while White is slow. d6 first is slightly safer.}
+3. Be2 {The bishop develops and watches the g4 and h5 squares.} 3... Be7 {Develops and prepares castling.}
+4. Nh3 {The knight heads towards f4 without blocking White's f-pawn.} 4... d6 {Protects e5 firmly before White can hit it with f4 or d4.} *
 
 [Event "English - central challenge"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. e4 fxe4 4. d3 exd3 5. Bxd3 e6 *
+1. c4 f5
+2. Nc3 Nf6
+3. e4 {White offers a pawn for quick play; the engine prefers d4.} 3... fxe4 {Accept: your f6 knight can support the pawn on e4.}
+4. d3 exd3
+5. Bxd3 e6 *
 
 [Event "English - fianchetto with e4"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. g3 e6 4. Bg2 Be7 5. e4 Nxe4 6. Nxe4 fxe4 7. Bxe4 O-O *
+1. c4 f5
+2. Nc3 Nf6
+3. g3 e6
+4. Bg2 Be7
+5. e4 {White strikes in the centre, but your knight can simply take the pawn.} 5... Nxe4 {Win the pawn for a moment; after the exchanges material stays level and the centre opens.}
+6. Nxe4 {White recaptures the knight.} 6... fxe4 {Recapture, so White must spend another move getting the pawn back.}
+7. Bxe4 {The bishop regains the pawn and aims at h7.} 7... O-O {Castle. Qh5 threatens mate on h7, but g6 answers it; White's best is then only a draw by checks.} *
 
 [Event "Larsen - fianchetto and c4"]
 [Result "*"]
 
-1. b3 f5 2. Bb2 Nf6 3. c4 e6 4. g3 c6 5. Bg2 d5 *
+1. b3 f5
+2. Bb2 Nf6
+3. c4 {White adds queenside space and control of d5 to the b2 bishop.} 3... e6 {Supports f5 and prepares d5 or Be7.}
+4. g3 {White plans to fianchetto the second bishop too, on g2.} 4... c6 {Prepares d5 with solid support.}
+5. Bg2 {The bishop will press on the d5 square.} 5... d5 {Take the centre now that c6 backs it up; this blunts the g2 bishop.} *
 
 [Event "Bird - early e4"]
 [Result "*"]
 
-1. f4 f5 2. e4 fxe4 3. d3 exd3 4. Bxd3 Nf6 *
+1. f4 f5
+2. e4 {White offers the e-pawn to open lines early, a risky gambit.} 2... fxe4 {Accept the pawn; White has to work to show anything for it.}
+3. d3 {White offers to trade off your e4 pawn and open lines.} 3... exd3 {Exchange it off: after the recapture you remain a pawn ahead.}
+4. Bxd3 {The bishop recaptures and aims at your kingside.} 4... Nf6 {Develops while guarding h5 and h7 against White's queen and bishop.} *
 
 [Event "King's fianchetto - d4"]
 [Result "*"]
 
-1. g3 f5 2. Bg2 Nf6 3. d4 e6 4. c4 Be7 5. Nf3 O-O *
+1. g3 f5
+2. Bg2 Nf6
+3. d4 {White takes the centre and supports e5 control.} 3... e6 {Supports f5 and prepares d5.}
+4. c4 {White gains space and fights for d5.} 4... Be7
+5. Nf3 {The knight controls e5, the square White most wants once your pawns reach d5 and f5.} 5... O-O {Your king gets safe, and the rook lands on the f-file behind your f5 pawn.} *
 
 [Event "Van Geet - Sicilian"]
 [Result "*"]
 
-1. Nc3 c5 2. e4 Nc6 3. Nf3 g6 4. d4 cxd4 *
+1. Nc3 c5
+2. e4 Nc6 {Develops the knight where it controls d4, the square White would like to use.}
+3. Nf3 {White develops the second knight, preparing d4.} 3... g6 {Prepares Bg7, heading for a Dragon-style setup.}
+4. d4 {Opens the centre after all.} 4... cxd4 {Trades the c-pawn for White's d-pawn.} *
 
 [Event "Mieses - Sicilian"]
 [Result "*"]
 
-1. d3 c5 2. e4 Nc6 3. Nf3 Nf6 4. c3 g6 *
+1. d3 c5
+2. e4 Nc6 {Develops and controls d4 and e5.}
+3. Nf3 {White develops and guards e5 and d4.} 3... Nf6 {Develops and attacks e4.}
+4. c3 {Prepares a later d4 and gives the queen room.} 4... g6 {Prepares Bg7 to fight for d4.} *
 
 [Event "Flank - a3"]
 [Result "*"]
 
-1. a3 e5 2. e4 Nf6 3. Nc3 Nc6 *
+1. a3 {A waiting move that does little for the centre.} 1... e5 {Take the centre while White wastes time on the edge.}
+2. e4 {White claims an equal share of the centre.} 2... Nf6 {Develop with an attack on the e4 pawn.}
+3. Nc3 {The knight defends e4.} 3... Nc6 {Defends e5 and prepares d5 or natural development.} *
 
 [Event "Flank - a4"]
 [Result "*"]
 
-1. a4 e5 2. e4 Nf6 3. Nc3 Bb4 *
+1. a4 {A wing move that gains queenside space but ignores the centre.} 1... e5 {Take the centre at once.}
+2. e4 {White matches you in the centre.} 2... Nf6 {Develop and attack e4.}
+3. Nc3 {The knight guards e4.} 3... Bb4 {Presses the c3 knight, the defender of e4, and prepares to castle.} *
 
 [Event "Flank - h3"]
 [Result "*"]
 
-1. h3 e5 2. e4 Nf6 3. Nc3 d5 *
+1. h3 {A slow edge move, usually meant to stop a piece landing on g4.} 1... e5 {Use the free move to take the centre.}
+2. e4 {White takes a share of the centre.} 2... Nf6 {Develops and hits e4.}
+3. Nc3 {The knight protects e4.} 3... d5 {Breaks open the centre while White has lost time. Bb4 is a little stronger.} *
 
 [Event "Flank - h4"]
 [Result "*"]
 
-1. h4 d5 2. d4 c5 3. e3 Nf6 *
+1. h4 {A flank push that neglects the centre and loosens g4.} 1... d5 {Take the centre. e5 is slightly stronger still.}
+2. d4 {White claims d4 and opens the c1 bishop.} 2... c5 {Hit d4 at once and fight for the centre.}
+3. e3 {White supports d4.} 3... Nf6 {Develops, guards d5 and watches e4.} *
 
 [Event "Knight on a3"]
 [Result "*"]
 
-1. Na3 e5 2. c4 Nf6 3. d3 Nc6 *
+1. Na3 {The knight on the edge controls little; it usually has to move again.} 1... e5 {Take the centre while White's knight sits on the rim.}
+2. c4 {White challenges from the side and frees c2 for the a3 knight.} 2... Nf6 {Develops and attacks the centre; e4 comes under your watch.}
+3. d3 {A quiet move that opens the c1 bishop.} 3... Nc6 {Develops and supports e5. A later Bb4+ becomes an option.} *
 
 [Event "Knight on h3"]
 [Result "*"]
 
-1. Nh3 d5 2. d4 Nf6 3. Nf4 c5 *
+1. Nh3 {A knight on the edge covers fewer squares; White is wasting a little time.} 1... d5 {Take the centre; your c8 bishop now sees the h3 knight. e5 is also strong.}
+2. d4 {White claims the centre and opens the c1 bishop.} 2... Nf6 {Develops and controls e4.}
+3. Nf4 {The knight leaves the edge and eyes d5.} 3... c5 {Attack d4 and take the initiative in the centre.} *
 
 [Event "Mistake - weak light squares"]
 [Result "*"]
 
-1. f3 e5 2. e3 Nc6 3. Bb5 Qh4+ {The f-pawn has cleared the h4-e1 diagonal. Develop with e5 and watch for a queen check.} *
+1. f3 {This weakens the king's diagonal and takes f3 from the g1 knight.} 1... e5 {Punish the slow f3: claim the centre and open your queen's path to h4.}
+2. e3 {White's f-pawn is gone from f2, so the h4-e1 diagonal stays fragile.} 2... Nc6 {Develops and guards e5 before looking for a queen check.}
+3. Bb5 {White brings out the bishop but allows the check on h4; c4 was better.} 3... Qh4+ {The check forces g3, weakening White's kingside further. It wins nothing yet, but keeps White uncomfortable.} *
 
 [Event "Mistake - Grob pawn"]
 [Result "*"]
 
-1. g4 d5 2. f3 e5 3. Bg2 Nc6 4. d3 Bc5 {White spent two moves on the kingside. Occupy the center with d5 and e5.} *
+1. g4 d5
+2. f3 {Mistake: this opens the h4-e1 diagonal and nothing can block on g3, so e5 threatens Qh4 mate.} 2... e5 {Takes the centre and opens your queen's diagonal: Qh4 mate is now threatened.}
+3. Bg2 {Gives the king a square on f1, so Qh4 is no longer mate.} 3... Nc6 {Develops and guards d4 and e5. h5, prising open the kingside, is even stronger.}
+4. d3 {White props up e4 and opens the c1 bishop.} 4... Bc5 {The bishop eyes g1 through e3 and f2, so White cannot castle short comfortably.} *
 
 [Event "English - early Nd5"]
 [Result "*"]
 
-1. c4 f5 2. Nc3 Nf6 3. Nd5 e5 4. e3 d6 5. Ne2 c6 *
+1. c4 f5
+2. Nc3 Nf6
+3. Nd5 {The knight jumps early into d5; the engine prefers d4.} 3... e5 {Take space and keep d4 under control. The d5 knight can be chased with c6 later.}
+4. e3 {White supports the knight and prepares to develop.} 4... d6 {Protects e5 and opens the c8 bishop.}
+5. Ne2 {The knight develops and can back up d5 or reroute. The engine prefers d4.} 5... c6 {Kicks the d5 knight: it must retreat or trade.} *
 
 [Event "Mistake - premature e4"]
 [Result "*"]
 
-1. b3 f5 2. Bb2 Nf6 3. e4 fxe4 4. d3 e5 5. dxe4 Bc5 {After taking on e4, play e5 to open the diagonal for the f8 bishop.} *
+1. b3 f5
+2. Bb2 Nf6
+3. e4 {Mistake: White offers the e-pawn with too little to show for it.} 3... fxe4 {Take the pawn; your f6 knight supports e4.}
+4. d3 {White tries to open lines by trading off your e4 pawn.} 4... e5 {Blocks the b2 bishop. If White takes on e4, your f8 bishop gets an active post.}
+5. dxe4 {White regains the pawn, but e4 and the kingside are now targets.} 5... Bc5 {Develops with pressure on f2. If Bxe5, Nc6 gains time and you then win e4 back with advantage.} *
 
 [Event "Mistake - loose bishop"]
 [Result "*"]
 
-1. g3 f5 2. Bg2 Nf6 3. Bxb7 Bxb7 4. Nf3 c5 5. d3 Qc8 {The bishop on c8 guards b7. Recapture and develop in one move.} *
+1. g3 f5
+2. Bg2 Nf6
+3. Bxb7 {Mistake: b7 is guarded by your c8 bishop, so White gives up a bishop for a pawn.} 3... Bxb7 {Recapture: you win a whole bishop for one pawn, and yours now owns the long diagonal.}
+4. Nf3 {White develops, but is a piece down for a pawn.} 4... c5 {Takes control of d4 and gives your queen more room. Just develop and use the extra piece.}
+5. d3 {White prepares to develop the c1 bishop.} 5... Qc8 {Extra support for the b7 bishop. You are a piece up; Nc6 is the simpler choice.} *
 
 [Event "Mistake - Fool's mate"]
 [Result "0-1"]
 
-1. f3 e5 2. g4 Qh4# {Moving both pawns leaves the e1-h4 diagonal open and takes away the king's escape.} 0-1
+1. f3 e5
+2. g4 {Mistake: this removes the last block on h4-e1, and Black has mate in one.} 2... Qh4# {Checkmate: nothing can block the h4-e1 diagonal or capture the queen, and the king cannot escape.} 0-1
 
 [Event "Saragossa - c3"]
 [Result "*"]
 
-1. c3 e5 2. d4 e4 3. Bf4 d5 *
+1. c3 {White prepares d4 with support from the c-pawn.} 1... e5 {Take the centre before White does.}
+2. d4 {White challenges e5 at once.} 2... e4 {Advance past: e4 gains space and takes f3 from White's knight.}
+3. Bf4 {The bishop gets out before e3 would shut it in.} 3... d5 {Supports e4 and keeps White's pawns from breaking it up easily.} *

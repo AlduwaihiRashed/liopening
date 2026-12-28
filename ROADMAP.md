@@ -14,26 +14,15 @@ or platforms.
 
 | # | Feature | Status | Priority | Size |
 |---|---------|--------|----------|------|
-| 6 | [Learn mode](#6-learn-mode) | **Next** | High | L |
-| 10 | [Puzzles and tactics](#10-puzzles-and-tactics) | Planned | High | L |
-| 2 | [Explanations on each move](#2-explanations-on-each-move) | Planned | High | M |
+| 6 | [Learn mode](#6-learn-mode) | Done | High | L |
+| 10 | [Puzzles and tactics](#10-puzzles-and-tactics) | **Next** | High | L |
+| 2 | [Explanations on each move](#2-explanations-on-each-move) | In progress | High | S |
 | 7 | [Lichess-style board controls and sound](#7-lichess-style-board-controls-and-sound) | Planned | High | M |
 | 8 | [One-click desktop app](#8-one-click-desktop-app) | Planned | Medium | XL |
 | 9 | [Account linking and game analysis](#9-account-linking-and-game-analysis) | Planned | Low | XL |
 | 4 | [Many more openings](#4-many-more-openings) | Planned | Low | L |
 
 ## Next
-
-### 6. Learn mode
-
-Explore an opening at your own pace until you can picture the line.
-
-- [ ] Add a separate Learn section where you can choose an opening and line
-- [ ] Draw an arrow for the next move and let you play it or step through both sides
-- [ ] Let you go back, replay a line, or switch variations at any position where they branch
-- [ ] Keep the session in memory only. Never score moves, flag mistakes, save session data, or change practice progress or review dates
-
-## Planned
 
 ### 10. Puzzles and tactics
 
@@ -42,14 +31,18 @@ Explore an opening at your own pace until you can picture the line.
 - [ ] Include endgame puzzles on opposition, pawn promotion, and rook endings
 - [ ] Support multi-move solutions with opponent replies, retries, and a solution replay
 
+## Planned
+
 ### 2. Explanations on each move
 
 **Why:** knowing why a move is right helps you remember it.
 
-- [ ] Read the comment on every move in a PGN, not only the last one
-- [ ] Show the comment when the move is played
-- [ ] Make sure a comment never gives away your next move
-- [ ] Explain in the README how to write comments
+Learn mode already reads and shows the comment on every move. Practice does not yet.
+
+- [x] Read the comment on every move in a PGN, not only the last one
+- [ ] Show the comment in Practice when the move is played
+- [ ] Make sure a comment never gives away your next move in Practice
+- [x] Explain in the README how to write comments
 
 ### 7. Lichess-style board controls and sound
 
@@ -78,6 +71,17 @@ Explore an opening at your own pace until you can picture the line.
 - [ ] Add more openings for White and Black
 
 You can help now: see [how to add an opening](README.md#add-an-opening).
+
+## Done
+
+### 6. Learn mode
+
+Explore an opening at your own pace until you can picture the line.
+
+- [x] Add a separate Learn section where you can choose an opening and line
+- [x] Draw an arrow for the next move and let you play it or step through both sides
+- [x] Let you go back, replay a line, or switch variations at any position where they branch
+- [x] Show mistakes, never record them: the session stays in memory, and practice progress and review dates do not change
 
 ## Want to help?
 

@@ -1,104 +1,203 @@
 [Event "2.d4 (your Dutch)"]
 [Result "*"]
 
-1. Nf3 f5 2. d4 Nf6 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. c4 d5 7. Nc3 c6 *
+1. Nf3 {White keeps every central pawn option open. From f3 the knight covers e5 and d4, so ...e5 is not easy.} 1... f5 {The Dutch Defence: the f-pawn takes control of e4. The price is a looser king along the h5 to e8 diagonal.}
+2. d4 {White takes central space, controls e5 and opens the c1-bishop, ready to challenge your grip on e4.} 2... Nf6 {Controls e4, the key square your f5 pawn also guards, and prepares to castle.}
+3. g3 {White prepares Bg2 to challenge your control of e4 and d5.} 3... e6 {Opens the f8 bishop and strengthens f5.}
+4. Bg2 {The bishop takes the long diagonal and clears White's way to castle. It gets stronger once the f3-knight moves.} 4... Be7 {Develops the bishop and clears the way to castle, while still keeping the choice between ...d5 and ...d6.}
+5. O-O {White's king is safe behind the g2-bishop and g3-pawn, so White can now start attacking your centre.} 5... O-O {Gets your king off the weakened diagonal before the centre opens. The rook on f8 will support f5.}
+6. c4 {White gains queenside space and stops you from having d5 for free. The b1-knight can now use c3.} 6... d5 {The Stonewall: pawns on d5, e6 and f5 grip e4. The price is a weak e5 square and a shut-in c8 bishop.}
+7. Nc3 {The knight adds pressure on d5 and helps White fight for e4.} 7... c6 {Reinforces d5 so your centre holds, completing the Stonewall wall of pawns.} *
 
 [Event "2.c4"]
 [Result "*"]
 
-1. Nf3 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Be7 5. O-O O-O 6. d4 d5 7. Nc3 c6 *
+1. Nf3 f5
+2. c4 {White takes queenside space and controls d5 from the side, without committing the central pawns yet.} 2... Nf6 {The knight controls e4 and d5. These are the squares that matter most in the Dutch.}
+3. g3 {White prepares Bg2, putting the bishop on the long diagonal that runs through d5.} 3... e6 {Opens a path for your f8-bishop and prepares ...d5.}
+4. Bg2 {The bishop presses the long diagonal, and White is now ready to castle.} 4... Be7 {Develops the bishop and clears the way for you to castle.}
+5. O-O {White secures the king first, before choosing how to build the centre.} 5... O-O {Your king leaves the centre. Your e6 pawn already defends f5, and the rook can support it too once the f6 knight moves.}
+6. d4 {White claims the centre and controls e5, reaching a standard Dutch position with a bishop on g2.} 6... d5
+7. Nc3 c6 *
 
 [Event "2.g3 with d3 and e4"]
 [Result "*"]
 
-1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. d3 O-O 6. Nbd2 d5 7. e4 fxe4 8. dxe4 Nc6 *
+1. Nf3 f5
+2. g3 {White prepares Bg2 while waiting to see where the central pawns should go.} 2... Nf6 {The knight joins f5 in controlling e4, the square White would like to use.}
+3. Bg2 {The bishop takes the long diagonal and clears the way for White to castle.} 3... e6 {Opens your f8-bishop and gets ready to fight for the centre with ...d5 or ...d6.}
+4. O-O {White castles early and still keeps every central pawn choice open.} 4... Be7 {Develops the bishop so that you can castle.}
+5. d3 {White prepares e4, which attacks your f5-pawn and breaks your control of the centre.} 5... O-O {Castle now, before White opens the centre with e4. Your e6 pawn already defends f5, and the rook can support it too once the f6 knight moves.}
+6. Nbd2 {The knight goes to d2 to add support for the e4 break.} 6... d5 {Stops White having an easy time on e4 by adding a second pawn guard there. The solid ...d6 is also good.}
+7. e4 {White strikes anyway, attacking your d5 and f5 pawns to open the centre.} 7... fxe4 {Takes the pawn and opens the f-file for your rook, while breaking up White's central pawns.}
+8. dxe4 {White recaptures, keeping a central pawn on e4 that restrains your pieces.} 8... Nc6 {The knight develops and watches d4 and e5, the squares White's pieces want.} *
 
 [Event "2.e4 (the trap line)"]
 [Result "*"]
 
-1. Nf3 f5 2. e4 fxe4 3. Ng5 Nf6 4. d3 h6 5. Nxe4 e6 6. Be2 d5 *
+1. Nf3 f5
+2. e4 {The Lisitsyn Gambit: White offers a pawn to lure your f-pawn away and attack your king quickly.} 2... fxe4 {Take the pawn and hit the f3-knight. Declining with ...d6 lets White capture on f5 and get the better game.}
+3. Ng5 {The point of the gambit: the knight escapes, attacks e4 and eyes f7 and h7 near your king.} 3... Nf6 {Defends e4 and guards h5, which is vital because a White queen could otherwise give check there.}
+4. d3 {A second pawn offer to open lines. Careless: ...exd3 Bxd3 h6 allows Bg6 checkmate.} 4... h6 {Chase the knight instead of grabbing on d3. You give back the extra pawn but kill the attack. ...e6 is also good.}
+5. Nxe4 {White regains the pawn and sets a trap: ...Nxe4 loses to Qh5+ g6 Qxg6 mate.} 5... e6 {Do not take the knight: your f6-knight is what stops Qh5+. This also prepares ...d5.} (5... Nxe4?? {Taking the knight moves your f6 knight off the h5 square, so White's queen can check there.} 6. Qh5+ {The queen checks along the diagonal your f-pawn left open.} 6... g6 {The only way to block the check.} 7. Qxg6# {Checkmate.})
+6. Be2 {White threatens Bh5+, using the diagonal your f-pawn left open. A routine move like ...Nc6 is a serious mistake.} 6... d5 {Attack the e4-knight at once and clear d7 for your king. If Nxf6+, recapture with the queen, not the g-pawn.} *
 
 [Event "2.Nc3"]
 [Result "*"]
 
-1. Nf3 f5 2. Nc3 Nf6 3. d4 d5 4. Bf4 e6 5. e3 Be7 6. Bd3 O-O *
+1. Nf3 f5
+2. Nc3 {White develops and supports a later e4, the square your f5-pawn is guarding.} 2... Nf6 {The knight joins f5 in guarding e4 and also controls d5.}
+3. d4 {White takes the centre and controls e5.} 3... d5 {Blocks White's e4 push by adding a second pawn guard there, heading for a Stonewall-style centre.}
+4. Bf4 {The bishop gets out before e3 shuts it in, and it aims through e5 to c7.} 4... e6 {Supports d5 and opens a path for your f8-bishop.}
+5. e3 {White supports d4 and opens the way for the f1-bishop.} 5... Be7 {Develops and prepares castling, but allows Nb5 hitting c7; you would answer with Bd6 or Bb4+. 5...a6 prevents it.}
+6. Bd3 {The bishop eyes f5. The stronger try was Nb5, attacking c7.} 6... O-O {Castles. If Nb5 attacks c7 now, Ne8 adds a second defender.} *
 
 [Event "2.b3"]
 [Result "*"]
 
-1. Nf3 f5 2. b3 Nf6 3. Bb2 e6 4. e3 Be7 5. Be2 O-O 6. O-O d5 7. c4 c6 *
+1. Nf3 f5
+2. b3 {White plans Bb2, aiming the bishop at e5, your f6-knight and the squares near your king.} 2... Nf6 {Develops, guards e4 and stands in the way of the coming b2-bishop.}
+3. Bb2 {The bishop attacks your f6-knight and adds pressure on e5, hoping to damage your pawns with Bxf6.} 3... e6 {Now Bxf6 can be met by ...Qxf6, which also attacks the loose rook on a1. Your pawns stay healthy.}
+4. e3 {A quiet move that opens the f1-bishop and prepares d4.} 4... Be7 {A second guard for f6: Bxf6 can be met by ...Bxf6, again hitting a1. It also lets you castle.}
+5. Be2 {White develops simply and prepares to castle.} 5... O-O {Gets your king safe before the centre opens, and brings the rook to f8 behind f5.}
+6. O-O {White finishes king safety and will next strike your centre with c4 or d4.} 6... d5 {Heads for a Stonewall and reinforces e4, at the cost of weakening e5. Developing with ...b6 is a good alternative.}
+7. c4 {White hits d5 from the side, hoping you give up your hold on the centre.} 7... c6 {Supports d5 so cxd5 can be met by a pawn recapture. Pushing ...d4 would just lose a pawn.} *
 
 [Event "2.d3 and 3.e4 (rare)"]
 [Result "*"]
 
-1. Nf3 f5 2. d3 Nf6 3. e4 d6 4. exf5 Bxf5 5. d4 Qd7 *
+1. Nf3 f5
+2. d3 {White prepares a quick e4 to challenge your f5-pawn.} 2... Nf6 {The knight watches e4. Developing ...Nc6 first is slightly more accurate.}
+3. e4 {White strikes at f5 immediately to open the centre.} 3... d6 {Lets your c8-bishop recapture on f5 after exf5, so you get active development in return.}
+4. exf5 {White exchanges on f5 to open the e-file and remove your grip on e4.} 4... Bxf5 {Recaptures and develops at once, with the bishop active on f5.}
+5. d4 {White takes central space and frees the c1-bishop.} 5... Qd7 {Guards the f5-bishop and prepares long castling once the b8-knight has moved.} *
 
 [Event "Reti - immediate g3"]
 [Result "*"]
 
-1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. c4 O-O 6. d4 d5 7. Qc2 c6 *
+1. Nf3 f5
+2. g3 Nf6
+3. Bg2 e6
+4. O-O Be7
+5. c4 {White attacks the d5 square from the side before moving the d-pawn.} 5... O-O
+6. d4 d5
+7. Qc2 {The queen eyes e4, the square your Stonewall depends on.} 7... c6 {Completes the Stonewall, giving d5 solid pawn support.} *
 
 [Event "Reti - double fianchetto"]
 [Result "*"]
 
-1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. b3 O-O 6. c4 b6 7. Bb2 Bb7 *
+1. Nf3 f5
+2. g3 Nf6
+3. Bg2 e6
+4. O-O Be7
+5. b3 {White prepares a second fianchetto on b2, so both bishops can rake the long diagonals.} 5... O-O {Castle first to get your king safe. Your e6 pawn already defends f5, and the rook can support it too once the f6 knight moves. Developing with ...b6 is also good.}
+6. c4 {White gains queenside space and controls d5.} 6... b6 {Prepares ...Bb7, where your bishop fights the g2-bishop on the same long diagonal.}
+7. Bb2 {Both White bishops now sit on long diagonals; the b2-bishop looks towards your king.} 7... Bb7 {The bishop takes the long diagonal, challenging g2 and adding control of e4.} *
 
 [Event "Reti - early d4"]
 [Result "*"]
 
-1. Nf3 f5 2. d4 Nf6 3. c4 e6 4. g3 d5 5. Nc3 Be7 *
+1. Nf3 f5
+2. d4 Nf6
+3. c4 {White grabs more central space and fights for d5.} 3... e6 {Supports a later ...d5 and opens your f8-bishop.}
+4. g3 {White prepares Bg2 to control the long diagonal.} 4... d5 {Plants a pawn on d5 with f5 covering e4: the Stonewall.}
+5. Nc3 {The knight attacks d5 and supports a later e4 idea.} 5... Be7 {Develops quietly and gets you ready to castle.} *
 
 [Event "Reti - queenside knight"]
 [Result "*"]
 
-1. Nf3 f5 2. c4 Nf6 3. Nc3 e6 4. g3 b6 5. Bg2 Bb7 *
+1. Nf3 f5
+2. c4 Nf6
+3. Nc3 {White develops and strengthens control of d5 and e4.} 3... e6 {Opens your f8-bishop and prepares to contest the centre.}
+4. g3 {White prepares Bg2 on the long diagonal.} 4... b6 {Prepares ...Bb7, giving your light-squared bishop a long diagonal instead of leaving it blocked behind ...e6.}
+5. Bg2 {The bishop takes the long diagonal and clears the way to castle.} 5... Bb7 {Your bishop challenges the g2-bishop and helps control e4.} *
 
 [Event "Reti - e3"]
 [Result "*"]
 
-1. Nf3 f5 2. e3 Nf6 3. d4 e6 4. Bd3 Be7 *
+1. Nf3 f5
+2. e3 {A quiet move that prepares d4 and frees the f1-bishop.} 2... Nf6 {The knight joins f5 in controlling e4.}
+3. d4 {White takes the centre and controls e5.} 3... e6 {Supports a later ...d5 and opens your f8-bishop. Fianchettoing with ...b6 first is also good.}
+4. Bd3 {The bishop aims through e4 at your f5-pawn.} 4... Be7 {A safe developing square that prepares kingside castling.} *
 
 [Event "Reti - bishop to g5"]
 [Result "*"]
 
-1. Nf3 f5 2. d4 Nf6 3. Bg5 e6 4. Nbd2 Be7 5. Bxf6 Bxf6 *
+1. Nf3 f5
+2. d4 Nf6
+3. Bg5 {White attacks the f6 knight, ready to trade it and weaken your hold on e4.} 3... e6 {Opens the f8 bishop and, if White takes on f6, lets your queen recapture without damaging your pawns.}
+4. Nbd2 {The knight supports an e4 push.} 4... Be7 {Unpins the f6-knight: Bxf6 can now be met by ...Bxf6. It also prepares castling.}
+5. Bxf6 {White gives up bishop for knight to remove a defender of e4.} 5... Bxf6 {Recapture with the bishop: it keeps your king's pawns intact and points at d4.} *
 
 [Event "Reti - queenside expansion"]
 [Result "*"]
 
-1. Nf3 f5 2. b4 e6 3. a3 Nf6 4. c4 c5 *
+1. Nf3 f5
+2. b4 {White grabs queenside space and prepares Bb2.} 2... e6 {Opens your f8-bishop, which immediately attacks the b4-pawn.}
+3. a3 {Defends b4 against your f8-bishop.} 3... Nf6 {Develops and controls e4 and d5.}
+4. c4 {White expands further and controls d5.} 4... c5 {Challenges White's advanced pawns: ...c5 attacks b4 and opens up play for your f8-bishop.} *
 
 [Event "Reti - h3 and g4"]
 [Result "*"]
 
-1. Nf3 f5 2. h3 Nf6 3. d4 e6 4. Bf4 b6 *
+1. Nf3 f5
+2. h3 {White plans g4 to attack f5, and also keeps your pieces off g4.} 2... Nf6 {The knight controls e4 and g4, where White wants to push. ...e6 first is slightly more accurate.}
+3. d4 {White takes the centre and opens the c1-bishop.} 3... e6 {Supports a later ...d5 and opens your f8-bishop.}
+4. Bf4 {The bishop comes out before e3 closes it in, controlling e5.} 4... b6 {Prepares ...Bb7 to put pressure on the centre and e4. The kingside fianchetto with ...g6 is slightly better.} *
 
 [Event "Lisitsyn - early d3"]
 [Result "*"]
 
-1. Nf3 f5 2. e4 fxe4 3. d3 exf3 4. Qxf3 Nc6 5. Nc3 Nf6 *
+1. Nf3 f5
+2. e4 fxe4
+3. d3 {A blunder: White attacks e4 but leaves the f3-knight hanging to your pawn. Ng5 was needed.} 3... exf3 {Take the knight: after Qxf3 you are a whole piece ahead.}
+4. Qxf3 {White recovers the pawn with the queen but remains a piece down.} 4... Nc6 {Develops and covers d4 and e5. ...Nf6 is also strong; with an extra piece, safe development wins.}
+5. Nc3 {White develops, seeking activity to make up for the missing piece.} 5... Nf6 {Develops and prepares to castle. Stay safe and trade pieces when you can, since you are a piece up.} *
 
 [Event "Lisitsyn - knight retreat"]
 [Result "*"]
 
-1. Nf3 f5 2. e4 fxe4 3. Ng5 Nf6 4. Nc3 d5 5. d3 h6 6. Nh3 Bxh3 *
+1. Nf3 f5
+2. e4 fxe4
+3. Ng5 Nf6
+4. Nc3 {Inaccurate: d3 was better, breaking up your e4-pawn at once.} 4... d5 {Supports the e4-pawn and takes central space, keeping your extra pawn.}
+5. d3 {White attacks the e4-pawn, but it is now well supported.} 5... h6 {Attacks the g5-knight. Retreating to h3 is White's best, leaving it poorly placed on the edge.}
+6. Nh3 {White retreats to the edge, since jumping to f3 would lose the knight to your e4-pawn.} 6... Bxh3 {Take the knight: gxh3 doubles White's h-pawns and weakens the king, and you keep your extra pawn.} *
 
 [Event "Mistake - knight on e5"]
 [Result "*"]
 
-1. Nf3 f5 2. Ne5 d6 3. Nf7 Kxf7 4. e4 e6 5. g4 fxe4 {The king can take on f7 because no white piece protects the invading knight.} *
+1. Nf3 f5
+2. Ne5 {The knight jumps forward without support, and you can chase it with ...d6.} 2... d6 {Attacks the advanced knight at once and opens your c8-bishop.}
+3. Nf7 {A blunder: it forks your queen and rook, but nothing protects the knight on f7.} 3... Kxf7 {Just take it with the king: no White piece defends f7, so you win a whole knight.}
+4. e4 {White opens lines to try to reach your king on f7.} 4... e6 {Shelters your king and opens your f8-bishop. Taking ...fxe4 was even stronger.}
+5. g4 {White lashes out at f5 to open lines, but leaves e4 weak.} 5... fxe4 {Grabs a pawn while you stay a knight ahead. Open lines favour the side with more pieces.} *
 
 [Event "Mistake - unsupported g4"]
 [Result "*"]
 
-1. Nf3 f5 2. g4 fxg4 3. Ne5 d6 4. Nc4 e5 {Take the pawn, then use d6 to drive the knight off e5.} *
+1. Nf3 f5
+2. g4 {A blunder: the g4-pawn has no defender, and pushing it weakens White's king.} 2... fxg4 {Take the free pawn, which also attacks the f3-knight.}
+3. Ne5 {The knight escapes forward, but ...d6 can chase it again.} 3... d6 {Chases the knight from e5, gaining time, and opens your c8-bishop.}
+4. Nc4 {The knight retreats to c4, and White is still a pawn down.} 4... e5 {Takes the centre and opens your f8-bishop, while you keep the extra pawn.} *
 
 [Event "Mistake - Lisitsyn recapture"]
 [Result "*"]
 
-1. Nf3 f5 2. e4 fxe4 3. Ng5 Nf6 4. Nxe4 Nxe4 5. d4 d5 6. Nd2 Nf6 {The knight on f6 protects e4. Count the attackers before returning the gambit pawn.} *
+1. Nf3 f5
+2. e4 fxe4
+3. Ng5 Nf6
+4. Nxe4 {A blunder: White tries to regain the pawn, but your f6-knight guards e4.} 4... Nxe4 {Take the knight: White has nothing to recapture with, so you win a whole piece.}
+5. d4 {White takes central space, trying to get activity despite being a piece down.} 5... d5 {Supports your e4-knight and claims the centre.}
+6. Nd2 {White challenges the e4-knight to try to trade it.} 6... Nf6 {Moves the attacked knight to a safe, useful square while you stay a piece up.} *
 
 [Event "Mistake - loose pawn on e4"]
 [Result "*"]
 
-1. Nf3 f5 2. g3 Nf6 3. Bg2 e6 4. O-O Be7 5. e4 fxe4 6. Ne1 O-O 7. d3 exd3 {Taking on e4 attacks the knight on f3 and gives Black time to castle.} *
+1. Nf3 f5
+2. g3 Nf6
+3. Bg2 e6
+4. O-O Be7
+5. e4 {A mistake: e4 is not defended, because White's own f3-knight blocks the g2-bishop.} 5... fxe4 {Win the pawn with the pawn, which also attacks the f3-knight and forces it to move.}
+6. Ne1 {The retreat opens the g2-bishop onto e4, and the knight can later use d3. Jumping to e5 or g5 is worse.} 6... O-O {Castle while White regroups. Your knight guards e4 against the bishop, and your king gets safe.}
+7. d3 {White now attacks e4 twice, with the pawn and bishop, and you defend it only once. Act now.} 7... exd3 {Trade the attacked pawn for the d3-pawn: after Nxd3 you stay a pawn ahead. Pushing ...e3 loses it to Bxe3.} *

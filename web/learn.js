@@ -1,3 +1,31 @@
+const VALUE={p:1,n:3,b:3,r:5,q:9,k:0};
+// The engine's reply to a move, and the points the opponent comes out ahead once it is over.
+function facts({before,san,color},pv){
+  const after=new Chess(before),replies=[],gains=[],quiet=[];
+  const balance=()=>after.board().flat().reduce((sum,p)=>sum+(p?VALUE[p.type]*(p.color===color?-1:1):0),0);
+  const start=balance(),check=m=>/[+#]$/.test(m.san);
+  let previous=after.move(san);
+  for(const uci of pv){
+    let move;
+    try{move=after.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]})}catch{break}
+    replies.push(move);
+    gains.push(balance()-start);
+    // A check and the move that answers it can lead straight to another capture.
+    quiet.push(!check(previous)&&!check(move)&&!move.captured&&!move.promotion);
+    previous=move;
+  }
+  // Once the opponent is ahead and the next two moves are quiet, the exchange is over.
+  // Anything won later is too far off to promise.
+  const settled=gains.findIndex((g,i)=>i&&g>0&&quiet[i+1]&&quiet[i+2]);
+  if(settled>0)return {reply:replies[0],material:gains[settled]};
+  // The engine's line is cut short. Promise nothing if it stops in the middle of an exchange:
+  // on a check, on the answer to one, or on a piece that can be taken back.
+  const end=replies.at(-1);
+  const open=end&&(check(end)||check(replies.at(-2)||{san})||
+    (end.captured||end.promotion)&&after.moves({verbose:true}).some(m=>m.to===end.to));
+  return {reply:replies[0],material:open?0:Math.max(0,balance()-start)};
+}
+
 // Learn owns its board and position. Only the opening data is shared with Practice.
 function createLearn(sets,lines,{$,esc,fmt,keyOf}){
   const tabs=$('#tabs'),library=$('#library'),lesson=$('#lesson'),search=$('#search');
@@ -34,6 +62,11 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     }
   }
 
+  // What the server can do. Asked each time the list opens, as a restart can change it.
+  let features;
+  const json=r=>{if(!r.ok)throw Object.assign(Error(r.statusText),{status:r.status});return r.json()};
+  const post=(url,body)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(json);
+
   function list(){
     const groups=new Map(),query=search.value.trim().toLowerCase();
     let count=0;
@@ -59,6 +92,7 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
   };
   function show(){
     pause();
+    features=fetch('/api/features').then(json).catch(()=>null);
     lesson.hidden=true;library.hidden=tabs.hidden=false;
     for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.key===opening);
     list();scrollTo(0,0);
@@ -115,7 +149,10 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
       const branch=branches.find(b=>b.line.moves[b.ply]===move.san);
       if(branch)jump(branch.line,branch.ply+1);
       else{
-        history.push(game.move(move.san));
+        const note=expected&&position().comments.get(expected)||'';
+        const made=game.move(move.san);
+        history.push(made);
+        judge(made,expected||'',note);
         render();
       }
     }
@@ -129,15 +166,41 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
       (i%2||i===moves.length-1?'</span>':'')
     ).join('');
   }
-  function feedback(last){
-    const before=keyOf(new Chess(last.before));
-    const warning=warnings.get(line.side+before+':'+last.san);
-    board.mark(last.to,'no');
-    $('#move').textContent='Free analysis · '+last.san+(warning?.mark||'');
-    $('#why').textContent=warning
-      ? warning.comments.filter(Boolean).join(' ')||'No explanation yet'
-      : 'Not in this lesson. Enable the engine to get feedback.';
-    $('#engine-help').hidden=!!warning;
+  const VERDICTS={blunder:'Blunder.',mistake:'Mistake.',inaccuracy:'Inaccuracy.',ok:'Playable, but not in this lesson.'};
+  // Puts feedback on an off-lesson move. It stays with the move, so Back shows it again,
+  // and a reply that comes after you have moved on is not shown.
+  async function judge(move,expected,note){
+    const update=found=>{
+      move.feedback=found;
+      if(!lesson.hidden&&history.at(-1)===move)tell(move);
+    };
+    const warning=warnings.get(line.side+keyOf(new Chess(move.before))+':'+move.san);
+    if(warning)return update({mark:warning.mark,text:warning.comments.filter(Boolean).join(' ')||'No explanation yet'});
+    const plain={text:'Not in this lesson.'};
+    const noEngine={text:'Not in this lesson. Enable the engine to get feedback.',how:true};
+    update({text:'Not in this lesson. Checking…'});
+    let found=plain;
+    try{
+      const can=await features;
+      if(can&&!can.engine)return update(noEngine);
+      const {verdict,line:pv}=await post('/api/judge',{fen:move.before,move:move.lan});
+      const {reply,material}=facts(move,pv);
+      const arrow=reply&&verdict!=='ok'?{from:reply.from,to:reply.to,kind:'reply'}:undefined;
+      found={text:VERDICTS[verdict],arrow};
+      if(can?.llm&&verdict!=='ok')update({...found,text:found.text+' Writing the reason…'});
+      const {text,ai}=await post('/api/explain',{verdict,side:move.color,move:move.san,
+        reply:reply?.san||'',material,lesson:expected,note:note.slice(0,2000)});
+      // The server's template starts with the verdict. A model writes only the reason.
+      update({text:ai?found.text+' '+text:text,ai,arrow});
+    }catch(e){update(e.status===503?noEngine:found)}
+  }
+  function tell({san,to,feedback:{mark='',text,how=false,ai=false,arrow}}){
+    board.mark(to,'no');
+    board.arrows(arrow?[arrow]:[]);
+    $('#move').textContent='Free analysis · '+san+mark;
+    $('#why').textContent=text;
+    $('#engine-help').hidden=!how;
+    $('#ai').hidden=!ai;
   }
   function transposition(){
     // A common prefix alone isn't a transposition.
@@ -151,7 +214,7 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     board.set(game,line.side,last,jump);
     $('#lesson-name').textContent=line.name;
     $('#explanation').classList.toggle('analysis',free);
-    $('#engine-help').hidden=true;
+    $('#engine-help').hidden=$('#ai').hidden=true;
     $('#engine-help').open=false;
     $('#back').disabled=!history.length;
     playButton.disabled=$('#forward').disabled=!san;
@@ -161,7 +224,7 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
     if(free)$('#sequence').textContent=fmt(history.map(m=>m.san));
     else $('#sequence').innerHTML=notation(line.moves,ply);
     transposition();
-    if(free)feedback(last);
+    if(free)tell(last);
     else if(san){
       const move=new Chess(game.fen()).move(san);
       board.arrows([{from:move.from,to:move.to,kind:'lesson'}]);
@@ -220,14 +283,25 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
   function interrupt(e){
     if(e.target!==playButton||e.type==='wheel')pause();
   }
+  // A click leaves focus on what was clicked, and Space must not press that again.
+  let pointer=false;
+  document.addEventListener('pointerdown',()=>{pointer=true},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Tab')pointer=false},true);
+  // Firefox presses a button when Space is released.
+  let spaceTaken=false;
+  document.addEventListener('keyup',e=>{
+    if(e.key===' '&&spaceTaken){e.preventDefault();spaceTaken=false}
+  },true);
   document.addEventListener('pointerdown',interrupt,true);
   document.addEventListener('click',interrupt,true);
   document.addEventListener('wheel',interrupt,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   document.addEventListener('keydown',e=>{
     if(lesson.hidden||e.target===search)return;
+    // A button reached with the keyboard keeps its own Space press.
+    if(e.key===' '&&!pointer&&e.target!==playButton&&e.target.matches('button,summary'))return;
     if(e.key===' '&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!analyzing()){
-      e.preventDefault();
+      e.preventDefault();spaceTaken=true;
       if(!e.repeat)toggle();
       return;
     }
@@ -239,3 +313,4 @@ function createLearn(sets,lines,{$,esc,fmt,keyOf}){
   });
   return {show,hide};
 }
+if(typeof module!=='undefined')module.exports={facts};

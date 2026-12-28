@@ -4,3 +4,4 @@ progress.json.old
 practice.db
 practice.db-journal
 __pycache__/
+.claude/

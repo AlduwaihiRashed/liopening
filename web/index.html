@@ -36,11 +36,11 @@ main{display:grid;gap:16px 32px;padding:16px max(16px,calc(50vw - 540px)) 40px;g
 .squares button:focus-visible{outline-offset:-3px}
 .squares button.last{background:#f3dc7c}.squares button.d.last{background:#d9b53e}
 .squares button.sel,.squares button.hint{box-shadow:inset 0 0 0 5px #1486c9}
-.squares button.no{background:#e4626a}.squares button.yes{background:#5cc587}
+.squares button.no,.squares button.d.no{background:#e4626a}.squares button.yes,.squares button.d.yes{background:#5cc587}
 .squares button.dot::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#21182f55}
 .squares i{position:absolute;font-style:normal;line-height:1}.squares .r{top:3px;left:3px}.squares .f{bottom:3px;right:4px}
 .pieces,.arrows{position:absolute;inset:0;pointer-events:none}
-.arrows{width:100%;height:100%;fill:#007959;opacity:.86}
+.arrows{width:100%;height:100%;fill:#007959;opacity:.86}.arrows .reply{fill:#a5101c}
 .pieces svg{position:absolute;width:12.5%;height:12.5%;transition:transform .22s}.pieces svg.drag{transition:none;z-index:2}
 @media(prefers-reduced-motion:reduce){.pieces svg{transition:none}}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -79,7 +79,7 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 #explanation.analysis h2{color:var(--bad)}
 #engine-help{margin-top:6px;padding:0;border:none;font-size:15px}
 #engine-help summary{min-height:32px}
-#also{font-size:15px;color:var(--soft)}
+#also,#ai{font-size:15px;color:var(--soft)}
 #return{color:var(--act);font-weight:500}
 #lesson-name{font-size:19px;line-height:1.3;margin-bottom:8px}
 .notation{display:flex;gap:4px 10px;flex-wrap:wrap;margin:0 0 16px}
@@ -295,6 +295,7 @@ footer{padding:0 max(16px,calc(50vw - 540px)) 28px;color:var(--soft);font-size:1
 <div class="boardbox"><div id="learn-board"></div></div>
 <div id="panel">
 <div id="explanation" aria-live="polite"><h2 id="move"></h2><p id="why"></p>
+<p id="ai" hidden>Written by AI, may be wrong</p>
 <details id="engine-help" hidden><summary>How?</summary>Install Stockfish, then restart Liopening.</details>
 <p id="also" hidden></p></div>
 <h2 id="lesson-name" aria-live="polite"></h2>
